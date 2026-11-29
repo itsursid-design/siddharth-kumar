@@ -658,7 +658,26 @@
       aspect-ratio: 1376 / 768;
       background: #e9eef7;
       overflow: hidden;
+    }
+    .style-stage-canvas {
+      position: relative;
+      width: 100%;
+      height: 100%;
       container-type: inline-size;
+    }
+    @media (max-width: 640px) {
+      .style-stage {
+        aspect-ratio: 1 / 0.96;
+      }
+      .style-stage-canvas {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        height: 100%;
+        width: auto;
+        aspect-ratio: 1376 / 768;
+      }
     }
     .style-stage-bg,
     .style-stage-notch {
@@ -675,7 +694,7 @@
     .style-stage-notch { z-index: 4; }
 
     .la-hud {
-      --spring: cubic-bezier(0.32, 1.16, 0.42, 1);
+      --spring: cubic-bezier(0.22, 1.14, 0.36, 1);
       position: absolute;
       left: 50%;
       top: 17.7cqw;
@@ -699,13 +718,13 @@
         inset 0 0 0 1px rgba(255, 255, 255, 0.65);
       font-family: "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
       transition:
-        top 0.56s var(--spring),
-        width 0.56s var(--spring),
-        height 0.56s var(--spring),
-        padding 0.56s var(--spring),
-        border-radius 0.52s cubic-bezier(0.22, 1, 0.36, 1),
-        background 0.42s ease,
-        box-shadow 0.48s ease;
+        top 0.18s var(--spring),
+        width 0.18s var(--spring),
+        height 0.18s var(--spring),
+        padding 0.18s var(--spring),
+        border-radius 0.16s ease-out,
+        background 0.14s ease-out,
+        box-shadow 0.16s ease-out;
       will-change: width, height, top, border-radius;
     }
 
@@ -746,7 +765,7 @@
       align-items: center;
       gap: 1.5cqw;
       min-width: 0;
-      transition: gap 0.52s var(--spring);
+      transition: gap 0.18s var(--spring);
     }
     .la-hud[data-style="large"] .la-hud-left,
     .la-hud[data-style="notch"] .la-hud-left {
@@ -761,7 +780,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: width 0.54s var(--spring), height 0.54s var(--spring);
+      transition: width 0.18s var(--spring), height 0.18s var(--spring);
     }
     .la-hud[data-style="large"] .la-hud-ring {
       width: 5.95cqw;
@@ -782,7 +801,7 @@
       fill: none;
       stroke: rgba(15, 23, 42, 0.13);
       stroke-width: 3.1;
-      transition: stroke 0.38s ease;
+      transition: stroke 0.14s ease-out;
     }
     .la-hud[data-style="notch"] .la-ring-track {
       stroke: rgba(255, 255, 255, 0.22);
@@ -794,7 +813,7 @@
       stroke-linecap: round;
       stroke-dasharray: 100.53;
       stroke-dashoffset: 72;
-      transition: stroke 0.38s ease;
+      transition: stroke 0.14s ease-out;
     }
     .la-hud[data-style="notch"] .la-ring-prog {
       stroke: #34c8ff;
@@ -806,7 +825,7 @@
       font-weight: 700;
       color: #0f172a;
       line-height: 1;
-      transition: font-size 0.52s var(--spring), color 0.36s ease;
+      transition: font-size 0.18s var(--spring), color 0.14s ease-out;
     }
     .la-hud[data-style="large"] .la-ring-num { font-size: 1.82cqw; }
     .la-hud[data-style="notch"] .la-ring-num { font-size: 1.62cqw; color: #ffffff; }
@@ -824,7 +843,7 @@
       line-height: 1.15;
       color: #0f172a;
       white-space: nowrap;
-      transition: font-size 0.52s var(--spring), color 0.36s ease;
+      transition: font-size 0.18s var(--spring), color 0.14s ease-out;
     }
     .la-hud[data-style="large"] .la-hud-title { font-size: 2.18cqw; }
     .la-hud[data-style="notch"] .la-hud-title { font-size: 1.96cqw; color: #ffffff; }
@@ -835,7 +854,7 @@
       line-height: 1.2;
       color: #525866;
       white-space: nowrap;
-      transition: font-size 0.52s var(--spring), color 0.36s ease;
+      transition: font-size 0.18s var(--spring), color 0.14s ease-out;
     }
     .la-hud[data-style="large"] .la-hud-sub { font-size: 1.62cqw; }
     .la-hud[data-style="notch"] .la-hud-sub { font-size: 1.48cqw; color: rgba(255, 255, 255, 0.78); }
@@ -845,7 +864,7 @@
       align-items: center;
       gap: 0.72cqw;
       flex-shrink: 0;
-      transition: gap 0.52s var(--spring);
+      transition: gap 0.18s var(--spring);
     }
     .la-hud[data-style="large"] .la-hud-actions { gap: 0.9cqw; }
     .la-hud[data-style="notch"] .la-hud-actions { gap: 0.8cqw; }
@@ -860,10 +879,10 @@
       align-items: center;
       justify-content: center;
       transition:
-        width 0.52s var(--spring),
-        height 0.52s var(--spring),
-        background 0.38s ease,
-        color 0.36s ease;
+        width 0.18s var(--spring),
+        height 0.18s var(--spring),
+        background 0.14s ease-out,
+        color 0.14s ease-out;
     }
     .la-hud[data-style="large"] .la-hud-circle {
       width: 4.05cqw;
@@ -1570,38 +1589,40 @@
           </div>
 
           <div class="style-stage" aria-live="polite">
-            <img class="style-stage-bg" src="/assets/lookaway/v2-style-backdrop.png" alt="MacBook desktop backdrop with camera notch" loading="lazy">
+            <div class="style-stage-canvas">
+              <img class="style-stage-bg" src="/assets/lookaway/v2-style-backdrop.png" alt="MacBook desktop backdrop with camera notch" loading="lazy">
 
-            <div id="lookaway-hud" class="la-hud" data-style="compact" role="img" aria-label="LookAway Compact Pill preview">
-              <div class="la-hud-left">
-                <div class="la-hud-ring">
-                  <svg viewBox="0 0 36 36" aria-hidden="true">
-                    <circle class="la-ring-track" cx="18" cy="18" r="16"></circle>
-                    <circle class="la-ring-prog" cx="18" cy="18" r="16"></circle>
-                  </svg>
-                  <span class="la-ring-num">19</span>
+              <div id="lookaway-hud" class="la-hud" data-style="compact" role="img" aria-label="LookAway Compact Pill preview">
+                <div class="la-hud-left">
+                  <div class="la-hud-ring">
+                    <svg viewBox="0 0 36 36" aria-hidden="true">
+                      <circle class="la-ring-track" cx="18" cy="18" r="16"></circle>
+                      <circle class="la-ring-prog" cx="18" cy="18" r="16"></circle>
+                    </svg>
+                    <span class="la-ring-num">19</span>
+                  </div>
+                  <div class="la-hud-copy">
+                    <span class="la-hud-title">Blink 20 times</span>
+                    <span class="la-hud-sub">Blink 3 / 20</span>
+                  </div>
                 </div>
-                <div class="la-hud-copy">
-                  <span class="la-hud-title">Blink 20 times</span>
-                  <span class="la-hud-sub">Blink 3 / 20</span>
+                <div class="la-hud-actions" aria-hidden="true">
+                  <span class="la-hud-circle">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                    </svg>
+                  </span>
+                  <span class="la-hud-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+                      <line x1="6" y1="6" x2="18" y2="18"></line>
+                      <line x1="18" y1="6" x2="6" y2="18"></line>
+                    </svg>
+                  </span>
                 </div>
               </div>
-              <div class="la-hud-actions" aria-hidden="true">
-                <span class="la-hud-circle">
-                  <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
-                  </svg>
-                </span>
-                <span class="la-hud-circle">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                  </svg>
-                </span>
-              </div>
+
+              <img class="style-stage-notch" src="/assets/lookaway/v2-notch-overlay.png" alt="" aria-hidden="true">
             </div>
-
-            <img class="style-stage-notch" src="/assets/lookaway/v2-notch-overlay.png" alt="" aria-hidden="true">
           </div>
         </div>
       </div>
