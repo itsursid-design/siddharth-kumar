@@ -737,43 +737,63 @@
     }
     .work-cell:hover .wc-media > img { transform: scale(1.035); }
 
-    /* LookAway Liquid Glass App Icon Cover */
+    /* LookAway macOS Liquid Glass App Icon Cover */
     .lookaway-glass-cover {
       display: flex;
       align-items: center;
       justify-content: center;
       background:
-        radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.9) 0%, transparent 52%),
-        radial-gradient(circle at 75% 80%, rgba(164, 206, 248, 0.65) 0%, transparent 55%),
-        linear-gradient(145deg, #e7f1fb 0%, #d2e4f8 55%, #c5dcf5 100%);
+        radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.92) 0%, transparent 48%),
+        radial-gradient(circle at 80% 82%, rgba(122, 184, 248, 0.72) 0%, transparent 56%),
+        radial-gradient(circle at 50% 50%, rgba(186, 218, 252, 0.7) 0%, #c8dff7 100%);
       overflow: hidden;
     }
     .lookaway-glass-tile {
       position: relative;
-      height: 76%;
+      height: 70%;
       aspect-ratio: 1 / 1;
-      border-radius: 24%;
-      padding: 6px;
-      background: rgba(255, 255, 255, 0.34);
-      backdrop-filter: blur(14px) saturate(1.45);
-      -webkit-backdrop-filter: blur(14px) saturate(1.45);
+      border-radius: 22.4%;
+      padding: 0;
+      background: rgba(255, 255, 255, 0.18);
       box-shadow:
-        0 20px 40px rgba(24, 58, 102, 0.22),
-        0 4px 12px rgba(24, 58, 102, 0.12),
-        inset 0 2px 1px rgba(255, 255, 255, 0.92),
-        inset 0 -2px 3px rgba(255, 255, 255, 0.35),
-        0 0 0 1px rgba(255, 255, 255, 0.65);
+        0 26px 50px -10px rgba(18, 46, 86, 0.36),
+        0 10px 20px -6px rgba(18, 46, 86, 0.22),
+        0 1px 2px rgba(18, 46, 86, 0.14),
+        0 0 0 1px rgba(255, 255, 255, 0.55);
       overflow: hidden;
-      transition: transform 0.55s var(--ease);
+      transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
     }
-    .work-cell:hover .lookaway-glass-tile { transform: scale(1.05); }
+    .work-cell:hover .lookaway-glass-tile {
+      transform: translateY(-2px) scale(1.045);
+      box-shadow:
+        0 32px 60px -10px rgba(18, 46, 86, 0.42),
+        0 12px 24px -6px rgba(18, 46, 86, 0.26),
+        0 0 0 1px rgba(255, 255, 255, 0.75);
+    }
     .lookaway-glass-tile img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
-      border-radius: 21%;
+      object-fit: cover;
+      border-radius: inherit;
+      display: block;
       transform: none !important;
     }
+    /* Curved upper glass dome reflection */
+    .lookaway-glass-tile::before {
+      content: "";
+      position: absolute;
+      inset: -18% -12% 46% -12%;
+      border-radius: 50%;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.62) 0%,
+        rgba(255, 255, 255, 0.22) 55%,
+        rgba(255, 255, 255, 0.0) 100%
+      );
+      pointer-events: none;
+      z-index: 2;
+    }
+    /* Liquid Glass specular rim + diagonal light refraction */
     .lookaway-glass-tile::after {
       content: "";
       position: absolute;
@@ -781,13 +801,17 @@
       border-radius: inherit;
       background: linear-gradient(
         135deg,
-        rgba(255, 255, 255, 0.58) 0%,
-        rgba(255, 255, 255, 0.18) 34%,
-        rgba(255, 255, 255, 0.0) 50%,
-        rgba(255, 255, 255, 0.22) 100%
+        rgba(255, 255, 255, 0.42) 0%,
+        rgba(255, 255, 255, 0.06) 38%,
+        rgba(255, 255, 255, 0.0) 56%,
+        rgba(255, 255, 255, 0.28) 100%
       );
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      box-shadow:
+        inset 0 2px 2px rgba(255, 255, 255, 0.92),
+        inset 0 -2.5px 4px rgba(110, 175, 250, 0.45),
+        inset 0 0 0 1.5px rgba(255, 255, 255, 0.62);
       pointer-events: none;
+      z-index: 3;
     }
 
     .ratio-4-3   { aspect-ratio: 4 / 3; }
