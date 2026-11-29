@@ -1,0 +1,16 @@
+{
+  "name": "Siddharth Kumar | Senior Product Designer in Bangalore",
+  "short_name": "Siddharth Kumar",
+  "description": "Senior Product Designer in Bangalore, India. Currently designing Gaming on Google TV at Google. Previously at Rippling and Atlassian.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f8f7",
+  "theme_color": "#f8f8f7",
+  "icons": [
+    {
+      "src": "/assets/framerusercontent.com/images/cntvf9o3EKGV31MndaUfIkPbo4.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}
