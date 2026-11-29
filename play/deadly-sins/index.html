@@ -827,6 +827,93 @@
       .tester-input { font-size: 52px; }
     }
 
+    /* Deadly Sins Editorial Specimen & Poster Galleries */
+    .ds-gallery-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 2px solid var(--grid-line);
+      border-left: 2px solid var(--grid-line);
+      background: var(--bg-paper);
+    }
+    @media (max-width: 760px) { .ds-gallery-2 { grid-template-columns: 1fr; } }
+
+    .ds-gallery-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 2px solid var(--grid-line);
+      border-left: 2px solid var(--grid-line);
+      background: var(--bg-paper);
+    }
+    @media (max-width: 880px) { .ds-gallery-3 { grid-template-columns: 1fr; } }
+
+    .ds-gallery-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 2px solid var(--grid-line);
+      border-left: 2px solid var(--grid-line);
+      background: var(--bg-paper);
+    }
+    @media (max-width: 960px) { .ds-gallery-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    .ds-plate {
+      border-right: 2px solid var(--grid-line);
+      border-bottom: 2px solid var(--grid-line);
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-paper);
+      overflow: hidden;
+    }
+    .ds-plate img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .ds-plate-poster img {
+      width: 100%;
+      aspect-ratio: 1 / 1.41;
+      object-fit: cover;
+      display: block;
+    }
+    .ds-plate-square img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+    }
+    .ds-plate-cap {
+      padding: 12px 16px;
+      border-top: 1.5px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--bg-paper);
+    }
+    .ds-plate-cap strong {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 20px;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--ink-pure);
+    }
+    .ds-banner-frame {
+      border: 2px solid var(--grid-line);
+      background: #141416;
+      overflow: hidden;
+    }
+    .ds-banner-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .ds-stack-gap { margin-top: 24px; }
+
     /* Stats for Nerds Specs Grid (3x2) */
     .specs-grid {
       display: grid;
@@ -1448,15 +1535,121 @@
           <span class="figma-node bl"></span><span class="figma-node br"></span>
 
           <div class="stats-grid">
-            <div class="stat-cell"><div class="stat-num">Display</div><p class="stat-copy">Engineered specifically for large-format headlines, album covers, and editorial mastheads.</p></div>
-            <div class="stat-cell"><div class="stat-num">Free</div><p class="stat-copy">Shared openly with designers and makers for personal posters and creative experiments.</p></div>
-            <div class="stat-cell"><div class="stat-num">Custom</div><p class="stat-copy">Hand-drawn Bezier curves tuned for tight tracking and dramatic silhouette rhythm.</p></div>
+            <div class="stat-cell"><div class="stat-num">854</div><p class="stat-copy">hand-crafted glyphs in total, with 122 modular characters spanning each of the seven variable weights.</p></div>
+            <div class="stat-cell"><div class="stat-num">14,884</div><p class="stat-copy">precision kerning pairs tuned per weight so dramatic display headlines lock tightly without optical gaps.</p></div>
+            <div class="stat-cell"><div class="stat-num">7 Weights</div><p class="stat-copy">continuous variable weight axis from razor-thin hairlines (1) to brutalist Heavy slabs (1000).</p></div>
           </div>
 
           <div class="impact-grid">
             <div class="impact-cell"><h3>Design Inspiration</h3><p>Explores tension between rigid architectural geometry and sharp diagonal cuts, giving uppercase and display titles unmistakable punch.</p></div>
             <div class="impact-cell"><h3>Best Use Cases</h3><p>Posters, zines, exhibition graphics, motion title cards, and bold hero statements where type acts as the primary illustration.</p></div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3B. SPECIMEN PLATES & VECTOR ANATOMY -->
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-kicker">Specimen Plates · Construction &amp; Blueprints</div>
+        <h2 class="sec-title">Sharp cuts, ligatures, and Bezier precision.</h2>
+        <p class="sec-sub">Every letterform was engineered on a strict angular grid with diamond terminals, bespoke ligatures, currency symbols, and crisp vector node symmetry.</p>
+
+        <!-- Dramatic Red-on-Dark Wordmark Specimens -->
+        <div class="ds-gallery-2">
+          <div class="ds-plate">
+            <img src="/assets/deadly-sins/word-murder.png" alt="Deadly Sins specimen displaying MURDER in bold red on charcoal" loading="lazy">
+            <div class="ds-plate-cap"><strong>Display Lockup</strong><span>Heavy · Crimson on Charcoal</span></div>
+          </div>
+          <div class="ds-plate">
+            <img src="/assets/deadly-sins/word-barbaric.png" alt="Deadly Sins specimen displaying BARBARIC in red on black" loading="lazy">
+            <div class="ds-plate-cap"><strong>Angular Rhythm</strong><span>Heavy · High-Impact Titling</span></div>
+          </div>
+        </div>
+
+        <!-- Vector Wireframe & Node Anatomy -->
+        <div class="ds-gallery-2 ds-stack-gap">
+          <div class="ds-plate">
+            <img src="/assets/deadly-sins/anatomy-s.png" alt="Iterative wireframe geometry studies for the Deadly Sins letter S" loading="lazy">
+            <div class="ds-plate-cap"><strong>Glyph Exploration · S</strong><span>Modular Cut Iterations</span></div>
+          </div>
+          <div class="ds-plate">
+            <img src="/assets/deadly-sins/anatomy-y.png" alt="Bezier anchor-point anatomy for the Deadly Sins lowercase y" loading="lazy">
+            <div class="ds-plate-cap"><strong>Node Anatomy · y</strong><span>Minimal Bezier Construction</span></div>
+          </div>
+        </div>
+
+        <!-- Cobalt Blueprint Character Sheets -->
+        <div class="ds-gallery-3 ds-stack-gap">
+          <div class="ds-plate">
+            <img src="/assets/deadly-sins/specimen-glyph-sets.png" alt="Deadly Sins numerals and punctuation blueprint sheet" loading="lazy">
+            <div class="ds-plate-cap"><strong>Glyph Sets</strong><span>Numerals &amp; Punctuation</span></div>
+          </div>
+          <div class="ds-plate">
+            <img src="/assets/deadly-sins/specimen-ligatures.png" alt="Deadly Sins discretionary and standard ligatures blueprint sheet" loading="lazy">
+            <div class="ds-plate-cap"><strong>Ligatures</strong><span>Tj · fb · fa · ff · ffi · fi · fl · ft</span></div>
+          </div>
+          <div class="ds-plate">
+            <img src="/assets/deadly-sins/specimen-special-chars.png" alt="Deadly Sins special characters and currency symbols blueprint sheet" loading="lazy">
+            <div class="ds-plate-cap"><strong>Special Characters</strong><span>Currency &amp; Symbols</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3C. DEADLY SINS IN USE: POSTERS, PACKAGING & TICKETS -->
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-kicker">Deadly Sins in Use · Posters &amp; Packaging</div>
+        <h2 class="sec-title">Built to own cinema posters, labels, and sleeves.</h2>
+        <p class="sec-sub">From razor-thin Interstellar titling to brutalist Oppenheimer and Django Unchained posters, craft spirits packaging, and metal concert stubs.</p>
+
+        <!-- Full-Width Oppenheimer Triptych -->
+        <div class="ds-banner-frame">
+          <img src="/assets/deadly-sins/poster-oppenheimer.jpg" alt="Oppenheimer poster triptych set in Deadly Sins display typeface" loading="lazy">
+          <div class="ds-plate-cap"><strong>Oppenheimer Triptych</strong><span>Deadly Sins Bold &amp; Heavy · Film Poster Study</span></div>
+        </div>
+
+        <!-- 4-Column Cinema Poster Wall -->
+        <div class="ds-gallery-4 ds-stack-gap">
+          <div class="ds-plate ds-plate-poster">
+            <img src="/assets/deadly-sins/poster-django.jpg" alt="Django Unchained movie poster set in Deadly Sins" loading="lazy">
+            <div class="ds-plate-cap"><strong>Django Unchained</strong><span>Heavy</span></div>
+          </div>
+          <div class="ds-plate ds-plate-poster">
+            <img src="/assets/deadly-sins/poster-interstellar.jpg" alt="Interstellar movie poster set in Deadly Sins Thin" loading="lazy">
+            <div class="ds-plate-cap"><strong>Interstellar</strong><span>Thin</span></div>
+          </div>
+          <div class="ds-plate ds-plate-poster">
+            <img src="/assets/deadly-sins/poster-shutter-island.jpg" alt="Shutter Island movie poster set in Deadly Sins" loading="lazy">
+            <div class="ds-plate-cap"><strong>Shutter Island</strong><span>Bold</span></div>
+          </div>
+          <div class="ds-plate ds-plate-poster">
+            <img src="/assets/deadly-sins/poster-get-out.jpg" alt="Get Out movie poster set in Deadly Sins" loading="lazy">
+            <div class="ds-plate-cap"><strong>Get Out</strong><span>Heavy</span></div>
+          </div>
+        </div>
+
+        <!-- 3-Column Key Art & Packaging Showcase -->
+        <div class="ds-gallery-3 ds-stack-gap">
+          <div class="ds-plate ds-plate-square">
+            <img src="/assets/deadly-sins/poster-deadly-sins.png" alt="Deadly Sins official cobalt blue long-shadow typeface poster" loading="lazy">
+            <div class="ds-plate-cap"><strong>Deadly Sins Key Art</strong><span>Specimen Poster</span></div>
+          </div>
+          <div class="ds-plate ds-plate-square">
+            <img src="/assets/deadly-sins/poster-castleblack.png" alt="Castleblack and Castleblue Scotch whiskey bottles set in Deadly Sins" loading="lazy">
+            <div class="ds-plate-cap"><strong>Castleblack &amp; Castleblue</strong><span>Spirits Packaging</span></div>
+          </div>
+          <div class="ds-plate ds-plate-square">
+            <img src="/assets/deadly-sins/poster-sinfulgulp.png" alt="Sinful Gulp Belgian Witbier craft beer can set in Deadly Sins" loading="lazy">
+            <div class="ds-plate-cap"><strong>Sinful Gulp Witbier</strong><span>Can Packaging</span></div>
+          </div>
+        </div>
+
+        <!-- Full-Width Slipknot & Black Sabbath Concert Tickets -->
+        <div class="ds-banner-frame ds-stack-gap">
+          <img src="/assets/deadly-sins/poster-vinyls.jpg" alt="Slipknot and Black Sabbath concert tickets set in Deadly Sins" loading="lazy">
+          <div class="ds-plate-cap"><strong>Slipknot &amp; Black Sabbath</strong><span>Concert Ticket Stubs · Heavy &amp; Light</span></div>
         </div>
       </div>
     </section>
