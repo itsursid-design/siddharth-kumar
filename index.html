@@ -98,7 +98,7 @@
       background-image: radial-gradient(rgba(17, 17, 19, 0.11) 1px, transparent 1px);
       background-size: 14px 14px;
       color: var(--ink);
-      overflow-x: hidden;
+      overflow-x: clip;
     }
     body.modal-open { overflow: hidden; }
     a { color: inherit; text-decoration: none; }
@@ -1504,7 +1504,7 @@
     </div>
   </section>
 
-  <!-- 6. PLAY (2 Items Side-by-Side: LookAway + Deadly Sans) -->
+  <!-- 6. PLAY (2 Items Side-by-Side: LookAway + Deadly Sins) -->
   <section class="showcase-section" id="play">
     <div class="wrap">
       <div class="showcase-header">
@@ -1542,8 +1542,8 @@
           </div>
         </article>
 
-        <!-- 2. Deadly Sans -->
-        <article class="work-cell" data-project="typefaces">
+        <!-- 2. Deadly Sins -->
+        <article class="work-cell" data-project="deadly">
           <div>
             <div class="wc-top">
               <span>Display Typeface</span>
@@ -1611,7 +1611,7 @@
     <div class="reader-inner">
       <div class="reader-kicker" id="rKicker"></div>
       <h2 class="reader-title" id="rTitle"></h2>
-      <img class="reader-img" id="rImg" src="" alt="">
+      <img class="reader-img" id="rImg" alt="">
       <p class="reader-desc" id="rDesc"></p>
       <div class="reader-ev" id="rEv"></div>
       <div class="reader-stats" id="rStats"></div>
@@ -2073,30 +2073,7 @@
     );
     mastheadObserver.observe(mastheadName);
 
-    // 3. Interactive Filter Tabs (All · Design Projects · Apps Built · Type & Craft)
-    const workGrid = document.getElementById("workGrid");
-    const tabBtns = document.querySelectorAll(".tab-btn");
-    const workCells = document.querySelectorAll(".work-cell");
-
-    function setTab(cat) {
-      tabBtns.forEach((b) => {
-        const isActive = b.dataset.tab === cat;
-        b.classList.toggle("active", isActive);
-        b.setAttribute("aria-selected", String(isActive));
-      });
-      workGrid.classList.toggle("is-filtered", cat !== "all");
-      workCells.forEach((cell) => {
-        const show = cat === "all" || cell.dataset.cat === cat;
-        cell.classList.toggle("hidden", !show);
-      });
-    }
-
-    tabBtns.forEach((btn) => btn.addEventListener("click", () => setTab(btn.dataset.tab)));
-
-    // Top nav Work / Play smoothly activate the matching tab too
-    document.querySelectorAll("[data-jump]").forEach((link) => {
-      link.addEventListener("click", () => setTab(link.dataset.jump));
-    });
+    // 3. Case Study Reader Modal
 
     // 4. Case Study Reader Modal with Deep Evidence
     const PROJECTS = {
