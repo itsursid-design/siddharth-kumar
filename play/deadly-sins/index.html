@@ -101,17 +101,27 @@
     /* Figma Component Frame + 4 Square Corner Nodes */
     .figma-frame {
       position: relative;
-      outline: 2px solid var(--figma-blue);
-      outline-offset: -1px;
+      outline: none;
+    }
+    main .figma-frame:not(.steps-grid):not(.specs-grid):not(.install-grid) {
+      border: 2px solid var(--grid-line);
+    }
+    main .figma-frame > .stats-grid {
+      border-top: none;
+      border-left: none;
+    }
+    main .figma-frame > .impact-grid {
+      border-left: none;
+    }
+    main .figma-frame > .stats-grid > .stat-cell:last-child,
+    main .figma-frame > .impact-grid > .impact-cell:last-child {
+      border-right: none;
+    }
+    main .figma-frame > .impact-grid > .impact-cell {
+      border-bottom: none;
     }
     .figma-node {
-      position: absolute;
-      width: 9px; height: 9px;
-      background: #ffffff;
-      border: 2px solid var(--figma-blue);
-      border-radius: 0;
-      z-index: 5;
-      pointer-events: none;
+      display: none;
     }
     .figma-node.tl { top: -4.5px; left: -4.5px; }
     .figma-node.tr { top: -4.5px; right: -4.5px; }
@@ -254,7 +264,7 @@
       font-weight: 600;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--figma-blue);
+      color: var(--muted);
       margin-bottom: 8px;
     }
     .sec-title {
