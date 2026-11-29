@@ -7,7 +7,7 @@
   <meta name="description" content="LookAway: A calm, native macOS Liquid Glass pill that reminds you to look away and blink 20 times every 20 minutes. Free and open source." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     @font-face {
       font-family: "Dirtyline";
@@ -103,7 +103,7 @@
       position: relative;
       outline: none;
     }
-    main .figma-frame:not(.steps-grid):not(.specs-grid):not(.install-grid) {
+    main .figma-frame:not(.steps-grid):not(.specs-grid):not(.install-grid):not(.cover-borderless) {
       border: 2px solid var(--grid-line);
     }
     main .figma-frame > .stats-grid {
@@ -448,24 +448,426 @@
       border-radius: 0;
     }
 
-    /* Live Demo Video: Vertically Truncated Bottom Half (shows top notch + pill cleanly!) */
-    .demo-video-crop {
+    /* Live v2 Demo Video + Caption Bar */
+    .v2-video-frame {
+      border: 2px solid var(--grid-line);
+      background: var(--bg-paper);
+    }
+    .v2-video-wrap {
       position: relative;
       width: 100%;
-      aspect-ratio: 16 / 5.4;
-      min-height: 220px;
+      aspect-ratio: 1376 / 768;
+      background: #e9eef7;
       overflow: hidden;
-      background: #e8eef6;
     }
-    .demo-video-crop video {
-      position: absolute;
-      top: 0;
-      left: 0;
+    .v2-video-wrap video {
       width: 100%;
-      height: 190%;
+      height: 100%;
       object-fit: cover;
-      object-position: top center;
       display: block;
+    }
+    .v2-media-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 10px 16px;
+      border-top: 2px solid var(--grid-line);
+      background: var(--bg-paper);
+    }
+    .la-brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .la-brand-icon {
+      position: relative;
+      width: 28px;
+      height: 28px;
+      border-radius: 22.4%;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 3px 8px rgba(18, 46, 86, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.7);
+    }
+    .la-brand-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .la-brand-icon::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.85), inset 0 -1px 1.5px rgba(110, 175, 250, 0.4);
+      pointer-events: none;
+    }
+    .la-brand-wordmark {
+      font-family: "SF Pro Rounded", ui-rounded, "Quicksand", "Inter", sans-serif;
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: #6b74b2;
+      line-height: 1;
+    }
+    .v2-sound-btn {
+      width: 36px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-pure);
+      background: #ffffff;
+      border: 2px solid var(--grid-line);
+      padding: 0;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+    .v2-sound-btn svg {
+      width: 17px;
+      height: 17px;
+      display: block;
+    }
+    .v2-sound-btn .icon-sound-on { display: none; }
+    .v2-sound-btn .icon-sound-off { display: block; }
+    .v2-sound-btn.is-unmuted .icon-sound-on { display: block; }
+    .v2-sound-btn.is-unmuted .icon-sound-off { display: none; }
+    .v2-sound-btn:hover,
+    .v2-sound-btn.is-unmuted {
+      background: var(--ink-pure);
+      border-color: var(--ink-pure);
+      color: #ffffff;
+    }
+
+    /* Interactive 3-Style Switcher (Auto-Cycling 3s Timer + Live Component Morphing) */
+    .styles-switcher {
+      border: 2px solid var(--grid-line);
+      background: var(--bg-paper);
+    }
+    .style-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-bottom: 2px solid var(--grid-line);
+    }
+    @media (max-width: 640px) {
+      .style-tabs { grid-template-columns: 1fr; }
+    }
+    .style-tab {
+      position: relative;
+      appearance: none;
+      text-align: left;
+      background: var(--bg-paper);
+      border: none;
+      border-right: 2px solid var(--grid-line);
+      padding: 16px 20px 18px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: background 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .style-tab:last-child { border-right: none; }
+    @media (max-width: 640px) {
+      .style-tab { border-right: none; border-bottom: 2px solid var(--grid-line); }
+      .style-tab:last-child { border-bottom: none; }
+    }
+    .style-tab:hover {
+      background: var(--bg-hover);
+    }
+    .style-tab.is-active {
+      background: var(--bg-hover);
+    }
+    .style-tab-progress {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: rgba(47, 107, 255, 0.14);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .style-tab.is-active .style-tab-progress {
+      opacity: 1;
+    }
+    .style-tab-progress::after {
+      content: "";
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: var(--figma-blue);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    .style-tab.is-active.is-timing .style-tab-progress::after {
+      animation: styleTabTimer 3s linear forwards;
+    }
+    @keyframes styleTabTimer {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    .style-tab-kicker {
+      font-family: "Inter", sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--dim);
+      transition: color 0.2s ease;
+    }
+    .style-tab.is-active .style-tab-kicker {
+      color: var(--figma-blue);
+    }
+    .style-tab-title {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 23px;
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--ink-pure);
+    }
+    .style-tab-meta {
+      font-family: "Inter", sans-serif;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Live Morphing MacBook Notch Stage (Static Frame, Morphing Liquid Glass HUD) */
+    .style-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1376 / 768;
+      background: #e9eef7;
+      overflow: hidden;
+      container-type: inline-size;
+    }
+    .style-stage-bg,
+    .style-stage-notch {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      user-select: none;
+      pointer-events: none;
+    }
+    .style-stage-bg { z-index: 1; }
+    .style-stage-notch { z-index: 4; }
+
+    .la-hud {
+      --spring: cubic-bezier(0.32, 1.16, 0.42, 1);
+      position: absolute;
+      left: 50%;
+      top: 17.7cqw;
+      transform: translateX(-50%);
+      width: 40.2cqw;
+      height: 7.7cqw;
+      padding: 0 1.45cqw;
+      border-radius: 999px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.45cqw;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(248, 250, 252, 0.72) 100%);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      box-shadow:
+        0 1.3cqw 2.8cqw -0.5cqw rgba(15, 23, 42, 0.16),
+        0 0.35cqw 0.8cqw rgba(15, 23, 42, 0.08),
+        inset 0 1px 1.5px rgba(255, 255, 255, 0.96),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.65);
+      font-family: "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      transition:
+        top 0.56s var(--spring),
+        width 0.56s var(--spring),
+        height 0.56s var(--spring),
+        padding 0.56s var(--spring),
+        border-radius 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+        background 0.42s ease,
+        box-shadow 0.48s ease;
+      will-change: width, height, top, border-radius;
+    }
+
+    /* State 2: Large Pill */
+    .la-hud[data-style="large"] {
+      top: 17.8cqw;
+      width: 50.9cqw;
+      height: 10.15cqw;
+      padding: 0 2.05cqw;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(248, 250, 252, 0.74) 100%);
+      box-shadow:
+        0 1.6cqw 3.4cqw -0.6cqw rgba(15, 23, 42, 0.19),
+        0 0.45cqw 1cqw rgba(15, 23, 42, 0.09),
+        inset 0 1px 1.5px rgba(255, 255, 255, 0.96),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.68);
+    }
+
+    /* State 3: Expanded Notch (tucks seamlessly behind black MacBook notch!) */
+    .la-hud[data-style="notch"] {
+      top: 11.15cqw;
+      width: 51.4cqw;
+      height: 14.35cqw;
+      padding: 4.9cqw 2.4cqw 0.3cqw;
+      border-radius: 0 0 2.75cqw 2.75cqw;
+      background: linear-gradient(180deg, rgba(24, 26, 31, 0.82) 0%, rgba(44, 48, 56, 0.72) 100%);
+      backdrop-filter: blur(28px) saturate(150%);
+      -webkit-backdrop-filter: blur(28px) saturate(150%);
+      box-shadow:
+        0 1.8cqw 3.6cqw -0.6cqw rgba(0, 0, 0, 0.34),
+        0 0.5cqw 1.1cqw rgba(0, 0, 0, 0.18),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.22),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+    }
+
+    .la-hud-left {
+      display: flex;
+      align-items: center;
+      gap: 1.5cqw;
+      min-width: 0;
+      transition: gap 0.52s var(--spring);
+    }
+    .la-hud[data-style="large"] .la-hud-left,
+    .la-hud[data-style="notch"] .la-hud-left {
+      gap: 1.85cqw;
+    }
+
+    .la-hud-ring {
+      position: relative;
+      width: 4.55cqw;
+      height: 4.55cqw;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: width 0.54s var(--spring), height 0.54s var(--spring);
+    }
+    .la-hud[data-style="large"] .la-hud-ring {
+      width: 5.95cqw;
+      height: 5.95cqw;
+    }
+    .la-hud[data-style="notch"] .la-hud-ring {
+      width: 5.3cqw;
+      height: 5.3cqw;
+    }
+    .la-hud-ring svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+    .la-ring-track {
+      fill: none;
+      stroke: rgba(15, 23, 42, 0.13);
+      stroke-width: 3.1;
+      transition: stroke 0.38s ease;
+    }
+    .la-hud[data-style="notch"] .la-ring-track {
+      stroke: rgba(255, 255, 255, 0.22);
+    }
+    .la-ring-prog {
+      fill: none;
+      stroke: #0084ff;
+      stroke-width: 3.1;
+      stroke-linecap: round;
+      stroke-dasharray: 100.53;
+      stroke-dashoffset: 72;
+      transition: stroke 0.38s ease;
+    }
+    .la-hud[data-style="notch"] .la-ring-prog {
+      stroke: #34c8ff;
+    }
+    .la-ring-num {
+      position: relative;
+      z-index: 1;
+      font-size: 1.42cqw;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1;
+      transition: font-size 0.52s var(--spring), color 0.36s ease;
+    }
+    .la-hud[data-style="large"] .la-ring-num { font-size: 1.82cqw; }
+    .la-hud[data-style="notch"] .la-ring-num { font-size: 1.62cqw; color: #ffffff; }
+
+    .la-hud-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 0.18cqw;
+      min-width: 0;
+    }
+    .la-hud-title {
+      font-size: 1.82cqw;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: #0f172a;
+      white-space: nowrap;
+      transition: font-size 0.52s var(--spring), color 0.36s ease;
+    }
+    .la-hud[data-style="large"] .la-hud-title { font-size: 2.18cqw; }
+    .la-hud[data-style="notch"] .la-hud-title { font-size: 1.96cqw; color: #ffffff; }
+
+    .la-hud-sub {
+      font-size: 1.38cqw;
+      font-weight: 500;
+      line-height: 1.2;
+      color: #525866;
+      white-space: nowrap;
+      transition: font-size 0.52s var(--spring), color 0.36s ease;
+    }
+    .la-hud[data-style="large"] .la-hud-sub { font-size: 1.62cqw; }
+    .la-hud[data-style="notch"] .la-hud-sub { font-size: 1.48cqw; color: rgba(255, 255, 255, 0.78); }
+
+    .la-hud-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.72cqw;
+      flex-shrink: 0;
+      transition: gap 0.52s var(--spring);
+    }
+    .la-hud[data-style="large"] .la-hud-actions { gap: 0.9cqw; }
+    .la-hud[data-style="notch"] .la-hud-actions { gap: 0.8cqw; }
+
+    .la-hud-circle {
+      width: 3.3cqw;
+      height: 3.3cqw;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.08);
+      color: #1e2430;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition:
+        width 0.52s var(--spring),
+        height 0.52s var(--spring),
+        background 0.38s ease,
+        color 0.36s ease;
+    }
+    .la-hud[data-style="large"] .la-hud-circle {
+      width: 4.05cqw;
+      height: 4.05cqw;
+    }
+    .la-hud[data-style="notch"] .la-hud-circle {
+      width: 3.55cqw;
+      height: 3.55cqw;
+      background: rgba(255, 255, 255, 0.16);
+      color: rgba(255, 255, 255, 0.94);
+    }
+    .la-hud-circle svg {
+      width: 46%;
+      height: 46%;
+      display: block;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .la-hud, .la-hud * { transition-duration: 0.01ms !important; }
+      .style-tab.is-active.is-timing .style-tab-progress::after { animation: none; transform: scaleX(1); }
     }
 
     /* 3-Step Portrait Rhythm Cards (3 vertical portrait cards desktop, horizontal image-left / text-right on mobile!) */
@@ -1008,7 +1410,7 @@
         </div>
 
         <div class="head-actions">
-          <a class="figma-btn" href="https://github.com/itsursid-design/LookAway/releases/download/v2.0/LookAway-v2.dmg">
+          <a class="figma-btn" href="https://github.com/itsursid-design/LookAway/releases/download/v2.0/LookAway-v2.dmg" download>
             <span class="btn-node tl"></span><span class="btn-node tr"></span>
             <span class="btn-node bl"></span><span class="btn-node br"></span>
             Download for macOS ↓
@@ -1027,9 +1429,7 @@
     <!-- 2. HERO COVER PICTURE (Liquid Glass App Icon) -->
     <section class="section" style="padding-top: 0;">
       <div class="wrap">
-        <div class="figma-frame">
-          <span class="figma-node tl"></span><span class="figma-node tr"></span>
-          <span class="figma-node bl"></span><span class="figma-node br"></span>
+        <div class="figma-frame cover-borderless">
           <div class="lookaway-glass-cover">
             <div class="lookaway-glass-tile">
               <img src="/assets/lookaway/AppIcon.png" alt="LookAway macOS Liquid Glass App Icon">
@@ -1081,19 +1481,112 @@
       </div>
     </section>
 
-    <!-- 4. RIGHT UNDER YOUR NOTCH (Merged In Motion + Widget Render) -->
+    <!-- 4A. LIVE V2 DEMO VIDEO (Menu Bar Popover + All 3 Styles + Audio) -->
     <section class="section">
       <div class="wrap">
-        <div class="sec-kicker">Right Under Your Notch</div>
-        <h2 class="sec-title">Translucent, calm, and never in the way.</h2>
+        <div class="sec-kicker">In Motion · LookAway v2.0</div>
+        <h2 class="sec-title">Lives quietly in your menu bar until you need a break.</h2>
         <p class="sec-sub">
-          No full-screen lockouts and no jarring popups stealing keyboard focus. Built with Apple's native Liquid Glass material so whatever you're reading stays softly visible behind it, with a one-tap speaker toggle and skip button right on the pill.
+          Click the centered menu bar popover to switch between Compact Pill, Large Pill, and Expanded Notch, customize work intervals from 10 minutes to 1 hour, and let LookAway pace 20 gentle blinks across all connected displays.
         </p>
 
-        <div class="flush-media-frame figma-frame">
+        <div class="v2-video-frame figma-frame">
           <span class="figma-node tl"></span><span class="figma-node tr"></span>
           <span class="figma-node bl"></span><span class="figma-node br"></span>
-          <img src="/assets/lookaway/widget-render.png" alt="LookAway Liquid Glass Pill in Action" loading="lazy">
+          <div class="v2-video-wrap">
+            <video id="lookaway-demo-video" src="/assets/lookaway/LookAway-v2-Demo.mp4" poster="/assets/lookaway/v2-style-compact.png" autoplay loop muted playsinline controls></video>
+          </div>
+          <div class="v2-media-bar">
+            <div class="la-brand-lockup" aria-label="LookAway">
+              <span class="la-brand-icon">
+                <img src="/assets/lookaway/AppIcon.png" alt="" aria-hidden="true">
+              </span>
+              <span class="la-brand-wordmark">LookAway</span>
+            </div>
+            <button id="lookaway-sound-toggle" class="v2-sound-btn" type="button" aria-label="Unmute sound" aria-pressed="false" title="Unmute sound">
+              <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <line x1="23" y1="9" x2="17" y2="15"></line>
+                <line x1="17" y1="9" x2="23" y2="15"></line>
+              </svg>
+              <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4B. 3 LIQUID GLASS STYLES (Interactive Auto-Cycling Morphing Switcher) -->
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-kicker">Right Under Your Notch · 3 Visual Styles</div>
+        <h2 class="sec-title">Translucent, calm, and never in the way.</h2>
+        <p class="sec-sub">
+          No full-screen lockouts and no jarring popups stealing keyboard focus. Pick the exact presence that fits your workspace, built with Apple's native Liquid Glass material so whatever you're reading stays softly visible behind it.
+        </p>
+
+        <div class="styles-switcher figma-frame" id="lookaway-styles-switcher">
+          <div class="style-tabs" role="tablist" aria-label="LookAway Notification Styles">
+            <button class="style-tab is-active" type="button" role="tab" aria-selected="true" data-style="compact">
+              <span class="style-tab-kicker">01 · Default</span>
+              <span class="style-tab-title">Compact Pill</span>
+              <span class="style-tab-meta">Minimal floating capsule</span>
+              <span class="style-tab-progress" aria-hidden="true"></span>
+            </button>
+
+            <button class="style-tab" type="button" role="tab" aria-selected="false" data-style="large">
+              <span class="style-tab-kicker">02 · Spacious</span>
+              <span class="style-tab-title">Large Pill</span>
+              <span class="style-tab-meta">Bigger ring &amp; controls</span>
+              <span class="style-tab-progress" aria-hidden="true"></span>
+            </button>
+
+            <button class="style-tab" type="button" role="tab" aria-selected="false" data-style="notch">
+              <span class="style-tab-kicker">03 · Integrated</span>
+              <span class="style-tab-title">Expanded Notch</span>
+              <span class="style-tab-meta">Flush dark Liquid Glass</span>
+              <span class="style-tab-progress" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="style-stage" aria-live="polite">
+            <img class="style-stage-bg" src="/assets/lookaway/v2-style-backdrop.png" alt="MacBook desktop backdrop with camera notch" loading="lazy">
+
+            <div id="lookaway-hud" class="la-hud" data-style="compact" role="img" aria-label="LookAway Compact Pill preview">
+              <div class="la-hud-left">
+                <div class="la-hud-ring">
+                  <svg viewBox="0 0 36 36" aria-hidden="true">
+                    <circle class="la-ring-track" cx="18" cy="18" r="16"></circle>
+                    <circle class="la-ring-prog" cx="18" cy="18" r="16"></circle>
+                  </svg>
+                  <span class="la-ring-num">19</span>
+                </div>
+                <div class="la-hud-copy">
+                  <span class="la-hud-title">Blink 20 times</span>
+                  <span class="la-hud-sub">Blink 3 / 20</span>
+                </div>
+              </div>
+              <div class="la-hud-actions" aria-hidden="true">
+                <span class="la-hud-circle">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                  </svg>
+                </span>
+                <span class="la-hud-circle">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                  </svg>
+                </span>
+              </div>
+            </div>
+
+            <img class="style-stage-notch" src="/assets/lookaway/v2-notch-overlay.png" alt="" aria-hidden="true">
+          </div>
         </div>
       </div>
     </section>
@@ -1220,7 +1713,7 @@
             </ol>
 
             <div class="cta-row">
-              <a class="figma-btn" href="https://github.com/itsursid-design/LookAway/releases/download/v2.0/LookAway-v2.dmg">
+              <a class="figma-btn" href="https://github.com/itsursid-design/LookAway/releases/download/v2.0/LookAway-v2.dmg" download>
                 <span class="btn-node tl"></span><span class="btn-node tr"></span>
                 <span class="btn-node bl"></span><span class="btn-node br"></span>
                 Download for macOS ↓
@@ -1314,6 +1807,87 @@ open LookAway.app</pre>
         });
       });
     });
+
+    // Icon-only sound toggle for v2 demo video
+    const demoVideo = document.getElementById("lookaway-demo-video");
+    const soundBtn = document.getElementById("lookaway-sound-toggle");
+    if (demoVideo && soundBtn) {
+      const syncSoundBtn = () => {
+        const unmuted = !demoVideo.muted;
+        const label = unmuted ? "Mute sound" : "Unmute sound";
+        soundBtn.classList.toggle("is-unmuted", unmuted);
+        soundBtn.setAttribute("aria-label", label);
+        soundBtn.setAttribute("title", label);
+        soundBtn.setAttribute("aria-pressed", String(unmuted));
+      };
+      soundBtn.addEventListener("click", () => {
+        demoVideo.muted = !demoVideo.muted;
+        if (!demoVideo.muted) demoVideo.play().catch(() => {});
+        syncSoundBtn();
+      });
+      demoVideo.addEventListener("volumechange", syncSoundBtn);
+      syncSoundBtn();
+    }
+
+    // Interactive 3-Style Live Morph Switcher (auto-cycles every 3s, click overrides & resets timer)
+    const styleTabs = Array.from(document.querySelectorAll(".style-tab"));
+    const hudEl = document.getElementById("lookaway-hud");
+    const styleLabels = {
+      compact: "LookAway Compact Pill preview",
+      large: "LookAway Large Pill preview",
+      notch: "LookAway Expanded Notch preview"
+    };
+    const CYCLE_MS = 3000;
+    let activeIdx = 0;
+    let cycleTimer = null;
+
+    const activateStyle = (index, restartTimer = true) => {
+      if (!styleTabs.length) return;
+      activeIdx = ((index % styleTabs.length) + styleTabs.length) % styleTabs.length;
+      const activeTab = styleTabs[activeIdx];
+      const styleKey = activeTab.dataset.style || "compact";
+
+      styleTabs.forEach((tab, i) => {
+        const isCurrent = i === activeIdx;
+        tab.classList.toggle("is-active", isCurrent);
+        tab.classList.remove("is-timing");
+        tab.setAttribute("aria-selected", String(isCurrent));
+      });
+
+      if (hudEl) {
+        hudEl.dataset.style = styleKey;
+        hudEl.setAttribute("aria-label", styleLabels[styleKey] || "LookAway preview");
+      }
+
+      if (restartTimer) {
+        clearTimeout(cycleTimer);
+        // Restart the 3s tab progress bar cleanly on the next frame
+        void activeTab.offsetWidth;
+        activeTab.classList.add("is-timing");
+        cycleTimer = setTimeout(() => {
+          if (!document.hidden) {
+            activateStyle(activeIdx + 1, true);
+          }
+        }, CYCLE_MS);
+      }
+    };
+
+    styleTabs.forEach((tab, idx) => {
+      tab.addEventListener("click", () => {
+        activateStyle(idx, true);
+      });
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        clearTimeout(cycleTimer);
+        styleTabs.forEach((t) => t.classList.remove("is-timing"));
+      } else {
+        activateStyle(activeIdx, true);
+      }
+    });
+
+    activateStyle(0, true);
   </script>
 </body>
 </html>
