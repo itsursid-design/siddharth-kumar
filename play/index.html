@@ -212,6 +212,59 @@
     }
     .card:hover .c-media img { transform: scale(1.03); }
 
+    /* LookAway Liquid Glass App Icon Cover */
+    .lookaway-glass-cover {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.9) 0%, transparent 52%),
+        radial-gradient(circle at 75% 80%, rgba(164, 206, 248, 0.65) 0%, transparent 55%),
+        linear-gradient(145deg, #e7f1fb 0%, #d2e4f8 55%, #c5dcf5 100%);
+      overflow: hidden;
+    }
+    .lookaway-glass-tile {
+      position: relative;
+      height: 76%;
+      aspect-ratio: 1 / 1;
+      border-radius: 24%;
+      padding: 6px;
+      background: rgba(255, 255, 255, 0.34);
+      backdrop-filter: blur(14px) saturate(1.45);
+      -webkit-backdrop-filter: blur(14px) saturate(1.45);
+      box-shadow:
+        0 20px 40px rgba(24, 58, 102, 0.22),
+        0 4px 12px rgba(24, 58, 102, 0.12),
+        inset 0 2px 1px rgba(255, 255, 255, 0.92),
+        inset 0 -2px 3px rgba(255, 255, 255, 0.35),
+        0 0 0 1px rgba(255, 255, 255, 0.65);
+      overflow: hidden;
+      transition: transform 0.5s var(--ease);
+    }
+    .card:hover .lookaway-glass-tile { transform: scale(1.05); }
+    .lookaway-glass-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 21%;
+      transform: none !important;
+    }
+    .lookaway-glass-tile::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.58) 0%,
+        rgba(255, 255, 255, 0.18) 34%,
+        rgba(255, 255, 255, 0.0) 50%,
+        rgba(255, 255, 255, 0.22) 100%
+      );
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      pointer-events: none;
+    }
+
     .card h2 {
       font-family: "Instrument Serif", Georgia, serif;
       font-size: clamp(26px, 2.5vw, 36px);
@@ -433,7 +486,7 @@
 
         <a class="card" data-cat="apps" href="https://siddharthkumar.pages.dev/play/lookaway/" target="_blank" rel="noopener">
           <div class="c-top"><span>Native macOS app</span><span class="c-tag">Available for free</span></div>
-          <div class="c-media" style="background: #f4f7fb; padding: 14px;"><img src="/assets/lookaway/AppIcon.png" alt="LookAway" style="object-fit: contain;"></div>
+          <div class="c-media lookaway-glass-cover"><div class="lookaway-glass-tile"><img src="/assets/lookaway/AppIcon.png" alt="LookAway"></div></div>
           <h2>LookAway: <em>Rest your eyes, effortlessly</em></h2>
           <p>A clinically proven 20-blink reminder to rest your eyes on macOS.</p>
           <div class="c-foot">
