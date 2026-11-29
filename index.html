@@ -10,6 +10,49 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Six+Caps&display=swap" rel="stylesheet">
   <style>
+    @font-face {
+      font-family: "Dirtyline";
+      src: url("/assets/fonts/Dirtyline-36daysoftype-2022.otf") format("opentype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Galgo";
+      src: url("/assets/fonts/Galgo-Light.otf") format("opentype");
+      font-weight: 300;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Dirtyline";
+      src: url("/assets/fonts/Dirtyline-36daysoftype-2022.otf") format("opentype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Galgo";
+      src: url("/assets/fonts/Galgo-Regular.otf") format("opentype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Dirtyline";
+      src: url("/assets/fonts/Dirtyline-36daysoftype-2022.otf") format("opentype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Galgo";
+      src: url("/assets/fonts/Galgo-Bold.otf") format("opentype");
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
     :root {
       --bg: #151618;
       --bg-paper: #1b1c1f;
@@ -75,29 +118,20 @@
       height: 50px;
       gap: 16px;
     }
-    .live-meta {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      white-space: nowrap;
+    .nav-brand-scroll {
+      font-family: "Dirtyline", "Galgo", sans-serif;
+      font-size: 24px;
+      line-height: 1;
+      color: var(--ink);
+      opacity: 0;
+      transform: translateY(-120%);
+      pointer-events: none;
+      transition: opacity 0.26s var(--ease), transform 0.28s var(--ease);
     }
-    .live-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent-green);
-      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.6);
-      animation: pulse-live 2.2s infinite;
-    }
-    @keyframes pulse-live {
-      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55); }
-      70% { box-shadow: 0 0 0 6px rgba(52, 211, 153, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    .top-bar.show-brand .nav-brand-scroll {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
     }
 
     .top-nav {
@@ -147,17 +181,15 @@
 
     .masthead-name {
       display: inline-block;
-      font-family: "Six Caps", sans-serif;
+      font-family: "Dirtyline", "Galgo", sans-serif;
       font-weight: 400;
-      text-transform: uppercase;
+      text-transform: none;
       color: var(--ink);
-      line-height: 0.82;
-      letter-spacing: 0.015em;
-      font-size: 20vw;
+      line-height: 0.92;
+      letter-spacing: 0;
+      font-size: 16vw;
       white-space: nowrap;
       user-select: none;
-      transform: scaleY(1.20);
-      transform-origin: center center;
     }
 
     /* Uniform 1px hairlines (no thicker top line!) */
@@ -197,64 +229,80 @@
     }
 
     /* ==========================================================================
-       3. HERO EDITORIAL INTRO (Starts Right After Masthead — Zero Extra Lines)
+       3. HERO EDITORIAL INTRO (9-Column Horizontal Page Grid)
     ========================================================================== */
     .intro-section {
-      padding: clamp(44px, 6vw, 80px) 0 clamp(36px, 5vw, 60px);
+      padding: clamp(52px, 6.5vw, 92px) 0 clamp(56px, 7vw, 96px);
     }
 
     .editorial-grid {
       display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: clamp(24px, 5vw, 72px);
+      grid-template-columns: repeat(9, minmax(0, 1fr));
+      gap: clamp(24px, 3vw, 48px);
       align-items: end;
     }
-    @media (max-width: 880px) {
-      .editorial-grid { grid-template-columns: 1fr; gap: 20px; }
+    .editorial-left {
+      grid-column: span 5;
     }
-
-    .editorial-h2 {
-      font-family: "Instrument Serif", Georgia, serif;
-      font-size: clamp(40px, 5.2vw, 74px);
-      font-weight: 400;
-      line-height: 1.02;
-      letter-spacing: -0.02em;
-      color: var(--ink-pure);
-    }
-    .editorial-h2 em {
-      font-style: italic;
-      color: var(--accent-amber);
-    }
-
     .editorial-body {
+      grid-column: span 4;
       font-size: 16px;
       line-height: 1.68;
       color: var(--muted);
     }
+    @media (max-width: 880px) {
+      .editorial-grid { grid-template-columns: 1fr; gap: 22px; }
+      .editorial-left, .editorial-body { grid-column: span 1; }
+    }
+
+    .sub-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .editorial-h2 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(44px, 5.4vw, 78px);
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      color: var(--ink-pure);
+    }
+
     .editorial-body strong {
       color: var(--ink);
       font-weight: 500;
     }
 
     /* ==========================================================================
-       4. COMPANIES LEDGER (Exact Order: Google, Rippling, Atlassian, OLX, Trident)
-          Larger, Full-Color, Dead-Center Logos + Years
+       4. PAST EXPERIENCE LEDGER (6-Col: Google spans 2 + 4 companies = 6)
     ========================================================================== */
     .companies-wrap {
-      padding-bottom: clamp(48px, 6vw, 80px);
+      padding-top: clamp(16px, 2.5vw, 32px);
+      padding-bottom: clamp(56px, 7vw, 92px);
     }
 
     .companies-ledger {
       border: 1px solid var(--rule);
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
       background: var(--bg-paper);
     }
+    .company-cell.span-2 {
+      grid-column: span 2;
+    }
     @media (max-width: 1024px) {
-      .companies-ledger { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .companies-ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .company-cell.span-2 { grid-column: span 2; }
     }
     @media (max-width: 640px) {
-      .companies-ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .companies-ledger { grid-template-columns: 1fr; }
+      .company-cell.span-2 { grid-column: span 1; }
     }
 
     .company-cell {
@@ -388,8 +436,42 @@
     .work-cell.hidden { display: none; }
     .work-cell:hover { background: var(--bg-hover); }
 
-    /* When filtered to a single category, make remaining cards clean balanced 6-col pairs */
-    .work-grid.is-filtered .work-cell { grid-column: span 6; }
+    .work-cell.span-12-horiz {
+      grid-column: span 12;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: clamp(24px, 3.2vw, 44px);
+      align-items: center;
+    }
+    .work-cell.span-12-horiz .wc-media {
+      margin-bottom: 0;
+    }
+    .work-cell.span-12-horiz .wc-horiz-body {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+    @media (max-width: 960px) {
+      .work-cell.span-12-horiz {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .section-more-link {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 3px;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .section-more-link:hover {
+      color: var(--ink-pure);
+      border-color: var(--ink-pure);
+    }
 
     @media (max-width: 960px) {
       .work-cell,
@@ -750,16 +832,13 @@
   </style>
 </head>
 <body>
-  <!-- 1. MINIMAL TOP BAR (Live Time Left · ONLY Work & Play Right) -->
-  <div class="top-bar">
+  <!-- 1. MINIMAL TOP BAR (Scroll-reveal Dirtyline Name Left · ONLY Work & Play Right) -->
+  <div class="top-bar" id="topBar">
     <div class="wrap top-bar-inner">
-      <div class="live-meta">
-        <span class="live-dot"></span>
-        <span>Bengaluru · <span id="topClockIST">--:--</span> IST</span>
-      </div>
+      <a class="nav-brand-scroll" href="#top" aria-label="Back to top">SidDhaRth KumAr</a>
       <nav class="top-nav" aria-label="Primary">
-        <a href="#work" data-jump="design">Work</a>
-        <a href="#work" data-jump="apps">Play</a>
+        <a href="/work/">Work</a>
+        <a href="/play/">Play</a>
       </nav>
     </div>
   </div>
@@ -768,7 +847,7 @@
   <header class="masthead" id="top">
     <div class="wrap">
       <div class="masthead-name-shell">
-        <h1 class="masthead-name" id="mastheadName">SIDDHARTH KUMAR</h1>
+        <h1 class="masthead-name" id="mastheadName">SidDhaRth KumAr</h1>
       </div>
 
       <div class="masthead-subbar">
@@ -781,112 +860,112 @@
     </div>
   </header>
 
-  <!-- 3. HERO EDITORIAL INTRO (Starts Directly With "Design makes tech edible") -->
+  <!-- 3. HERO EDITORIAL INTRO -->
   <section class="intro-section">
     <div class="wrap">
       <div class="editorial-grid">
-        <h2 class="editorial-h2">
-          Design makes tech <em>edible</em>—from living rooms to web &amp; mobile.
-        </h2>
+        <div class="editorial-left">
+          <div class="sub-label">Design Philosophy</div>
+          <h2 class="editorial-h2">Design makes tech edible.</h2>
+        </div>
 
         <p class="editorial-body">
-          <strong>Reimagining gaming on TV at Google.</strong> Designing consumer-focused,
-          AI-native experiences across TV, web, and mobile that position Google TV as the
-          world’s largest TV OS—bringing together systems craft and a hands-on maker culture
-          rooted in rapid prototyping and shipping.
+          A Senior Product Designer with 5+ years of experience in building scalable,
+          user-focused, and delightful solutions across enterprise and consumer domains.
+          <strong>Currently reimagining gaming on TV at Google.</strong>
         </p>
       </div>
     </div>
   </section>
 
-  <!-- 4. COMPANIES WORKED WITH — ACTUAL COLORFUL LOGOS, CENTERED, WITH YEARS -->
-  <section class="companies-wrap" aria-label="Companies worked with">
+  <!-- 4. PAST EXPERIENCE — GOOGLE (2-COL) + RIPPLING, ATLASSIAN, OLX, TRIDENT -->
+  <section class="companies-wrap" aria-label="Past Experience">
     <div class="wrap">
+      <div class="sub-label">Past Experience</div>
       <div class="companies-ledger">
-        <a class="company-cell" href="https://www.google.com/" target="_blank" rel="noopener">
+        <a class="company-cell span-2" href="https://www.google.com/" target="_blank" rel="noopener">
           <div class="company-logo-box">
-            <img class="google-logo" src="/assets/logos/google.svg" alt="Google">
+            <img class="google-logo" src="/assets/logos/google.svg" alt="Google" style="height:40px;">
           </div>
-          <span class="company-year current">2026 – Present</span>
+          <span class="company-year">Present</span>
         </a>
 
         <a class="company-cell" href="https://www.rippling.com/" target="_blank" rel="noopener">
           <div class="company-logo-box">
-            <img src="/assets/logos/rippling.svg" alt="Rippling">
+            <img src="/assets/logos/rippling.svg" alt="Rippling" style="height:34px;">
           </div>
-          <span class="company-year">2025</span>
+          <span class="company-year">2026</span>
         </a>
 
         <a class="company-cell" href="https://www.atlassian.com/" target="_blank" rel="noopener">
           <div class="company-logo-box">
-            <img src="/assets/logos/atlassian.svg" alt="Atlassian">
+            <img src="/assets/logos/atlassian-real.png" alt="Atlassian" style="height:40px;max-width:175px;">
           </div>
-          <span class="company-year">2022 – 2025</span>
+          <span class="company-year">2022–2026</span>
         </a>
 
         <a class="company-cell" href="https://www.olxgroup.com/" target="_blank" rel="noopener">
           <div class="company-logo-box">
-            <img src="/assets/logos/olx.svg" alt="OLX Group">
+            <img src="/assets/framerusercontent.com/images/WI7dQDE4UNLtY3Ul7uY2RYYwlk.png" alt="OLX Group" style="height:38px;filter:brightness(0) invert(0.95);">
           </div>
-          <span class="company-year">2021 – 2022</span>
+          <span class="company-year">2021</span>
         </a>
 
         <a class="company-cell" href="https://www.tridentindia.com/" target="_blank" rel="noopener">
           <div class="company-logo-box">
-            <img src="/assets/logos/trident.svg" alt="Trident Group">
+            <img src="/assets/logos/trident-official.svg" alt="Trident Group" style="height:44px;">
           </div>
-          <span class="company-year">2019 – 2020</span>
+          <span class="company-year">2019–2020</span>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- 5. UNIFIED INTERACTIVE WORK & PLAY GRID WITH FILTER TABS (NO DUPLICATION!) -->
+  <!-- 5. SELECTED WORK (3 Items: 1 Full-Width Horizontal + 2 Side-by-Side) -->
   <section class="showcase-section" id="work">
     <div class="wrap">
       <div class="showcase-header">
-        <h2 class="showcase-title">Selected Work &amp; Play</h2>
-
-        <div class="tab-bar" role="tablist" aria-label="Filter projects">
-          <button class="tab-btn active" data-tab="all" role="tab" aria-selected="true" type="button">All</button>
-          <button class="tab-btn" data-tab="design" role="tab" aria-selected="false" type="button">Design Projects</button>
-          <button class="tab-btn" data-tab="apps" role="tab" aria-selected="false" type="button">Apps Built</button>
-          <button class="tab-btn" data-tab="craft" role="tab" aria-selected="false" type="button">Type &amp; Craft</button>
-        </div>
+        <h2 class="showcase-title">Selected Work</h2>
+        <a class="section-more-link" href="/work/">View all work →</a>
       </div>
 
-      <div class="work-grid" id="workGrid">
-        <!-- 1. Opsgenie Migration -->
-        <article class="work-cell span-7" data-cat="design" data-project="opsgenie">
-          <div>
-            <div class="wc-top">
-              <span>ATLASSIAN · OPSGENIE → JSM · 2024</span>
-              <span class="wc-tag">UNDER NDA</span>
+      <div class="work-grid">
+        <!-- 1. Full-Width Horizontal Hero Work Card -->
+        <article class="work-cell span-12-horiz" data-project="opsgenie">
+          <div class="wc-media ratio-4-3 ratio-fit">
+            <img src="/assets/framerusercontent.com/images/HVKOeeI8sZ0okOWCvz3h7neC80I.png" alt="Opsgenie Migration">
+            <div class="hover-evidence">
+              <div class="he-item"><strong>Role &amp; Timeline</strong><span>Lead Product Designer · 8 Months</span></div>
+              <div class="he-item"><strong>Scope</strong><span>65+ stakeholders · 4 Continents</span></div>
+              <div class="he-item"><strong>Teams</strong><span>18 Eng · 9 PM · 9 Exec · 6 Commerce · 4 Legal</span></div>
+              <div class="he-item"><strong>Evidence</strong><span>Self-serve migration &amp; validation research</span></div>
             </div>
-            <div class="wc-media ratio-4-3 ratio-fit">
-              <img src="/assets/framerusercontent.com/images/HVKOeeI8sZ0okOWCvz3h7neC80I.png" alt="Opsgenie Migration">
-              <div class="hover-evidence">
-                <div class="he-item"><strong>Role &amp; Timeline</strong><span>Lead Product Designer · 8 Months</span></div>
-                <div class="he-item"><strong>Cross-Continent Scope</strong><span>65+ stakeholders · 4 Continents</span></div>
-                <div class="he-item"><strong>Teams Aligned</strong><span>18 Eng · 9 PM · 9 Exec · 6 Commerce · 4 Legal</span></div>
-                <div class="he-item"><strong>Evidence</strong><span>Self-serve migration flows &amp; validation research</span></div>
-              </div>
-            </div>
-            <h3 class="wc-title">Migrating 1 million customers &amp; 8 million users of Opsgenie</h3>
-            <p class="wc-desc">Architected self-serve migration flows from Opsgenie into Jira Service Management without disrupting mission-critical on-call alerting.</p>
           </div>
-          <div class="wc-foot">
-            <div class="wc-metrics">
-              <div><div class="m-val">-65%</div><div class="m-lbl">Support Tickets</div></div>
-              <div><div class="m-val">$80M</div><div class="m-lbl">Projected Revenue</div></div>
-              <div><div class="m-val">8M</div><div class="m-lbl">Users Migrated</div></div>
+
+          <div class="wc-horiz-body">
+            <div>
+              <div class="wc-top">
+                <span>ATLASSIAN · OPSGENIE → JSM · 2024</span>
+                <span class="wc-tag">UNDER NDA</span>
+              </div>
+              <h3 class="wc-title" style="font-size: clamp(32px, 3.2vw, 46px);">Migrating 1 million customers &amp; 8 million users of Opsgenie</h3>
+              <p class="wc-desc" style="font-size: 15px; margin-top: 12px;">
+                Architected self-serve migration flows from Opsgenie into Jira Service Management without disrupting mission-critical on-call alerting across four continents.
+              </p>
             </div>
-            <span class="wc-arrow">Inspect →</span>
+            <div class="wc-foot">
+              <div class="wc-metrics">
+                <div><div class="m-val">-65%</div><div class="m-lbl">Support Tickets</div></div>
+                <div><div class="m-val">$80M</div><div class="m-lbl">Projected Revenue</div></div>
+                <div><div class="m-val">8M</div><div class="m-lbl">Users Migrated</div></div>
+              </div>
+              <span class="wc-arrow">Inspect →</span>
+            </div>
           </div>
         </article>
 
-        <!-- 2. Jira iOS Widgets -->
-        <article class="work-cell span-5" data-cat="design" data-project="widgets">
+        <!-- 2. Bottom Left: Jira iOS Widgets -->
+        <article class="work-cell" data-project="widgets">
           <div>
             <div class="wc-top">
               <span>ATLASSIAN · JIRA IOS · 2023</span>
@@ -912,8 +991,46 @@
           </div>
         </article>
 
-        <!-- 3. LookAway (App Built) -->
-        <article class="work-cell span-6" data-cat="apps" data-project="lookaway">
+        <!-- 3. Bottom Right: IT Ops Onboarding -->
+        <article class="work-cell" data-project="onboarding">
+          <div>
+            <div class="wc-top">
+              <span>ATLASSIAN · JSM · 2023</span>
+              <span class="wc-tag">UNDER NDA</span>
+            </div>
+            <div class="wc-media ratio-contain">
+              <img src="/assets/framerusercontent.com/images/BZUjtWOLRkGtUhDb8PpUSf9AbyU.png" alt="IT Operations Onboarding">
+              <div class="hover-evidence">
+                <div class="he-item"><strong>Role &amp; Timeline</strong><span>Lead Designer · 6 Months</span></div>
+                <div class="he-item"><strong>Research</strong><span>20+ participant discovery sessions</span></div>
+              </div>
+            </div>
+            <h3 class="wc-title">Increasing discovery &amp; adoption of IT Operations</h3>
+            <p class="wc-desc">Turned buried enterprise ITSM capabilities into high-intent guided onboarding funnels across a 12-person PM &amp; Eng squad.</p>
+          </div>
+          <div class="wc-foot">
+            <div class="wc-metrics">
+              <div><div class="m-val">+80%</div><div class="m-lbl">Discovery</div></div>
+              <div><div class="m-val">-45%</div><div class="m-lbl">Config Time</div></div>
+            </div>
+            <span class="wc-arrow">Inspect →</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PLAY (2 Items Side-by-Side: LookAway + Mura Typeface) -->
+  <section class="showcase-section" id="play" style="padding-top: clamp(44px, 5.5vw, 72px);">
+    <div class="wrap">
+      <div class="showcase-header">
+        <h2 class="showcase-title">Play</h2>
+        <a class="section-more-link" href="/play/">Explore Play →</a>
+      </div>
+
+      <div class="work-grid">
+        <!-- 1. LookAway -->
+        <article class="work-cell" data-project="lookaway">
           <div>
             <div class="wc-top">
               <span>NATIVE MACOS · SWIFTUI · OPEN SOURCE</span>
@@ -938,131 +1055,29 @@
           </div>
         </article>
 
-        <!-- 4. IT Ops Onboarding -->
-        <article class="work-cell span-6" data-cat="design" data-project="onboarding">
+        <!-- 2. Mura Typeface -->
+        <article class="work-cell" data-project="typefaces">
           <div>
             <div class="wc-top">
-              <span>ATLASSIAN · JSM · 2023</span>
-              <span class="wc-tag">UNDER NDA</span>
-            </div>
-            <div class="wc-media ratio-contain">
-              <img src="/assets/framerusercontent.com/images/BZUjtWOLRkGtUhDb8PpUSf9AbyU.png" alt="IT Operations Onboarding">
-              <div class="hover-evidence">
-                <div class="he-item"><strong>Role &amp; Timeline</strong><span>Lead Designer · 6 Months</span></div>
-                <div class="he-item"><strong>Research</strong><span>20+ participant discovery sessions</span></div>
-              </div>
-            </div>
-            <h3 class="wc-title">Increasing discovery &amp; adoption of IT Operations</h3>
-            <p class="wc-desc">Turned buried enterprise ITSM capabilities into high-intent guided onboarding funnels across a 12-person PM &amp; Eng squad.</p>
-          </div>
-          <div class="wc-foot">
-            <div class="wc-metrics">
-              <div><div class="m-val">+80%</div><div class="m-lbl">Discovery</div></div>
-              <div><div class="m-val">-45%</div><div class="m-lbl">Config Time</div></div>
-            </div>
-            <span class="wc-arrow">Inspect →</span>
-          </div>
-        </article>
-
-        <!-- 5. Stakeholder Updates -->
-        <article class="work-cell span-4" data-cat="design" data-project="stakeholder">
-          <div>
-            <div class="wc-top">
-              <span>ATLASSIAN · 2024</span>
-              <span class="wc-tag">UNDER NDA</span>
-            </div>
-            <div class="wc-media ratio-16-10 ratio-fit">
-              <img src="/assets/framerusercontent.com/images/QF2ZpwtllmMRikAefo4PhW3fXo.png" alt="Stakeholder Updates">
-              <div class="hover-evidence">
-                <div class="he-item"><strong>Focus</strong><span>Proactive incident comms</span></div>
-                <div class="he-item"><strong>Growth</strong><span>45% JSM YoY growth</span></div>
-              </div>
-            </div>
-            <h3 class="wc-title">Standardising stakeholder updates</h3>
-            <p class="wc-desc">Empowered enterprise admins with structured outage communication templates and audience controls.</p>
-          </div>
-          <div class="wc-foot">
-            <div class="wc-metrics">
-              <div><div class="m-val">45%</div><div class="m-lbl">YoY Growth</div></div>
-            </div>
-            <span class="wc-arrow">Inspect →</span>
-          </div>
-        </article>
-
-        <!-- 6. OLX Speculative AI -->
-        <article class="work-cell span-4" data-cat="design" data-project="olx">
-          <div>
-            <div class="wc-top">
-              <span>OLX GROUP · 2022</span>
+              <span>ORIGINAL TYPEFACE · DISPLAY</span>
               <span class="wc-tag live">BEHANCE</span>
             </div>
-            <div class="wc-media ratio-144 ratio-fit">
-              <img src="/assets/framerusercontent.com/images/KobvkIqCQiq8uH51pH11NYGu5RE.png" alt="OLX Autos">
+            <div class="wc-media media-typo" style="aspect-ratio: 224 / 100;">
+              <span style="font-family:'Instrument Serif',serif;font-style:italic;font-size:66px;line-height:0.95;color:var(--accent-amber);">Mura Typeface</span>
+              <span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);">Custom Display Geometry &amp; Craft</span>
               <div class="hover-evidence">
-                <div class="he-item"><strong>Scope</strong><span>6-month speculative AI vision</span></div>
-                <div class="he-item"><strong>Outcome</strong><span>1 concept adapted in production</span></div>
+                <div class="he-item"><strong>Typeface</strong><span>Mura Display · Full Character Set</span></div>
+                <div class="he-item"><strong>Roots</strong><span>Hand-crafted glyph geometry</span></div>
               </div>
             </div>
-            <h3 class="wc-title">Future of car selling in an AI world</h3>
-            <p class="wc-desc">Vision-led speculative journeys pitched directly to OLX leadership, with one concept shipped.</p>
+            <h3 class="wc-title">Mura — Custom Display Typeface</h3>
+            <p class="wc-desc">An original display typeface crafted to translate heritage craft and community into a sharp, contemporary visual identity.</p>
           </div>
           <div class="wc-foot">
             <div class="wc-metrics">
-              <div><div class="m-val">1</div><div class="m-lbl">Vision Shipped</div></div>
+              <div><div class="m-val">Aa</div><div class="m-lbl">Custom Font</div></div>
             </div>
             <span class="wc-arrow">View →</span>
-          </div>
-        </article>
-
-        <!-- 7. Lights Out (App Built) -->
-        <article class="work-cell span-4" data-cat="apps" data-project="lightsout">
-          <div>
-            <div class="wc-top">
-              <span>INTERACTIVE WEB · CLOUDFLARE</span>
-              <span class="wc-tag live">LIVE</span>
-            </div>
-            <div class="wc-media media-typo">
-              <span style="font-family:'Six Caps',sans-serif;font-size:74px;line-height:0.85;letter-spacing:0.04em;color:var(--ink);">LIGHTS OUT</span>
-              <span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);">Interactive Game &amp; Relay</span>
-              <div class="hover-evidence">
-                <div class="he-item"><strong>Stack</strong><span>Cloudflare Pages + Worker Relay</span></div>
-                <div class="he-item"><strong>Role</strong><span>Designed &amp; Coded End-to-End</span></div>
-              </div>
-            </div>
-            <h3 class="wc-title">Lights Out</h3>
-            <p class="wc-desc">Playful real-time interactive puzzle &amp; web experiment built from scratch to explore motion and feel.</p>
-          </div>
-          <div class="wc-foot">
-            <div class="wc-metrics">
-              <div><div class="m-val">LIVE</div><div class="m-lbl">Web Experience</div></div>
-            </div>
-            <span class="wc-arrow">Launch →</span>
-          </div>
-        </article>
-
-        <!-- 8. Original Typefaces (Type & Craft) -->
-        <article class="work-cell span-6" data-cat="craft" data-project="typefaces">
-          <div>
-            <div class="wc-top">
-              <span>TYPOGRAPHY · 3 CUSTOM FONTS</span>
-              <span class="wc-tag live">BEHANCE</span>
-            </div>
-            <div class="wc-media media-typo">
-              <span style="font-family:'Instrument Serif',serif;font-style:italic;font-size:66px;line-height:0.95;color:var(--accent-amber);">Mura · Marth</span>
-              <span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);">Deadly Sins · Mura · Marth Stencil</span>
-              <div class="hover-evidence">
-                <div class="he-item"><strong>Fonts</strong><span>3 Original Display &amp; Stencil Typefaces</span></div>
-                <div class="he-item"><strong>Craft</strong><span>Custom glyph design &amp; calligraphy</span></div>
-              </div>
-            </div>
-            <h3 class="wc-title">Original Typefaces &amp; Calligraphy</h3>
-            <p class="wc-desc">Three custom typefaces—Deadly Sins, Mura, and Marth Stencil Regular—built from first principles alongside hand calligraphy.</p>
-          </div>
-          <div class="wc-foot">
-            <div class="wc-metrics">
-              <div><div class="m-val">03</div><div class="m-lbl">Typefaces</div></div>
-            </div>
-            <span class="wc-arrow">View Archive →</span>
           </div>
         </article>
       </div>
@@ -1124,15 +1139,15 @@
     }
     fitMasthead();
 
-    // 2. Live subtle IST clock in top-left bar
-    const topClock = document.getElementById("topClockIST");
-    function tickClock() {
-      topClock.textContent = new Date().toLocaleTimeString("en-GB", {
-        timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hour12: false
-      });
-    }
-    tickClock();
-    setInterval(tickClock, 15000);
+    // 2. Reveal mini Dirtyline name on top-left the moment the masthead scrolls out of view
+    const topBar = document.getElementById("topBar");
+    const mastheadObserver = new IntersectionObserver(
+      (entries) => {
+        topBar.classList.toggle("show-brand", !entries[0].isIntersecting);
+      },
+      { rootMargin: "-52px 0px 0px 0px", threshold: 0 }
+    );
+    mastheadObserver.observe(mastheadName);
 
     // 3. Interactive Filter Tabs (All · Design Projects · Apps Built · Type & Craft)
     const workGrid = document.getElementById("workGrid");
