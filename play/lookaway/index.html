@@ -42,7 +42,7 @@
     html { scroll-behavior: smooth; }
     body {
       background-color: var(--bg);
-      background-image: radial-gradient(rgba(17, 17, 19, 0.16) 1px, transparent 1px);
+      background-image: radial-gradient(rgba(17, 17, 19, 0.11) 1px, transparent 1px);
       background-size: 14px 14px;
       color: var(--ink);
       font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -871,13 +871,47 @@
       background-size: 24px 11px;
       pointer-events: none;
     }
+
+    @media (max-width: 640px) {
+      .nav-brand-last { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .project-head {
+        min-height: 70svh;
+        display: flex;
+        align-items: center;
+        padding: 56px 0 44px;
+      }
+      .project-head .head-row {
+        gap: 30px;
+      }
+      .project-head .eyebrow-row {
+        margin-bottom: 20px;
+      }
+      .project-head h1 {
+        font-size: 62px;
+        line-height: 0.96;
+        margin-bottom: 22px;
+      }
+      .project-head .project-lead {
+        font-size: 16.5px;
+        line-height: 1.62;
+      }
+      .project-head .meta-strip {
+        margin-top: 28px;
+      }
+      .project-head .head-actions {
+        gap: 16px;
+      }
+    }
   </style>
 </head>
 <body>
   <!-- Sticky Navigation Bar -->
   <div class="top-bar">
     <div class="wrap top-bar-inner">
-      <a class="brand" href="/">SidDhaRth KumAr</a>
+      <a class="brand" href="/">SidDhaRth<span class="nav-brand-last"> KumAr</span></a>
       <nav class="top-nav" aria-label="Primary">
         <a href="/work/">Work</a>
         <a href="/play/" class="active">Play</a>
