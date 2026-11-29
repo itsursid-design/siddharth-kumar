@@ -631,18 +631,19 @@
       padding: 7px 13px;
       transition: background 0.18s ease, color 0.18s ease;
     }
-    .section-more-link::before,
-    .section-more-link::after {
-      content: "";
+    .section-more-link .btn-node {
       position: absolute;
       width: 6px;
       height: 6px;
       background: #ffffff;
       border: 1.5px solid var(--figma-blue);
+      border-radius: 0;
       pointer-events: none;
     }
-    .section-more-link::before { top: -3.5px; left: -3.5px; }
-    .section-more-link::after  { bottom: -3.5px; right: -3.5px; }
+    .section-more-link .btn-node.tl { top: -3.5px; left: -3.5px; }
+    .section-more-link .btn-node.tr { top: -3.5px; right: -3.5px; }
+    .section-more-link .btn-node.bl { bottom: -3.5px; left: -3.5px; }
+    .section-more-link .btn-node.br { bottom: -3.5px; right: -3.5px; }
     .section-more-link:hover {
       background: var(--figma-blue);
       color: #ffffff;
@@ -1163,7 +1164,11 @@
     <div class="wrap">
       <div class="showcase-header">
         <h2 class="showcase-title">Selected Work</h2>
-        <a class="section-more-link" href="/work/">View all work →</a>
+        <a class="section-more-link" href="/work/">
+          <span class="btn-node tl"></span><span class="btn-node tr"></span>
+          <span class="btn-node bl"></span><span class="btn-node br"></span>
+          View all work →
+        </a>
       </div>
 
       <div class="work-grid figma-frame">
@@ -1245,7 +1250,11 @@
     <div class="wrap">
       <div class="showcase-header">
         <h2 class="showcase-title">Play</h2>
-        <a class="section-more-link" href="/play/">View all play →</a>
+        <a class="section-more-link" href="/play/">
+          <span class="btn-node tl"></span><span class="btn-node tr"></span>
+          <span class="btn-node bl"></span><span class="btn-node br"></span>
+          View all play →
+        </a>
       </div>
 
       <div class="work-grid figma-frame">
