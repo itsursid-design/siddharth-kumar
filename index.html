@@ -1565,25 +1565,41 @@
           c.el.style.transform = `translate3d(${cx.toFixed(2)}px, ${rowY.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
 
           const p = c.p;
-          if (p <= 0.0005) {
+          if (p <= 0.002) {
             c.defEl.style.visibility = "visible";
+            c.defEl.style.opacity = "1";
+            c.defEl.style.filter = "none";
             c.defEl.style.transform = "translate3d(-50%, 0, 0)";
             c.altEl.style.visibility = "hidden";
-          } else if (p >= 0.9995) {
+            c.altEl.style.opacity = "0";
+            c.altEl.style.filter = "none";
+          } else if (p >= 0.998) {
             c.defEl.style.visibility = "hidden";
+            c.defEl.style.opacity = "0";
+            c.defEl.style.filter = "none";
             c.altEl.style.visibility = "visible";
+            c.altEl.style.opacity = "1";
+            c.altEl.style.filter = "none";
             c.altEl.style.transform = "translate3d(-50%, 0, 0)";
           } else {
-            const defDeg = p * 180;
-            const altDeg = (p - 1) * 180;
-            const showDef = p < 0.5;
-            c.defEl.style.visibility = showDef ? "visible" : "hidden";
-            c.altEl.style.visibility = showDef ? "hidden" : "visible";
-            if (showDef) {
-              c.defEl.style.transform = `translate3d(-50%, 0, 0) perspective(900px) rotateY(${defDeg.toFixed(2)}deg)`;
-            } else {
-              c.altEl.style.transform = `translate3d(-50%, 0, 0) perspective(900px) rotateY(${altDeg.toFixed(2)}deg)`;
-            }
+            // Fast, glitch-free GPU metamorphosis: proportional stretch + soft ink melt
+            const ratioToAlt = Math.max(0.7, Math.min(1.42, c.wAlt / Math.max(1, c.wDef)));
+            const ratioToDef = Math.max(0.7, Math.min(1.42, c.wDef / Math.max(1, c.wAlt)));
+            const sxDef = 1 + (ratioToAlt - 1) * p;
+            const sxAlt = ratioToDef + (1 - ratioToDef) * p;
+            const sy = 1 - 0.06 * Math.sin(p * Math.PI);
+            const blurDef = (p * 5).toFixed(2);
+            const blurAlt = ((1 - p) * 5).toFixed(2);
+
+            c.defEl.style.visibility = "visible";
+            c.defEl.style.opacity = (1 - p).toFixed(3);
+            c.defEl.style.filter = `blur(${blurDef}px)`;
+            c.defEl.style.transform = `translate3d(-50%, 0, 0) scale(${sxDef.toFixed(3)}, ${sy.toFixed(3)})`;
+
+            c.altEl.style.visibility = "visible";
+            c.altEl.style.opacity = p.toFixed(3);
+            c.altEl.style.filter = `blur(${blurAlt}px)`;
+            c.altEl.style.transform = `translate3d(-50%, 0, 0) scale(${sxAlt.toFixed(3)}, ${sy.toFixed(3)})`;
           }
 
           x += slotW;
@@ -1607,8 +1623,8 @@
       const dt = mState.lastTime ? Math.min(0.05, (now - mState.lastTime) / 1000) : 0.016;
       mState.lastTime = now;
 
-      // Snappy critically-damped exponential response (~160ms full flip, instant reversal)
-      const alpha = prefersReducedMotion.matches ? 1 : (1 - Math.exp(-26 * dt));
+      // Snappy critically-damped exponential response (~130ms fast morph, instant reversal)
+      const alpha = prefersReducedMotion.matches ? 1 : (1 - Math.exp(-30 * dt));
       let moving = false;
 
       for (const c of mState.chars) {
@@ -1638,6 +1654,10 @@
       }
     }
 
+    function pickFigmaAccent() {
+      return Math.random() < 0.5 ? "var(--figma-purple)" : "var(--figma-blue)";
+    }
+
     function setActiveMastheadIdx(nextIdx) {
       if (mState.activeIdx === nextIdx) return;
       if (mState.activeIdx >= 0) {
@@ -1645,7 +1665,9 @@
       }
       mState.activeIdx = nextIdx;
       if (mState.activeIdx >= 0) {
-        mState.chars[mState.activeIdx].target = 1;
+        const nextChar = mState.chars[mState.activeIdx];
+        nextChar.altEl.style.color = pickFigmaAccent();
+        nextChar.target = 1;
       }
       wakeMastheadLoop();
     }
@@ -1756,6 +1778,7 @@
       const idx = hitTestMasthead(e.clientX, e.clientY, false);
       if (idx < 0) return;
       const c = mState.chars[idx];
+      if (c.target <= 0.5) c.altEl.style.color = pickFigmaAccent();
       c.target = c.target > 0.5 ? 0 : 1;
       wakeMastheadLoop();
     });
