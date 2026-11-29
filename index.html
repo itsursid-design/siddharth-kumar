@@ -1777,10 +1777,21 @@
       }
     }
 
+    const GOOGLE_CHAR_ACCENTS = [
+      { css: "#4285F4", hex: "#4285F4", light: "#669DF6" }, // Google Blue
+      { css: "#EA4335", hex: "#EA4335", light: "#EE675C" }, // Google Red
+      { css: "#F9AB00", hex: "#F9AB00", light: "#FBBC05" }, // Google Yellow
+      { css: "#34A853", hex: "#34A853", light: "#5BB974" }  // Google Green
+    ];
+    let lastGoogleAccentIdx = -1;
+
     function pickFigmaAccent() {
-      return Math.random() < 0.5
-        ? { css: "var(--figma-purple)", hex: "#9747ff", light: "#c084fc" }
-        : { css: "var(--figma-blue)",   hex: "#2f6bff", light: "#60a5fa" };
+      let idx = Math.floor(Math.random() * GOOGLE_CHAR_ACCENTS.length);
+      if (idx === lastGoogleAccentIdx) {
+        idx = (idx + 1 + Math.floor(Math.random() * (GOOGLE_CHAR_ACCENTS.length - 1))) % GOOGLE_CHAR_ACCENTS.length;
+      }
+      lastGoogleAccentIdx = idx;
+      return GOOGLE_CHAR_ACCENTS[idx];
     }
 
     const PHYSICS_IDLE_HOLD_SEC = 5.0;   // Stay settled for 5s after last activity
