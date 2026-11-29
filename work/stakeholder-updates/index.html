@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Standardising Stakeholder Updates | Work | Siddharth Kumar</title>
+  <meta name="description" content="Empowering admins to standardise stakeholder updates at Atlassian: dynamic email templates for proactive incident outreach inside Jira Service Management, surpassing first-month adoption goals by 120%." />
+  <link rel="icon" href="/assets/framerusercontent.com/images/cntvf9o3EKGV31MndaUfIkPbo4.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: "Dirtyline";
+      src: url("/assets/fonts/Dirtyline-36daysoftype-2022.otf") format("opentype");
+      font-weight: 400;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #f8f8f7;
+      --bg-paper: rgba(255, 255, 255, 0.94);
+      --bg-hover: #ffffff;
+      --bg-deep: #f2f2f0;
+      --ink: #111113;
+      --ink-pure: #09090b;
+      --muted: #5a5a62;
+      --dim: #8a8a94;
+      --rule: rgba(17, 17, 19, 0.14);
+      --grid-line: rgba(17, 17, 19, 0.22);
+      --figma-blue: #2f6bff;
+      --accent-purple: #6e56cf;
+      --accent-green: #16a34a;
+      --accent-amber: #d97706;
+      --max-w: 1480px;
+      --pad-x: clamp(16px, 2.8vw, 40px);
+      --space-band: clamp(44px, 5.2vw, 72px);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(17, 17, 19, 0.11) 1px, transparent 1px);
+      background-size: 14px 14px;
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: var(--max-w); margin: 0 auto; padding-inline: var(--pad-x); }
+
+    /* Universal Pixel-Locked Sticky Header + Seamless Scalloped Wave */
+    .top-bar {
+      position: sticky !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      width: 100% !important;
+      z-index: 60 !important;
+      background: #f8f8f7 !important;
+      border-bottom: none !important;
+    }
+    .top-bar::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; top: 100%;
+      height: 11px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='11' viewBox='0 0 24 11'%3E%3Cpath d='M0 0 L24 0 L24 3 C19.5 3 16.5 8 12 8 C7.5 8 4.5 3 0 3 Z' fill='%23f8f8f7'/%3E%3Cpath d='M-2 3 L0 3 C4.5 3 7.5 8 12 8 C16.5 8 19.5 3 24 3 L26 3' fill='none' stroke='rgba(17,17,19,0.22)' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x left top;
+      background-size: 24px 11px;
+      pointer-events: none;
+    }
+    .top-bar-inner {
+      box-sizing: border-box !important;
+      width: 100% !important;
+      max-width: var(--max-w) !important;
+      margin: 0 auto !important;
+      padding: 6px var(--pad-x) 0 var(--pad-x) !important;
+      height: 50px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 16px !important;
+    }
+    .brand {
+      font-family: "Dirtyline", sans-serif !important;
+      font-size: 24px !important;
+      line-height: 1 !important;
+      white-space: nowrap !important;
+      color: var(--ink-pure);
+      transform: translateY(3px);
+      display: inline-block;
+    }
+    .top-nav {
+      display: flex !important;
+      align-items: center !important;
+      gap: 32px !important;
+      flex-shrink: 0 !important;
+    }
+    .top-nav a {
+      position: relative;
+      display: inline-flex !important;
+      align-items: center !important;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif !important;
+      font-size: 12px !important;
+      font-weight: 500 !important;
+      line-height: 1 !important;
+      letter-spacing: 0.1em !important;
+      text-transform: uppercase !important;
+      color: var(--muted);
+      padding: 6px 0 !important;
+      white-space: nowrap !important;
+      transition: color 0.2s ease;
+    }
+    .top-nav a:hover, .top-nav a.active { color: var(--ink-pure); }
+    .top-nav a.active::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 2px;
+      background: var(--figma-blue);
+    }
+    @media (max-width: 768px) {
+      .top-bar-inner { padding: 6px 16px 0 16px !important; }
+      .nav-brand-last { display: none !important; }
+      .top-nav { gap: 18px !important; }
+      .top-nav a { font-size: 11px !important; letter-spacing: 0.08em !important; }
+    }
+
+    /* Neutral 2px Content Frames */
+    .figma-frame { position: relative; outline: none; }
+    main .figma-frame:not(.steps-grid):not(.specs-grid):not(.install-grid) {
+      border: 2px solid var(--grid-line);
+    }
+    main .figma-frame > .stats-grid { border-top: none; border-left: none; }
+    main .figma-frame > .impact-grid { border-left: none; }
+    main .figma-frame > .stats-grid > .stat-cell:last-child,
+    main .figma-frame > .impact-grid > .impact-cell:last-child { border-right: none; }
+    main .figma-frame > .impact-grid > .impact-cell { border-bottom: none; }
+
+    /* Figma Action Buttons with 4 Square Corner Handles */
+    .figma-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: var(--figma-blue);
+      border: 2px solid var(--figma-blue);
+      padding: 12px 20px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .figma-btn:hover { background: #1d58eb; border-color: #1d58eb; }
+    .figma-btn.secondary { color: var(--figma-blue); background: #ffffff; }
+    .figma-btn.secondary:hover { background: var(--figma-blue); color: #ffffff; }
+    .figma-btn .btn-node {
+      position: absolute;
+      width: 7px; height: 7px;
+      background: #ffffff;
+      border: 2px solid var(--figma-blue);
+      pointer-events: none;
+    }
+    .figma-btn .btn-node.tl { top: -4.5px; left: -4.5px; }
+    .figma-btn .btn-node.tr { top: -4.5px; right: -4.5px; }
+    .figma-btn .btn-node.bl { bottom: -4.5px; left: -4.5px; }
+    .figma-btn .btn-node.br { bottom: -4.5px; right: -4.5px; }
+
+    /* Project Page Header */
+    .project-head { padding: clamp(48px, 6vw, 76px) 0 clamp(28px, 3.2vw, 44px); }
+    .head-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .head-left { max-width: 800px; min-width: 0; width: 100%; }
+    .eyebrow-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .kicker {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .badge-nda {
+      padding: 3px 9px;
+      background: #ffffff;
+      border: 2px solid var(--accent-amber);
+      color: var(--accent-amber);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .project-head h1 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(46px, 5.8vw, 76px);
+      font-weight: 400;
+      line-height: 0.98;
+      color: var(--ink-pure);
+      margin-bottom: 16px;
+    }
+    .project-head h1 em { font-style: italic; color: var(--muted); }
+    .project-lead {
+      font-size: clamp(15.5px, 1.4vw, 18.5px);
+      line-height: 1.58;
+      color: var(--ink);
+      max-width: 64ch;
+    }
+    .meta-strip {
+      display: inline-flex;
+      flex-wrap: nowrap;
+      margin-top: 22px;
+      background: #ffffff;
+      border-top: 2px solid var(--grid-line);
+      border-left: 2px solid var(--grid-line);
+      max-width: 100%;
+    }
+    .meta-item {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      padding: 7px 14px;
+      border-right: 2px solid var(--grid-line);
+      border-bottom: 2px solid var(--grid-line);
+      white-space: nowrap;
+    }
+    .head-actions {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* Uniform Section Rhythm */
+    .section { padding: clamp(28px, 3.4vw, 46px) 0; }
+    .sec-kicker {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .sec-title {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(32px, 3.6vw, 48px);
+      font-weight: 400;
+      line-height: 1.06;
+      color: var(--ink-pure);
+      margin-bottom: 12px;
+    }
+    .sec-sub {
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 66ch;
+      margin-bottom: 26px;
+    }
+
+    /* Borderless Hero Cover */
+    .hero-cover {
+      width: 100%;
+      background: #7c67db;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-cover img {
+      width: 100%;
+      max-height: 600px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .nda-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px 24px;
+      padding: 18px 24px;
+      border: 2px solid var(--grid-line);
+      background: var(--bg-paper);
+      margin-top: 22px;
+    }
+    .nda-banner-text {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--muted);
+      max-width: 72ch;
+    }
+    .nda-banner-text strong { color: var(--ink-pure); font-weight: 600; }
+
+    /* Stats + Problem/Solution Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 2px solid var(--grid-line);
+      border-left: 2px solid var(--grid-line);
+      background: var(--bg-paper);
+    }
+    @media (max-width: 860px) { .stats-grid { grid-template-columns: 1fr; } }
+    .stat-cell {
+      padding: clamp(22px, 2.6vw, 34px);
+      border-right: 2px solid var(--grid-line);
+      border-bottom: 2px solid var(--grid-line);
+      transition: background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .stat-cell:hover {
+      background: var(--bg-hover);
+      box-shadow: inset 0 0 0 2px var(--figma-blue);
+      position: relative; z-index: 4;
+    }
+    .stat-num {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(44px, 4.4vw, 62px);
+      line-height: 0.96;
+      color: var(--ink-pure);
+      margin-bottom: 10px;
+    }
+    .stat-copy { font-size: 14px; line-height: 1.55; color: var(--muted); }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-left: 2px solid var(--grid-line);
+      background: var(--bg-paper);
+    }
+    @media (max-width: 820px) { .impact-grid { grid-template-columns: 1fr; } }
+    .impact-cell {
+      padding: clamp(22px, 2.4vw, 30px);
+      border-right: 2px solid var(--grid-line);
+      border-bottom: 2px solid var(--grid-line);
+    }
+    .impact-cell h3 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 26px;
+      font-weight: 400;
+      color: var(--ink-pure);
+      margin-bottom: 8px;
+    }
+    .impact-cell p { font-size: 14.5px; line-height: 1.6; color: var(--muted); }
+
+    /* Interactive NDA-Safe Dynamic Template Sandbox */
+    .template-lab {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      border: 2px solid var(--grid-line);
+      background: var(--bg-paper);
+    }
+    @media (max-width: 880px) { .template-lab { grid-template-columns: 1fr; } }
+    .lab-palette {
+      padding: clamp(22px, 2.8vw, 34px);
+      border-right: 2px solid var(--grid-line);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      background: #ffffff;
+    }
+    @media (max-width: 880px) {
+      .lab-palette { border-right: none; border-bottom: 2px solid var(--grid-line); }
+    }
+    .lab-heading {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .lab-help {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .token-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .token-pill {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      font-family: "Inter", sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      color: #4c35a8;
+      background: #f2effd;
+      border: 1.5px solid #c9bdf6;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    }
+    .token-pill:hover {
+      border-color: var(--accent-purple);
+      transform: translateY(-1px);
+    }
+    .token-pill.is-active {
+      background: var(--accent-purple);
+      border-color: var(--accent-purple);
+      color: #ffffff;
+    }
+    .token-grip {
+      font-size: 10px;
+      opacity: 0.7;
+      letter-spacing: -1px;
+    }
+
+    .lab-preview {
+      padding: clamp(22px, 2.8vw, 34px);
+      background: var(--bg-deep);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .preview-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .preview-toggle {
+      appearance: none;
+      font-family: "Inter", sans-serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      background: #ffffff;
+      border: 1.5px solid var(--grid-line);
+      color: var(--ink-pure);
+      cursor: pointer;
+    }
+    .preview-toggle.is-active {
+      background: var(--figma-blue);
+      border-color: var(--figma-blue);
+      color: #ffffff;
+    }
+    .email-card {
+      background: #ffffff;
+      border: 2px solid var(--grid-line);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .email-subject {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink-pure);
+      padding-bottom: 12px;
+      border-bottom: 1.5px solid var(--rule);
+      line-height: 1.5;
+    }
+    .email-body {
+      font-size: 14px;
+      line-height: 1.72;
+      color: var(--ink);
+    }
+    .inline-token {
+      display: inline-block;
+      padding: 1px 7px;
+      margin: 0 2px;
+      border-radius: 4px;
+      background: #f2effd;
+      border: 1px solid #c9bdf6;
+      color: #4c35a8;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+    .inline-resolved {
+      display: inline-block;
+      padding: 1px 6px;
+      margin: 0 1px;
+      border-radius: 3px;
+      background: rgba(22, 163, 74, 0.1);
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    /* 3-Step Workflow Ledger */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 2px solid var(--grid-line);
+      border-left: 2px solid var(--grid-line);
+      background: var(--bg-paper);
+    }
+    @media (max-width: 860px) { .steps-grid { grid-template-columns: 1fr; } }
+    .step-cell {
+      padding: clamp(22px, 2.4vw, 30px);
+      border-right: 2px solid var(--grid-line);
+      border-bottom: 2px solid var(--grid-line);
+      transition: background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .step-cell:hover {
+      background: var(--bg-hover);
+      box-shadow: inset 0 0 0 2px var(--figma-blue);
+      position: relative; z-index: 4;
+    }
+    .step-num {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--figma-blue);
+      margin-bottom: 8px;
+    }
+    .step-cell h3 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 28px;
+      font-weight: 400;
+      color: var(--ink-pure);
+      margin-bottom: 8px;
+    }
+    .step-cell p { font-size: 14px; line-height: 1.58; color: var(--muted); }
+
+    /* Stats for Nerds Specs Grid (3x2) */
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 2px solid var(--grid-line);
+      border-left: 2px solid var(--grid-line);
+      background: var(--bg-paper);
+    }
+    @media (max-width: 960px) { .specs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .specs-grid { grid-template-columns: 1fr; } }
+    .spec-cell {
+      padding: clamp(20px, 2.2vw, 28px);
+      border-right: 2px solid var(--grid-line);
+      border-bottom: 2px solid var(--grid-line);
+      transition: background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .spec-cell:hover {
+      background: var(--bg-hover);
+      box-shadow: inset 0 0 0 2px var(--figma-blue);
+      position: relative; z-index: 4;
+    }
+    .spec-kicker {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-bottom: 6px;
+    }
+    .spec-cell h3 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 25px;
+      font-weight: 400;
+      color: var(--ink-pure);
+      margin-bottom: 6px;
+    }
+    .spec-cell p { font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+
+    /* Closing 50/50 CTA */
+    .install-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 2px solid var(--grid-line);
+      border-left: 2px solid var(--grid-line);
+      background: var(--bg-paper);
+    }
+    @media (max-width: 900px) { .install-grid { grid-template-columns: 1fr; } }
+    .install-pane {
+      padding: clamp(24px, 3vw, 40px);
+      border-right: 2px solid var(--grid-line);
+      border-bottom: 2px solid var(--grid-line);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .install-pane h3 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(28px, 2.8vw, 38px);
+      font-weight: 400;
+      line-height: 1.05;
+      color: var(--ink-pure);
+    }
+    .install-note { font-size: 14.5px; line-height: 1.58; color: var(--muted); }
+    .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 2px; }
+    .gh-subtle {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-bottom: 2px solid var(--grid-line);
+      padding-bottom: 2px;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .gh-subtle:hover { color: var(--ink-pure); border-color: var(--ink-pure); }
+
+    /* Footer with wavy top boundary */
+    footer {
+      position: relative;
+      margin-top: clamp(64px, 7.5vw, 112px);
+      background: var(--bg-deep);
+      border-top: none !important;
+      padding: var(--space-band) 0 40px;
+    }
+    footer::before {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 100%;
+      height: 11px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='11' viewBox='0 0 24 11'%3E%3Cpath d='M0 11 L0 3 C4.5 3 7.5 8 12 8 C16.5 8 19.5 3 24 3 L24 11 Z' fill='%23f2f2f0'/%3E%3Cpath d='M-2 3 L0 3 C4.5 3 7.5 8 12 8 C16.5 8 19.5 3 24 3 L26 3' fill='none' stroke='rgba(17,17,19,0.22)' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x left bottom;
+      background-size: 24px 11px;
+      pointer-events: none;
+    }
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 36px;
+      padding-bottom: 32px;
+      border-bottom: 2px solid var(--grid-line);
+      flex-wrap: wrap;
+    }
+    .footer-h2 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-style: italic;
+      font-size: clamp(28px, 3vw, 42px);
+      font-weight: 400;
+      line-height: 1.05;
+      color: var(--ink-pure);
+      margin-bottom: 12px;
+    }
+    .footer-email {
+      display: inline-block;
+      font-size: 14px;
+      color: var(--ink);
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 3px;
+    }
+    .footer-email:hover { color: var(--accent-amber); border-color: var(--accent-amber); }
+    .footer-icon-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 52px);
+      border-top: 2px solid var(--grid-line);
+      border-left: 2px solid var(--grid-line);
+      width: fit-content;
+      flex-shrink: 0;
+    }
+    .footer-icon-grid a {
+      position: relative;
+      width: 52px; height: 52px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-right: 2px solid var(--grid-line);
+      border-bottom: 2px solid var(--grid-line);
+      color: var(--ink);
+      background: var(--bg-paper);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .footer-icon-grid a:hover { background: var(--ink); color: #ffffff; }
+    .footer-icon-grid svg { width: 20px; height: 20px; display: block; }
+    .footer-icon-grid a::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      bottom: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      background: var(--ink-pure);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 20;
+    }
+    .footer-icon-grid a:hover::after { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .footer-icon-grid a:first-of-type::after { left: 0; transform: translateX(0) translateY(4px); }
+    .footer-icon-grid a:first-of-type:hover::after { transform: translateX(0) translateY(0); }
+    .footer-icon-grid a:last-of-type::after { left: auto; right: 0; transform: translateX(0) translateY(4px); }
+    .footer-icon-grid a:last-of-type:hover::after { transform: translateX(0) translateY(0); }
+    .footer-base {
+      margin-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+
+    @media (max-width: 720px) {
+      .footer-grid { flex-direction: column; align-items: stretch; }
+      .footer-icon-grid { width: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .footer-icon-grid a { width: 100%; height: 56px; }
+    }
+    @media (max-width: 680px) {
+      .meta-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+      .meta-item { padding: 8px 10px; text-align: center; white-space: normal; }
+    }
+    @media (max-width: 520px) {
+      .head-actions, .cta-row { width: 100%; }
+      .head-actions .figma-btn, .cta-row .figma-btn { flex: 1 1 100%; white-space: normal; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Navigation Bar -->
+  <div class="top-bar">
+    <div class="wrap top-bar-inner">
+      <a class="brand" href="/">SidDhaRth<span class="nav-brand-last"> KumAr</span></a>
+      <nav class="top-nav" aria-label="Primary">
+        <a href="/work/" class="active">Work</a>
+        <a href="/play/">Play</a>
+        <a href="/about/">About</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- 1. HERO HEADER -->
+  <header class="project-head">
+    <div class="wrap">
+      <div class="head-row">
+        <div class="head-left">
+          <div class="eyebrow-row">
+            <span class="kicker">Atlassian · Incident Management</span>
+            <span class="badge-nda">Under NDA</span>
+          </div>
+          <h1>Empowering admins to <em>standardise stakeholder updates.</em></h1>
+          <p class="project-lead">Designed dynamic stakeholder email templates for proactive incident outreach inside Jira Service Management, surpassing first-month adoption goals by 120% and eliminating repetitive manual effort for enterprise admins.</p>
+          <div class="meta-strip">
+            <span class="meta-item">Atlassian · 2024</span>
+            <span class="meta-item">Jira Service Management</span>
+            <span class="meta-item">Enterprise SaaS</span>
+            <span class="meta-item">Under NDA</span>
+          </div>
+        </div>
+
+        <div class="head-actions">
+          <a class="figma-btn" href="mailto:uxd.siddharth@gmail.com?subject=Stakeholder%20Updates%20Case%20Study%20Walkthrough">
+            <span class="btn-node tl"></span><span class="btn-node tr"></span>
+            <span class="btn-node bl"></span><span class="btn-node br"></span>
+            Request Walkthrough ↗
+          </a>
+          <a class="figma-btn secondary" href="/work/">
+            <span class="btn-node tl"></span><span class="btn-node tr"></span>
+            <span class="btn-node bl"></span><span class="btn-node br"></span>
+            All Work
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. BORDERLESS HERO COVER -->
+    <section class="section" style="padding-top: 0;">
+      <div class="wrap">
+        <div class="hero-cover">
+          <img src="/assets/framerusercontent.com/images/QF2ZpwtllmMRikAefo4PhW3fXo.png" alt="Drag and drop dynamic fields into stakeholder notification template fields" />
+        </div>
+        <div class="nda-banner">
+          <p class="nda-banner-text"><strong>Confidential Enterprise Work:</strong> Detailed internal configuration screens and research decks are protected under NDA. Below is the verified project overview and an interactive recreation of the dynamic-field template concept.</p>
+          <a class="gh-subtle" href="mailto:uxd.siddharth@gmail.com?subject=Stakeholder%20Updates%20Case%20Study%20Walkthrough">Request Live Walkthrough ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. IMPACT, PROBLEM & SOLUTION -->
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-kicker">Outcomes &amp; Context</div>
+        <h2 class="sec-title">Calm, consistent incident communication at scale.</h2>
+        <p class="sec-sub">When an outage hits, executive stakeholders demand immediate clarity. Giving admins structured templates powered by live incident variables removed formatting friction during high-stress incidents.</p>
+
+        <div class="figma-frame">
+          <div class="stats-grid">
+            <div class="stat-cell"><div class="stat-num">120%</div><p class="stat-copy">Surpassed first-month customer adoption goals immediately after launch.</p></div>
+            <div class="stat-cell"><div class="stat-num">45%</div><p class="stat-copy">Contributed to Jira Service Management's strong YoY enterprise growth.</p></div>
+            <div class="stat-cell"><div class="stat-num">1-Click</div><p class="stat-copy">Proactive stakeholder outreach without rewriting recurring incident headers and fields.</p></div>
+          </div>
+
+          <div class="impact-grid">
+            <div class="impact-cell"><h3>The Problem</h3><p>During active incidents, admins spent significant time crafting repetitive stakeholder updates manually, leading to communication delays, missing service context, and inconsistent executive messaging.</p></div>
+            <div class="impact-cell"><h3>The Solution</h3><p>A standardised dynamic template system inside Jira Service Management that empowers admins to compose reusable layouts with live incident fields and broadcast timely updates with minimal effort.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE DYNAMIC TEMPLATE FIELD SANDBOX -->
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-kicker">Interaction Concept</div>
+        <h2 class="sec-title">Dynamic fields that populate automatically.</h2>
+        <p class="sec-sub">Toggle dynamic incident variables below to see how admins compose standardized templates once and preview live rendered stakeholder notifications in real time.</p>
+
+        <div class="template-lab">
+          <div class="lab-palette">
+            <div class="lab-heading">Dynamic Fields Palette</div>
+            <p class="lab-help">Click any variable chip to include or remove it from the standardized stakeholder notification template.</p>
+            <div class="token-bank" id="token-bank">
+              <button type="button" class="token-pill is-active" data-key="service"><span class="token-grip">⋮⋮</span>Impacted Services</button>
+              <button type="button" class="token-pill is-active" data-key="message"><span class="token-grip">⋮⋮</span>Event Message</button>
+              <button type="button" class="token-pill is-active" data-key="time"><span class="token-grip">⋮⋮</span>Event Creation Time</button>
+              <button type="button" class="token-pill is-active" data-key="actor"><span class="token-grip">⋮⋮</span>Event Actor Name</button>
+              <button type="button" class="token-pill" data-key="account"><span class="token-grip">⋮⋮</span>Account Name</button>
+              <button type="button" class="token-pill" data-key="desc"><span class="token-grip">⋮⋮</span>Description</button>
+            </div>
+          </div>
+
+          <div class="lab-preview">
+            <div class="preview-bar">
+              <span class="lab-heading">Notification Output Preview</span>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="preview-toggle is-active" data-view="template">Template Tokens</button>
+                <button type="button" class="preview-toggle" data-view="live">Live Rendered</button>
+              </div>
+            </div>
+            <div class="email-card">
+              <div class="email-subject" id="email-subject"></div>
+              <div class="email-body" id="email-body"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. HOW STANDARDIZATION WORKS -->
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-kicker">System Design</div>
+        <h2 class="sec-title">Built for admin governance and responder speed.</h2>
+        <p class="sec-sub">Three principles shaped the enterprise notification workflow across admins and incident commanders.</p>
+
+        <div class="steps-grid figma-frame">
+          <div class="step-cell">
+            <div class="step-num">01 · Author Once</div>
+            <h3>Composable Dynamic Fields</h3>
+            <p>Admins drag and drop live incident attributes directly into subject lines and message bodies, eliminating brittle syntax errors.</p>
+          </div>
+          <div class="step-cell">
+            <div class="step-num">02 · Govern Clearly</div>
+            <h3>Audience &amp; Brand Consistency</h3>
+            <p>Organization-wide defaults ensure every P1 or P2 executive update carries verified impact metadata and consistent tone.</p>
+          </div>
+          <div class="step-cell">
+            <div class="step-num">03 · Broadcast Fast</div>
+            <h3>Zero Outage Friction</h3>
+            <p>Responders select an approved template and send accurate updates in seconds instead of drafting emails from scratch mid-incident.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. STATS FOR NERDS -->
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-kicker">Stats for Nerds</div>
+        <h2 class="sec-title">Project details &amp; domain specs.</h2>
+        <p class="sec-sub">Verified engagement metadata from Atlassian Jira Service Management.</p>
+
+        <div class="specs-grid figma-frame">
+          <div class="spec-cell"><div class="spec-kicker">Product</div><h3>Jira Service Management</h3><p>Proactive incident communication inside Atlassian's enterprise ITSM suite.</p></div>
+          <div class="spec-cell"><div class="spec-kicker">Adoption Outcome</div><h3>120% of Goal</h3><p>Surpassed first-month enterprise adoption targets right out of release.</p></div>
+          <div class="spec-cell"><div class="spec-kicker">Business Context</div><h3>45% YoY Growth</h3><p>Part of high-velocity incident management growth across enterprise accounts.</p></div>
+          <div class="spec-cell"><div class="spec-kicker">Core UX Pattern</div><h3>Dynamic Variables</h3><p>Drag-and-drop field chips mapping live incident context into email templates.</p></div>
+          <div class="spec-cell"><div class="spec-kicker">Primary Users</div><h3>IT Admins &amp; Responders</h3><p>Balancing admin governance with sub-minute incident response speed.</p></div>
+          <div class="spec-cell"><div class="spec-kicker">Availability</div><h3>NDA Walkthrough</h3><p>Full workflow artifacts and research synthesis shared in 1:1 reviews.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CLOSING 50/50 CTA -->
+    <section class="section">
+      <div class="wrap">
+        <div class="sec-kicker">Continue Exploring</div>
+        <h2 class="sec-title" style="margin-bottom: 24px;">Want to see the complete enterprise UX walkthrough?</h2>
+
+        <div class="install-grid figma-frame">
+          <div class="install-pane">
+            <h3>Request a Private Walkthrough</h3>
+            <p class="install-note">Happy to walk through the template builder iterations, enterprise admin validation findings, and rollout metrics in a live session.</p>
+            <div class="cta-row">
+              <a class="figma-btn" href="mailto:uxd.siddharth@gmail.com?subject=Stakeholder%20Updates%20Case%20Study%20Walkthrough">
+                <span class="btn-node tl"></span><span class="btn-node tr"></span>
+                <span class="btn-node bl"></span><span class="btn-node br"></span>
+                Schedule Walkthrough ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="install-pane">
+            <h3>Next Case Studies</h3>
+            <p class="install-note">Continue through the public Jira iOS Widgets case study, Opsgenie Migration, or Monitoring Command Center.</p>
+            <div class="cta-row">
+              <a class="gh-subtle" href="/work/jira-widgets/">Jira iOS Widgets ↗</a>
+              <a class="gh-subtle" href="/work/opsgenie-migration/">Opsgenie Migration ↗</a>
+              <a class="gh-subtle" href="/work/monitoring-command-center/">Monitoring Command Center ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Matching Footer -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-h2">Don't be shy, come say hi!</h2>
+          <a class="footer-email" href="mailto:uxd.siddharth@gmail.com">uxd.siddharth@gmail.com ↗</a>
+        </div>
+        <div class="footer-icon-grid figma-frame" aria-label="Social links">
+          <a href="https://www.linkedin.com/in/itsursid/" target="_blank" rel="noopener" aria-label="LinkedIn" data-tooltip="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z"/></svg>
+          </a>
+          <a href="https://adplist.org/mentors/siddharth-kumar" target="_blank" rel="noopener" aria-label="ADPList" data-tooltip="ADPList">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5"/>
+              <path d="M8.7 10.6c-.8-.6-1.4-1.2-1.4-1.9 0-.6.5-1.1 1.1-1.1.4 0 .7.2.9.5.2-.3.5-.5.9-.5.6 0 1.1.5 1.1 1.1 0 .7-.6 1.3-1.4 1.9l-.6.5-.6-.5z" fill="currentColor" stroke="none"/>
+              <path d="M14.7 10.6c-.8-.6-1.4-1.2-1.4-1.9 0-.6.5-1.1 1.1-1.1.4 0 .7.2.9.5.2-.3.5-.5.9-.5.6 0 1.1.5 1.1 1.1 0 .7-.6 1.3-1.4 1.9l-.6.5-.6-.5z" fill="currentColor" stroke="none"/>
+              <path d="M8 14.3c.8 1.9 2.3 3 4 3s3.2-1.1 4-3"/>
+            </svg>
+          </a>
+          <a href="https://www.instagram.com/itsursid" target="_blank" rel="noopener" aria-label="Instagram" data-tooltip="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="https://www.behance.net/itsurSid" target="_blank" rel="noopener" aria-label="Behance" data-tooltip="Behance">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.84 10.89c1.05-.51 1.6-1.36 1.6-2.55 0-2.16-1.65-3.14-4.21-3.14H1.5v13.6h5.1c2.88 0 4.6-1.38 4.6-3.79 0-1.8-.93-3.44-2.36-4.12zM4.2 7.42h1.7c1.07 0 1.8.43 1.8 1.38 0 .99-.69 1.46-1.8 1.46H4.2V7.42zm2.16 9.16H4.2v-3.23h2.14c1.33 0 2.09.54 2.09 1.65 0 1.07-.75 1.58-2.07 1.58zM15.16 6.45h5.25v1.45h-5.25V6.45zm2.68 2.48c-2.83 0-4.74 2.05-4.74 5.05 0 3.09 1.88 5.02 4.82 5.02 2.22 0 3.87-1.08 4.46-2.99h-2.43c-.29.75-1.01 1.15-1.95 1.15-1.38 0-2.25-.79-2.35-2.23h6.89c.07-.34.1-.74.1-1.14 0-2.92-1.86-4.86-4.8-4.86zm-2.14 4.18c.18-1.32.98-2.13 2.13-2.13 1.17 0 1.94.79 2.09 2.13H15.7z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>Working from wherever the Wi-Fi is strong</span>
+        <span>© 2026 Siddharth Kumar</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const FIELDS = {
+        service: { token: "Impacted Services", sample: "Checkout API · Payments Core" },
+        message: { token: "Event Message", sample: "Elevated 5xx error rate detected across US-East edge nodes" },
+        time: { token: "Event Creation Time", sample: "14:22 UTC" },
+        actor: { token: "Event Actor Name", sample: "Priya Nair (Incident Commander)" },
+        account: { token: "Account Name", sample: "Acme Global Enterprise" },
+        desc: { token: "Description", sample: "Engineering is rolling back deployment v4.18.2 and monitoring latency recovery." }
+      };
+
+      const active = new Set(["service", "message", "time", "actor"]);
+      let viewMode = "template";
+
+      const pills = Array.from(document.querySelectorAll(".token-pill"));
+      const viewBtns = Array.from(document.querySelectorAll(".preview-toggle"));
+      const subjectEl = document.getElementById("email-subject");
+      const bodyEl = document.getElementById("email-body");
+
+      function chip(key) {
+        const f = FIELDS[key];
+        return viewMode === "template"
+          ? '<span class="inline-token">' + f.token + '</span>'
+          : '<span class="inline-resolved">' + f.sample + '</span>';
+      }
+
+      function render() {
+        const subjParts = ["[Incident Update]"];
+        if (active.has("service")) subjParts.push(chip("service"));
+        if (active.has("account")) subjParts.push("for " + chip("account"));
+        subjectEl.innerHTML = subjParts.join(" ");
+
+        const lines = [];
+        lines.push("Hi Stakeholders,");
+        if (active.has("message") && active.has("time")) {
+          lines.push("Our team is actively investigating " + chip("message") + " reported at " + chip("time") + ".");
+        } else if (active.has("message")) {
+          lines.push("Our team is actively investigating " + chip("message") + ".");
+        } else if (active.has("time")) {
+          lines.push("An incident update was triggered at " + chip("time") + ".");
+        } else {
+          lines.push("Our response team is actively investigating an active service incident.");
+        }
+        if (active.has("desc")) {
+          lines.push("Latest details: " + chip("desc"));
+        }
+        if (active.has("actor")) {
+          lines.push("Coordinated by " + chip("actor") + ". Next update in 30 minutes.");
+        } else {
+          lines.push("We will share the next status update within 30 minutes.");
+        }
+        bodyEl.innerHTML = lines.map((l) => '<p style="margin-bottom:8px;">' + l + '</p>').join("");
+      }
+
+      pills.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const k = btn.dataset.key;
+          if (active.has(k)) active.delete(k);
+          else active.add(k);
+          btn.classList.toggle("is-active", active.has(k));
+          render();
+        });
+      });
+
+      viewBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          viewMode = btn.dataset.view;
+          viewBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+          render();
+        });
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

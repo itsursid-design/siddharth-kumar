@@ -2578,16 +2578,16 @@
 
     document.querySelectorAll("[data-project]").forEach(el => {
       el.addEventListener("click", () => {
-        if (el.dataset.project === "lookaway") {
-          window.location.href = "/play/lookaway/";
-          return;
-        }
-        if (el.dataset.project === "deadly") {
-          window.location.href = "/play/deadly-sins/";
-          return;
-        }
-        if (el.dataset.project === "widgets") {
-          window.location.href = "/work/jira-widgets/";
+        const ROUTES = {
+          lookaway: "/play/lookaway/",
+          deadly: "/play/deadly-sins/",
+          widgets: "/work/jira-widgets/",
+          monitoring: "/work/monitoring-command-center/",
+          opsgenie: "/work/opsgenie-migration/",
+          stakeholder: "/work/stakeholder-updates/"
+        };
+        if (ROUTES[el.dataset.project]) {
+          window.location.href = ROUTES[el.dataset.project];
           return;
         }
         openReader(el.dataset.project);
