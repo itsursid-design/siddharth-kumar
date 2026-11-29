@@ -611,6 +611,14 @@
       background-size: 24px 11px;
       pointer-events: none;
     }
+
+    /* Mobile top-bar polish: SidDhaRth-only brand + clean non-colliding nav spacing */
+    @media (max-width: 768px) {
+      .nav-brand-last { display: none !important; }
+      .nav-left-slot { min-width: 110px !important; }
+      .top-nav { gap: 18px !important; }
+      .top-nav a { font-size: 11px !important; letter-spacing: 0.08em !important; }
+    }
   </style>
 </head>
 <body>
@@ -636,7 +644,7 @@
   </svg>
   <div class="top-bar">
     <div class="wrap top-bar-inner">
-      <a class="nav-brand" href="/">SidDhaRth KumAr</a>
+      <a class="nav-brand" href="/">SidDhaRth<span class="nav-brand-last"> KumAr</span></a>
       <nav class="top-nav">
         <a href="/work/">Work</a>
         <a href="/play/">Play</a>

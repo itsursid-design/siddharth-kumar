@@ -942,6 +942,14 @@
       .footer-icon-grid { width: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .footer-icon-grid a { width: 100%; height: 56px; }
     }
+
+    /* Mobile polish for v2: compact 4-item floating pill + zero horizontal overflow */
+    @media (max-width: 560px) {
+      .floating-nav { padding: 4px; }
+      .nav-pill-list a { padding: 8px 12px; font-size: 11.5px; }
+      .work-card, .laurel-cell { min-width: 0; max-width: 100%; }
+      .tl-head { gap: 10px; }
+    }
   </style>
 </head>
 <body>

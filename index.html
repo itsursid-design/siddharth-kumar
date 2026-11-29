@@ -1228,6 +1228,14 @@
       background-size: 24px 11px;
       pointer-events: none;
     }
+
+    /* Mobile top-bar polish: SidDhaRth-only brand + clean non-colliding nav spacing */
+    @media (max-width: 768px) {
+      .nav-brand-last { display: none !important; }
+      .nav-left-slot { min-width: 110px !important; }
+      .top-nav { gap: 18px !important; }
+      .top-nav a { font-size: 11px !important; letter-spacing: 0.08em !important; }
+    }
   </style>
 </head>
 <body>
