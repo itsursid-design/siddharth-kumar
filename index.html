@@ -297,12 +297,16 @@
       }
     }
 
-    /* Uniform 1px Figma guiding-line sub-bar with vector anchor circles at ALL 4 ends */
+    /* Single Figma blue guiding line with 2 square vector anchor nodes */
+    .masthead-blue-line {
+      position: relative;
+      height: 0;
+      border-top: 2px solid var(--figma-blue);
+    }
     .masthead-subbar {
       position: relative;
-      border-top: 2px solid var(--figma-blue);
-      border-bottom: 2px solid var(--figma-blue);
-      padding: 15px 4px;
+      margin-top: clamp(28px, 3.2vw, 42px);
+      padding: 4px 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -321,8 +325,6 @@
     }
     .guide-node.tl { top: -5.5px; left: -4.5px; }
     .guide-node.tr { top: -5.5px; right: -4.5px; }
-    .guide-node.bl { bottom: -5.5px; left: -4.5px; }
-    .guide-node.br { bottom: -5.5px; right: -4.5px; }
 
     /* Figma Component Frame with 4 Corner Nodes + Optional Purple Component Label */
     .figma-frame {
@@ -1344,19 +1346,13 @@
         <h1 class="masthead-name" id="mastheadName">SidDhaRth<br class="masthead-br"> KumAr</h1>
       </div>
 
-      <div class="masthead-subbar">
+      <div class="masthead-blue-line" aria-hidden="true">
         <span class="guide-node tl"></span><span class="guide-node tr"></span>
-        <span class="guide-node bl"></span><span class="guide-node br"></span>
-        <a class="design-at-google" href="https://www.google.com/" target="_blank" rel="noopener" aria-label="Design at Google">
-          <span>Design @</span>
-          <img src="/assets/logos/google.svg" alt="Google">
-        </a>
-        <div class="subbar-craft">UX · Type · DIY</div>
       </div>
     </div>
   </header>
 
-  <!-- 3. HERO EDITORIAL INTRO -->
+  <!-- 3. HERO EDITORIAL INTRO + DESIGN @ GOOGLE / UX · TYPE · DIY -->
   <section class="intro-section">
     <div class="wrap">
       <div class="editorial-grid">
@@ -1369,6 +1365,14 @@
             <strong>Currently reimagining Gaming on TV at Google.</strong>
           </p>
         </div>
+      </div>
+
+      <div class="masthead-subbar">
+        <a class="design-at-google" href="https://www.google.com/" target="_blank" rel="noopener" aria-label="Design at Google">
+          <span>Design @</span>
+          <img src="/assets/logos/google.svg" alt="Google">
+        </a>
+        <div class="subbar-craft">UX · Type · DIY</div>
       </div>
     </div>
   </section>
@@ -1782,13 +1786,12 @@
         });
       };
 
-      // 1. Blue guiding lines on the masthead sub-bar
-      const subbar = document.querySelector(".masthead-subbar");
-      if (subbar) {
-        const r = subbar.getBoundingClientRect();
+      // 1. Single blue guiding line below the masthead
+      const blueLine = document.querySelector(".masthead-blue-line");
+      if (blueLine) {
+        const r = blueLine.getBoundingClientRect();
         if (r.width > 0) {
-          addLedge(r.left + sx, r.right + sx, r.top + sy + 1, true, 0.56, 9);
-          addLedge(r.left + sx, r.right + sx, r.bottom + sy - 1, true, 0.44, 8);
+          addLedge(r.left + sx, r.right + sx, r.top + sy + 1, true, 0.54, 9);
         }
       }
 
