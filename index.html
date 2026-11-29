@@ -277,8 +277,14 @@
         line-height: 0.90;
       }
       .masthead-name-shell {
-        padding-top: 40px;
-        padding-bottom: 24px;
+        padding-top: 108px;
+        padding-bottom: 84px;
+      }
+      .nav-brand-last {
+        display: none;
+      }
+      .nav-left-slot {
+        min-width: 120px;
       }
       .editorial-left {
         text-align: left !important;
@@ -455,41 +461,6 @@
     .company-cell.span-2 {
       grid-column: span 2;
     }
-    @media (max-width: 720px) {
-      .companies-ledger {
-        grid-template-columns: 1fr;
-        gap: 0;
-        border-top: 2px solid var(--grid-line);
-        border-left: 2px solid var(--grid-line);
-        background: var(--bg-paper);
-      }
-      .company-cell,
-      .company-cell.span-2 {
-        grid-column: span 1;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        text-align: center;
-        padding: 9px 12px;
-        gap: 2px;
-        border-right: 2px solid var(--grid-line);
-        border-bottom: 2px solid var(--grid-line);
-        background: var(--bg-paper);
-      }
-      .company-logo-box {
-        width: 100%;
-        height: 30px;
-        justify-content: center;
-      }
-      .company-logo-box img {
-        height: 26px !important;
-        max-width: 130px !important;
-        margin: 0 auto;
-      }
-      .company-logo-box img.google-logo {
-        height: 32px !important;
-      }
-    }
 
     .company-cell {
       position: relative;
@@ -533,6 +504,44 @@
     }
     .company-logo-box img.google-logo {
       height: 46px;
+    }
+
+    @media (max-width: 720px) {
+      .companies-ledger {
+        grid-template-columns: 1fr;
+        gap: 0;
+        border-top: 2px solid var(--grid-line);
+        border-left: 2px solid var(--grid-line);
+        background: var(--bg-paper);
+      }
+      .company-cell,
+      .company-cell.span-2 {
+        grid-column: span 1;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 15px 14px;
+        min-height: 82px;
+        gap: 6px;
+        border-right: 2px solid var(--grid-line);
+        border-bottom: 2px solid var(--grid-line);
+        background: var(--bg-paper);
+      }
+      .company-logo-box {
+        width: 100%;
+        height: 38px;
+        justify-content: center;
+      }
+      .company-logo-box img {
+        height: 34px !important;
+        max-width: 175px !important;
+        width: auto !important;
+        margin: 0 auto;
+      }
+      .company-logo-box img.google-logo {
+        height: 40px !important;
+      }
     }
 
     .company-year {
@@ -1227,7 +1236,7 @@
     <div class="wrap top-bar-inner">
       <div class="nav-left-slot">
         <span class="nav-tagline-top">CURIOUS KID :)</span>
-        <a class="nav-brand-scroll" href="#top" aria-label="Back to top">SidDhaRth KumAr</a>
+        <a class="nav-brand-scroll" href="#top" aria-label="Back to top">SidDhaRth<span class="nav-brand-last"> KumAr</span></a>
       </div>
       <nav class="top-nav" aria-label="Primary">
         <a href="/work/">Work</a>
