@@ -2172,6 +2172,10 @@
           window.location.href = "/play/lookaway/";
           return;
         }
+        if (el.dataset.project === "deadly") {
+          window.location.href = "/play/deadly-sins/";
+          return;
+        }
         openReader(el.dataset.project);
       });
     });
