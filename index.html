@@ -1645,41 +1645,30 @@
       if (!fxCtx || prefersReducedMotion.matches) return;
       const originX = c.cx;
       const originY = mState.offsetTop + c.cy + mState.lineHeight * 0.50;
-      const spreadX = Math.max(12, c.liveW * 0.28);
-      const spreadY = Math.max(16, mState.lineHeight * 0.26);
+      const rx = Math.max(24, Math.max(c.liveW, c.wAlt) * 0.56);
+      const ry = Math.max(28, mState.lineHeight * 0.44);
 
       // Keep array bounded even during ultra-fast scrubbing
       if (mState.particles.length > 150) {
         mState.particles.splice(0, mState.particles.length - 120);
       }
 
-      // 1) Crisp fast expanding radiation ring
-      mState.particles.push({
-        kind: "ring",
-        x: originX,
-        y: originY,
-        r0: 10,
-        r1: Math.min(82, mState.lineHeight * 0.44),
-        life: 0,
-        maxLife: 0.26,
-        color: accent.hex
-      });
-
-      // 2) 16 quick radiating micro-sparks (4-pt stars, Figma squares, luminous dots)
+      // Radiate micro-sparks (4-pt stars, Figma squares, luminous dots) from around the character perimeter
       const count = 16;
       for (let i = 0; i < count; i++) {
-        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.42;
-        const speed = 155 + Math.random() * 215;
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.36;
+        const rim = 0.86 + Math.random() * 0.28;
+        const speed = 95 + Math.random() * 135;
         const roll = Math.random();
-        const kind = roll < 0.36 ? "star" : (roll < 0.68 ? "dot" : "square");
+        const kind = roll < 0.44 ? "star" : (roll < 0.74 ? "dot" : "square");
         const color = Math.random() < 0.72 ? accent.hex : accent.light;
         mState.particles.push({
           kind,
-          x: originX + (Math.random() - 0.5) * spreadX,
-          y: originY + (Math.random() - 0.5) * spreadY,
+          x: originX + Math.cos(angle) * rx * rim,
+          y: originY + Math.sin(angle) * ry * rim,
           vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 18,
-          size: kind === "star" ? (3.2 + Math.random() * 3.4) : (2.0 + Math.random() * 2.6),
+          vy: Math.sin(angle) * speed,
+          size: kind === "star" ? (3.2 + Math.random() * 3.4) : (2.0 + Math.random() * 2.5),
           rot: Math.random() * Math.PI,
           vrot: (Math.random() - 0.5) * 9,
           life: 0,
@@ -1704,20 +1693,6 @@
           continue;
         }
         const t = p.life / p.maxLife;
-        const easeOut = 1 - Math.pow(1 - t, 3);
-
-        if (p.kind === "ring") {
-          const r = p.r0 + (p.r1 - p.r0) * easeOut;
-          fxCtx.save();
-          fxCtx.globalAlpha = (1 - t) * 0.34;
-          fxCtx.strokeStyle = p.color;
-          fxCtx.lineWidth = 1.5;
-          fxCtx.beginPath();
-          fxCtx.arc(p.x, p.y, r, 0, Math.PI * 2);
-          fxCtx.stroke();
-          fxCtx.restore();
-          continue;
-        }
 
         p.vx *= drag;
         p.vy *= drag;
