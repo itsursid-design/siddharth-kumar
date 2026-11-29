@@ -196,21 +196,28 @@
     .c-tag { padding: 2px 7px; border: 2px solid var(--accent-green); color: var(--accent-green); font-size: 10px; }
 
     .c-media {
+      position: relative;
+      width: 100%;
       aspect-ratio: 16 / 10;
+      flex-shrink: 0;
       border-radius: 6px;
       overflow: hidden;
       background: #ecece9;
       border: 1px solid var(--rule);
-      display: grid;
-      place-items: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .c-media img {
+    .c-media > img {
+      position: absolute;
+      inset: 0;
       width: 100%; height: 100%;
       object-fit: cover;
+      object-position: center;
       display: block;
       transition: transform 0.55s var(--ease);
     }
-    .card:hover .c-media img { transform: scale(1.03); }
+    .card:hover .c-media > img { transform: scale(1.03); }
 
     /* LookAway Liquid Glass App Icon Cover */
     .lookaway-glass-cover {

@@ -716,6 +716,8 @@
     /* Properly Matched Image Containers | ZERO Weird Crops */
     .wc-media {
       width: 100%;
+      aspect-ratio: 16 / 10;
+      flex-shrink: 0;
       overflow: hidden;
       border-radius: 6px;
       background: #ecece9;
@@ -723,13 +725,17 @@
       margin-bottom: 18px;
       position: relative;
     }
-    .wc-media img {
+    .wc-media > img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
+      object-fit: cover;
+      object-position: center;
       display: block;
       transition: transform 0.55s var(--ease);
     }
-    .work-cell:hover .wc-media img { transform: scale(1.035); }
+    .work-cell:hover .wc-media > img { transform: scale(1.035); }
 
     /* LookAway Liquid Glass App Icon Cover */
     .lookaway-glass-cover {
