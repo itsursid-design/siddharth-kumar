@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 194 46" width="194" height="46" role="img" aria-label="Trident Group">
+  <!-- Trident Group Color Mark (Blue/Red Corporate Emblem + Wordmark) -->
+  <g transform="translate(4, 6)">
+    <rect x="0" y="0" width="34" height="34" rx="7" fill="#0E4A86"/>
+    <path d="M17 6v22M10 10v7c0 3.5 3 5.5 7 5.5s7-2 7-5.5v-7" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="17" cy="6" r="2.2" fill="#E63946"/>
+    <circle cx="10" cy="10" r="2" fill="#FFCC1C"/>
+    <circle cx="24" cy="10" r="2" fill="#FFCC1C"/>
+  </g>
+  <text x="48" y="24" fill="#FFFFFF" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="18" font-weight="700" letter-spacing="0.1em">TRIDENT</text>
+  <text x="48" y="37" fill="#60A5FA" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.22em">GROUP</text>
+</svg>
