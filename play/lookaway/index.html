@@ -551,9 +551,6 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
       border-bottom: 2px solid var(--grid-line);
     }
-    @media (max-width: 640px) {
-      .style-tabs { grid-template-columns: 1fr; }
-    }
     .style-tab {
       position: relative;
       appearance: none;
@@ -568,12 +565,9 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
+      min-width: 0;
     }
     .style-tab:last-child { border-right: none; }
-    @media (max-width: 640px) {
-      .style-tab { border-right: none; border-bottom: 2px solid var(--grid-line); }
-      .style-tab:last-child { border-bottom: none; }
-    }
     .style-tab:hover {
       background: var(--bg-hover);
     }
@@ -633,6 +627,28 @@
       font-family: "Inter", sans-serif;
       font-size: 12px;
       color: var(--muted);
+    }
+    @media (max-width: 640px) {
+      .style-tabs {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .style-tab {
+        padding: 11px 8px 14px;
+        gap: 3px;
+        justify-content: center;
+      }
+      .style-tab-kicker {
+        font-size: 8.5px;
+        letter-spacing: 0.05em;
+        white-space: nowrap;
+      }
+      .style-tab-title {
+        font-size: clamp(14.5px, 4.1vw, 17px);
+        line-height: 1.08;
+      }
+      .style-tab-meta {
+        display: none;
+      }
     }
 
     /* Live Morphing MacBook Notch Stage (Static Frame, Morphing Liquid Glass HUD) */
