@@ -1,0 +1,8 @@
+/*
+ * PhoneIphone (material-icons/PhoneIphone@0.0.32)
+ *
+ * Learn More: https://www.framer.com/asset-urls
+ */
+
+export * from "/assets/framerusercontent.com/modules/tytU8NR7E6keJKzZUZMG/5qPpiABZ1OtDLj0hwbCT/PhoneIphone.js"
+export { default } from "/assets/framerusercontent.com/modules/tytU8NR7E6keJKzZUZMG/5qPpiABZ1OtDLj0hwbCT/PhoneIphone.js"

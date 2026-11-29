@@ -1,0 +1,8 @@
+/*
+ * Android (material-icons/Android@0.0.32)
+ *
+ * Learn More: https://www.framer.com/asset-urls
+ */
+
+export * from "/assets/framerusercontent.com/modules/kJaSx6fulg8TA5CQKmK6/5UJkZE81d11lMZTgtVQI/Android.js"
+export { default } from "/assets/framerusercontent.com/modules/kJaSx6fulg8TA5CQKmK6/5UJkZE81d11lMZTgtVQI/Android.js"

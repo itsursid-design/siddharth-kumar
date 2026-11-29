@@ -1,0 +1,8 @@
+/*
+ * BubbleChart (material-icons/BubbleChart@0.0.32)
+ *
+ * Learn More: https://www.framer.com/asset-urls
+ */
+
+export * from "/assets/framerusercontent.com/modules/B9dh0CfBIY4DoAJhCkqA/4VAJuQeYIesfAb992RTm/BubbleChart.js"
+export { default } from "/assets/framerusercontent.com/modules/B9dh0CfBIY4DoAJhCkqA/4VAJuQeYIesfAb992RTm/BubbleChart.js"

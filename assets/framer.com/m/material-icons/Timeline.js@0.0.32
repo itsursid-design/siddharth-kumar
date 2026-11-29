@@ -1,0 +1,8 @@
+/*
+ * Timeline (material-icons/Timeline@0.0.32)
+ *
+ * Learn More: https://www.framer.com/asset-urls
+ */
+
+export * from "/assets/framerusercontent.com/modules/i5qU69ETEJjHzov8tvjX/pCd89iSZ2sPGntLTghl6/Timeline.js"
+export { default } from "/assets/framerusercontent.com/modules/i5qU69ETEJjHzov8tvjX/pCd89iSZ2sPGntLTghl6/Timeline.js"

@@ -1,0 +1,8 @@
+/*
+ * LockClosed (hero-icons/LockClosed@0.0.28)
+ *
+ * Learn More: https://www.framer.com/asset-urls
+ */
+
+export * from "/assets/framerusercontent.com/modules/HrCY4lizREoAdP02YcIJ/oj2YKEnSUWFeThimPMai/LockClosed.js"
+export { default } from "/assets/framerusercontent.com/modules/HrCY4lizREoAdP02YcIJ/oj2YKEnSUWFeThimPMai/LockClosed.js"

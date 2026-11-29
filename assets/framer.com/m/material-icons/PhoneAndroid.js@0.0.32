@@ -1,0 +1,8 @@
+/*
+ * PhoneAndroid (material-icons/PhoneAndroid@0.0.32)
+ *
+ * Learn More: https://www.framer.com/asset-urls
+ */
+
+export * from "/assets/framerusercontent.com/modules/oRjkgF7VBlDFvQNpSE7z/LJUyzYV7wF5QNJTWFp67/PhoneAndroid.js"
+export { default } from "/assets/framerusercontent.com/modules/oRjkgF7VBlDFvQNpSE7z/LJUyzYV7wF5QNJTWFp67/PhoneAndroid.js"

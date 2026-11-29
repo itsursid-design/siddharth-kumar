@@ -1,0 +1,8 @@
+/*
+ * Search (material-icons/Search@0.0.32)
+ *
+ * Learn More: https://www.framer.com/asset-urls
+ */
+
+export * from "/assets/framerusercontent.com/modules/JAQT7JHeOo3lfs7T9GXh/aWqxCmh5q2jRmVKmKTRd/Search.js"
+export { default } from "/assets/framerusercontent.com/modules/JAQT7JHeOo3lfs7T9GXh/aWqxCmh5q2jRmVKmKTRd/Search.js"
