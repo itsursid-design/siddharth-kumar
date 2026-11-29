@@ -618,14 +618,14 @@
       .about-hero {
         padding: 88px 0 68px;
       }
-      .about-hero-grid {
+      .hero-grid {
         gap: 44px;
       }
-      .about-eyebrow {
+      .hero-eyebrow {
         margin-bottom: 18px;
       }
       .about-hero h1 {
-        font-size: 58px;
+        font-size: clamp(44px, 12.5vw, 58px);
         line-height: 0.98;
         margin-bottom: 24px;
       }
@@ -699,6 +699,12 @@
       .top-nav { gap: 18px !important; }
       .top-nav a { font-size: 11px !important; letter-spacing: 0.08em !important; }
     }
+
+    /* Edge-safe footer tooltips (prevent LinkedIn/Behance clipping at viewport edges) */
+    .footer-icon-grid a:first-of-type::after { left: 0; transform: translateX(0) translateY(4px); }
+    .footer-icon-grid a:first-of-type:hover::after { transform: translateX(0) translateY(0); }
+    .footer-icon-grid a:last-of-type::after { left: auto; right: 0; transform: translateX(0) translateY(4px); }
+    .footer-icon-grid a:last-of-type:hover::after { transform: translateX(0) translateY(0); }
   </style>
 </head>
 <body>

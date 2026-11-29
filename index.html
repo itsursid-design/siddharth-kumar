@@ -130,11 +130,13 @@
     }
     .nav-left-slot {
       position: relative;
-      height: 32px;
-      min-width: 240px;
+      flex: 1 1 auto;
+      height: 34px;
+      min-width: 265px;
       display: flex;
       align-items: center;
-      overflow: hidden;
+      overflow-x: visible;
+      overflow-y: clip;
     }
     .nav-tagline-top {
       font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -211,7 +213,8 @@
     .masthead-name-shell {
       position: relative;
       width: 100%;
-      overflow: hidden;
+      overflow-x: clip;
+      overflow-y: visible;
       padding-top: calc(var(--space-band) + clamp(10px, 1.3vw, 20px));
       padding-bottom: calc(var(--space-band) - clamp(10px, 1.3vw, 20px));
       display: flex;
@@ -284,7 +287,7 @@
         display: none;
       }
       .nav-left-slot {
-        min-width: 120px;
+        min-width: 148px;
       }
       .editorial-left {
         text-align: left !important;
@@ -409,7 +412,7 @@
       grid-column: span 5;
     }
     .editorial-body {
-      grid-column: span 4;
+      grid-column: span 6;
       font-size: 16px;
       line-height: 1.68;
       color: var(--muted);
@@ -1300,10 +1303,16 @@
         padding: 6px 16px 0 16px !important;
       }
       .nav-brand-last { display: none !important; }
-      .nav-left-slot { min-width: 110px !important; flex-shrink: 0 !important; }
+      .nav-left-slot { flex: 1 1 auto !important; min-width: 148px !important; overflow-x: visible !important; overflow-y: clip !important; }
       .top-nav { gap: 18px !important; }
       .top-nav a { font-size: 11px !important; letter-spacing: 0.08em !important; }
     }
+
+    /* Edge-safe footer tooltips (prevent LinkedIn/Behance clipping at viewport edges) */
+    .footer-icon-grid a:first-of-type::after { left: 0; transform: translateX(0) translateY(4px); }
+    .footer-icon-grid a:first-of-type:hover::after { transform: translateX(0) translateY(0); }
+    .footer-icon-grid a:last-of-type::after { left: auto; right: 0; transform: translateX(0) translateY(4px); }
+    .footer-icon-grid a:last-of-type:hover::after { transform: translateX(0) translateY(0); }
   </style>
 </head>
 <body>
@@ -1346,7 +1355,7 @@
   <section class="intro-section">
     <div class="wrap">
       <div class="editorial-grid">
-        <div class="editorial-body" style="grid-column: span 6; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.55;">
+        <div class="editorial-body" style="font-size: clamp(17px, 1.5vw, 20px); line-height: 1.55;">
           <p>
             Senior Product Designer with 6+ years of experience building scalable, delightful,
             and user-focused solutions across consumer and enterprise products.
@@ -1928,7 +1937,7 @@
       mState.boxRect = null;
       mState.isMobile = window.innerWidth <= 640;
       mState.shellWidth = parent.clientWidth;
-      mState.availWidth = mState.isMobile ? (mState.shellWidth - 12) : (mState.shellWidth - 2);
+      mState.availWidth = mState.isMobile ? (mState.shellWidth - 28) : (mState.shellWidth - 18);
 
       mastheadName.classList.add("is-measuring");
       mastheadName.style.fontSize = "120px";

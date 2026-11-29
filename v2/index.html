@@ -45,7 +45,7 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
     body {
       background-color: var(--bg);
       color: var(--ink);
@@ -965,6 +965,12 @@
         line-height: 1.24;
       }
     }
+
+    /* Edge-safe footer tooltips (prevent LinkedIn/Behance clipping at viewport edges) */
+    .footer-icon-grid a:first-of-type::after { left: 0; transform: translateX(0) translateY(4px); }
+    .footer-icon-grid a:first-of-type:hover::after { transform: translateX(0) translateY(0); }
+    .footer-icon-grid a:last-of-type::after { left: auto; right: 0; transform: translateX(0) translateY(4px); }
+    .footer-icon-grid a:last-of-type:hover::after { transform: translateX(0) translateY(0); }
   </style>
 </head>
 <body>
@@ -1500,7 +1506,7 @@
       const parent = heroName.parentElement;
       st.mobile = window.innerWidth <= 640;
       st.shellW = parent.clientWidth;
-      st.availW = st.mobile ? (st.shellW - 12) : (st.shellW - 4);
+      st.availW = st.mobile ? (st.shellW - 28) : (st.shellW - 18);
       heroName.classList.add("is-measuring");
       heroName.style.fontSize = "120px";
       const wp = [0, 0];
