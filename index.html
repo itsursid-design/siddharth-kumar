@@ -218,9 +218,9 @@
     }
 
     .masthead-name {
-      display: inline-flex;
-      align-items: baseline;
-      justify-content: center;
+      position: relative;
+      display: block;
+      width: 100%;
       font-family: "Dirtyline", "Galgo", sans-serif;
       font-weight: 400;
       text-transform: none;
@@ -230,101 +230,41 @@
       font-size: 16vw;
       white-space: nowrap;
       user-select: none;
-      transform-origin: center center;
-      transition: transform 0.36s var(--ease);
-    }
-    .masthead-name.is-measuring {
-      transition: none !important;
-      transform: none !important;
-    }
-    .m-word {
-      display: inline-flex;
-      align-items: baseline;
-      justify-content: center;
-    }
-    .m-space {
-      display: inline-block;
-      width: 0.24em;
-      flex: 0 0 auto;
     }
     .m-char {
-      position: relative;
-      display: inline-flex;
-      align-items: baseline;
-      justify-content: center;
-      flex: 0 0 auto;
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: block;
+      width: 0;
+      height: 0;
       overflow: visible;
       cursor: default;
-      transition: width 0.36s var(--ease);
-      will-change: width;
-    }
-    .m-char.is-morphing {
-      filter: url(#ink-morph);
-    }
-    .masthead-name.is-measuring .m-char {
-      width: auto !important;
-      transition: none !important;
-      filter: none !important;
+      pointer-events: none;
+      will-change: transform;
     }
     .m-glyph {
+      position: absolute;
+      top: 0;
+      left: 0;
       display: inline-block;
-      flex: 0 0 auto;
       line-height: inherit;
       font-size: inherit;
       white-space: pre;
       pointer-events: none;
-      transform-origin: center 58%;
-      transition:
-        opacity 0.32s cubic-bezier(0.35, 0, 0.25, 1),
-        filter 0.34s cubic-bezier(0.35, 0, 0.25, 1),
-        transform 0.36s var(--ease);
-      will-change: opacity, filter, transform;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transform-origin: center center;
+      will-change: transform;
     }
+    .masthead-name.is-measuring .m-char,
     .masthead-name.is-measuring .m-glyph {
-      transition: none !important;
       transform: none !important;
-      filter: none !important;
+      opacity: 1 !important;
+      visibility: visible !important;
     }
-    .m-glyph-default {
-      position: relative;
-      opacity: 1;
-      filter: blur(0px);
-      transform: scaleX(1) scaleY(1);
-    }
-    .m-glyph-alt {
-      position: absolute;
-      top: 0;
-      left: 50%;
-      opacity: 0;
-      filter: blur(var(--morph-blur, 7px));
-      transform: translateX(-50%) scaleX(var(--sx-alt-in, 1)) scaleY(0.95);
-    }
-    .m-char.is-flipped .m-glyph-default {
-      opacity: 0;
-      filter: blur(var(--morph-blur, 7px));
-      transform: scaleX(var(--sx-def-out, 1)) scaleY(0.95);
-    }
-    .m-char.is-flipped .m-glyph-alt {
-      opacity: 1;
-      filter: blur(0px);
-      transform: translateX(-50%) scaleX(1) scaleY(1);
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .masthead-name,
-      .m-char,
-      .m-glyph {
-        transition: none !important;
-        filter: none !important;
-      }
-    }
-    .masthead-br { display: none; }
     @media (max-width: 640px) {
-      .masthead-br { display: block; flex-basis: 100%; height: 0; }
-      .m-space { display: none; }
       .masthead-name {
-        flex-wrap: wrap;
-        white-space: normal;
-        text-align: center;
         line-height: 0.90;
       }
       .masthead-name-shell {
@@ -1149,19 +1089,6 @@
   </style>
 </head>
 <body>
-  <!-- Hidden SVG Liquid Ink Metamorphosis Filter (only active during glyph morph) -->
-  <svg width="0" height="0" style="position:absolute;width:0;height:0;pointer-events:none;" aria-hidden="true">
-    <defs>
-      <filter id="ink-morph" color-interpolation-filters="sRGB" x="-40%" y="-30%" width="180%" height="160%">
-        <feColorMatrix type="matrix" values="
-          1 0 0 0 0
-          0 1 0 0 0
-          0 0 1 0 0
-          0 0 0 26 -10" />
-      </filter>
-    </defs>
-  </svg>
-
   <!-- 1. MINIMAL TOP BAR (Curiosity as a service ↔ Scroll-reveal Dirtyline Name) -->
   <div class="top-bar" id="topBar">
     <div class="wrap top-bar-inner">
@@ -1463,205 +1390,289 @@
   </div>
 
   <script>
-    // 1. Kinetic case-flipping masthead + exact end-to-end fit (1 line desktop, 2 lines mobile <= 640px)
+    // 1. 120fps GPU-only kinetic flip + smooth grid reflow on "SidDhaRth KumAr" (zero layout thrash)
     const mastheadName = document.getElementById("mastheadName");
     const MASTHEAD_WORDS = ["SidDhaRth", "KumAr"];
-    let mastheadChars = [];
-    let mastheadBaseWidth = 0;
-    let mastheadAvailWidth = 0;
-    let activeMastheadChar = null;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const mState = {
+      chars: [],          // { el, defEl, altEl, wordIdx, wDef, wAlt, p, target, cx, cy, liveW }
+      availWidth: 0,
+      shellWidth: 0,
+      lineHeight: 0,
+      spaceWidth: 0,
+      isMobile: false,
+      activeIdx: -1,
+      rafId: 0,
+      lastTime: 0,
+      boxRect: null
+    };
 
     function buildMastheadChars() {
       mastheadName.setAttribute("aria-label", "Siddharth Kumar");
       mastheadName.innerHTML = "";
-      mastheadChars = [];
+      mState.chars = [];
 
-      MASTHEAD_WORDS.forEach((word, wIdx) => {
-        const wordEl = document.createElement("span");
-        wordEl.className = "m-word";
-
+      MASTHEAD_WORDS.forEach((word, wordIdx) => {
         for (const ch of word) {
           const alt = ch === ch.toUpperCase() ? ch.toLowerCase() : ch.toUpperCase();
-          const charEl = document.createElement("span");
-          charEl.className = "m-char";
-          charEl.dataset.default = ch;
-          charEl.dataset.alt = alt;
+          const el = document.createElement("span");
+          el.className = "m-char";
 
-          const defSpan = document.createElement("span");
-          defSpan.className = "m-glyph m-glyph-default";
-          defSpan.setAttribute("aria-hidden", "true");
-          defSpan.textContent = ch;
+          const defEl = document.createElement("span");
+          defEl.className = "m-glyph m-glyph-default";
+          defEl.setAttribute("aria-hidden", "true");
+          defEl.textContent = ch;
 
-          const altSpan = document.createElement("span");
-          altSpan.className = "m-glyph m-glyph-alt";
-          altSpan.setAttribute("aria-hidden", "true");
-          altSpan.textContent = alt;
+          const altEl = document.createElement("span");
+          altEl.className = "m-glyph m-glyph-alt";
+          altEl.setAttribute("aria-hidden", "true");
+          altEl.textContent = alt;
 
-          charEl.appendChild(defSpan);
-          charEl.appendChild(altSpan);
-          wordEl.appendChild(charEl);
-          mastheadChars.push(charEl);
-        }
+          el.appendChild(defEl);
+          el.appendChild(altEl);
+          mastheadName.appendChild(el);
 
-        mastheadName.appendChild(wordEl);
-
-        if (wIdx === 0) {
-          const sp = document.createElement("span");
-          sp.className = "m-space";
-          sp.setAttribute("aria-hidden", "true");
-          mastheadName.appendChild(sp);
-
-          const br = document.createElement("span");
-          br.className = "masthead-br";
-          br.setAttribute("aria-hidden", "true");
-          mastheadName.appendChild(br);
+          mState.chars.push({
+            el,
+            defEl,
+            altEl,
+            wordIdx,
+            wDef: 0,
+            wAlt: 0,
+            p: 0,
+            target: 0,
+            cx: 0,
+            cy: 0,
+            liveW: 0
+          });
         }
       });
     }
 
-    function updateMastheadScale() {
-      if (window.innerWidth <= 640 || !mastheadBaseWidth || !mastheadAvailWidth) {
-        mastheadName.style.transform = "scale(1)";
-        return;
+    function renderMastheadFrame() {
+      const { chars, shellWidth, availWidth, lineHeight, spaceWidth, isMobile } = mState;
+      if (!shellWidth || !chars.length) return;
+
+      const layoutRow = (items, rowY, addSpaceAfterWord0) => {
+        let totalW = 0;
+        for (let i = 0; i < items.length; i++) {
+          const c = items[i];
+          c.liveW = c.wDef + (c.wAlt - c.wDef) * c.p;
+          totalW += c.liveW;
+          if (addSpaceAfterWord0 && i + 1 < items.length && c.wordIdx === 0 && items[i + 1].wordIdx === 1) {
+            totalW += spaceWidth;
+          }
+        }
+
+        const scale = totalW > availWidth ? (availWidth / totalW) : 1;
+        let x = (shellWidth - totalW * scale) * 0.5;
+
+        for (let i = 0; i < items.length; i++) {
+          const c = items[i];
+          const slotW = c.liveW * scale;
+          const cx = x + slotW * 0.5;
+          c.cx = cx;
+          c.cy = rowY;
+          c.liveW = slotW;
+
+          // Pure GPU compositor transforms (zero layout/paint!)
+          c.el.style.transform = `translate3d(${cx.toFixed(2)}px, ${rowY.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+
+          const p = c.p;
+          if (p <= 0.0005) {
+            c.defEl.style.visibility = "visible";
+            c.defEl.style.transform = "translate3d(-50%, 0, 0)";
+            c.altEl.style.visibility = "hidden";
+          } else if (p >= 0.9995) {
+            c.defEl.style.visibility = "hidden";
+            c.altEl.style.visibility = "visible";
+            c.altEl.style.transform = "translate3d(-50%, 0, 0)";
+          } else {
+            const defDeg = p * 180;
+            const altDeg = (p - 1) * 180;
+            const showDef = p < 0.5;
+            c.defEl.style.visibility = showDef ? "visible" : "hidden";
+            c.altEl.style.visibility = showDef ? "hidden" : "visible";
+            if (showDef) {
+              c.defEl.style.transform = `translate3d(-50%, 0, 0) perspective(900px) rotateY(${defDeg.toFixed(2)}deg)`;
+            } else {
+              c.altEl.style.transform = `translate3d(-50%, 0, 0) perspective(900px) rotateY(${altDeg.toFixed(2)}deg)`;
+            }
+          }
+
+          x += slotW;
+          if (addSpaceAfterWord0 && i + 1 < items.length && c.wordIdx === 0 && items[i + 1].wordIdx === 1) {
+            x += spaceWidth * scale;
+          }
+        }
+      };
+
+      if (isMobile) {
+        const row0 = chars.filter((c) => c.wordIdx === 0);
+        const row1 = chars.filter((c) => c.wordIdx === 1);
+        layoutRow(row0, 0, false);
+        layoutRow(row1, lineHeight, false);
+      } else {
+        layoutRow(chars, 0, true);
       }
-      let delta = 0;
-      for (const el of mastheadChars) {
-        if (el.classList.contains("is-flipped")) {
-          delta += (el._wAlt - el._wDefault);
+    }
+
+    function stepMasthead(now) {
+      const dt = mState.lastTime ? Math.min(0.05, (now - mState.lastTime) / 1000) : 0.016;
+      mState.lastTime = now;
+
+      // Snappy critically-damped exponential response (~160ms full flip, instant reversal)
+      const alpha = prefersReducedMotion.matches ? 1 : (1 - Math.exp(-26 * dt));
+      let moving = false;
+
+      for (const c of mState.chars) {
+        const diff = c.target - c.p;
+        if (Math.abs(diff) > 0.0008) {
+          c.p += diff * alpha;
+          moving = true;
+        } else if (c.p !== c.target) {
+          c.p = c.target;
         }
       }
-      const targetTotal = mastheadBaseWidth + delta;
-      const scale = targetTotal > mastheadAvailWidth ? (mastheadAvailWidth / targetTotal) : 1;
-      mastheadName.style.transform = scale < 0.999 ? `scale(${scale.toFixed(4)})` : "scale(1)";
+
+      renderMastheadFrame();
+
+      if (moving) {
+        mState.rafId = requestAnimationFrame(stepMasthead);
+      } else {
+        mState.rafId = 0;
+        mState.lastTime = 0;
+      }
     }
 
-    function triggerMorph(el) {
-      el.classList.add("is-morphing");
-      clearTimeout(el._morphTimer);
-      el._morphTimer = setTimeout(() => {
-        el.classList.remove("is-morphing");
-      }, 390);
+    function wakeMastheadLoop() {
+      if (!mState.rafId) {
+        mState.lastTime = 0;
+        mState.rafId = requestAnimationFrame(stepMasthead);
+      }
     }
 
-    function setActiveMastheadChar(nextChar) {
-      if (activeMastheadChar === nextChar) return;
-      if (activeMastheadChar) {
-        triggerMorph(activeMastheadChar);
-        activeMastheadChar.classList.remove("is-flipped");
-        activeMastheadChar.style.width = activeMastheadChar._wDefault + "px";
+    function setActiveMastheadIdx(nextIdx) {
+      if (mState.activeIdx === nextIdx) return;
+      if (mState.activeIdx >= 0) {
+        mState.chars[mState.activeIdx].target = 0;
       }
-      activeMastheadChar = nextChar;
-      if (activeMastheadChar) {
-        triggerMorph(activeMastheadChar);
-        activeMastheadChar.classList.add("is-flipped");
-        activeMastheadChar.style.width = activeMastheadChar._wAlt + "px";
+      mState.activeIdx = nextIdx;
+      if (mState.activeIdx >= 0) {
+        mState.chars[mState.activeIdx].target = 1;
       }
-      updateMastheadScale();
+      wakeMastheadLoop();
     }
 
     function fitMasthead() {
       const parent = mastheadName.parentElement;
       if (!parent) return;
 
-      activeMastheadChar = null;
-      mastheadChars.forEach((el) => {
-        clearTimeout(el._morphTimer);
-        el.classList.remove("is-flipped", "is-morphing");
-      });
+      if (mState.rafId) {
+        cancelAnimationFrame(mState.rafId);
+        mState.rafId = 0;
+      }
+      mState.activeIdx = -1;
+      mState.boxRect = null;
+      mState.isMobile = window.innerWidth <= 640;
+      mState.shellWidth = parent.clientWidth;
+      mState.availWidth = mState.isMobile ? (mState.shellWidth - 12) : (mState.shellWidth - 2);
 
       mastheadName.classList.add("is-measuring");
       mastheadName.style.fontSize = "120px";
 
-      const isMobile = window.innerWidth <= 640;
-      mastheadAvailWidth = isMobile ? (parent.clientWidth - 12) : (parent.clientWidth - 2);
+      const wordProbe = [0, 0];
+      for (const c of mState.chars) {
+        wordProbe[c.wordIdx] += c.defEl.getBoundingClientRect().width;
+      }
+      const spaceProbe = 120 * 0.24;
+      const probeWidth = mState.isMobile
+        ? Math.max(wordProbe[0], wordProbe[1])
+        : (wordProbe[0] + spaceProbe + wordProbe[1]);
 
-      const words = Array.from(mastheadName.querySelectorAll(".m-word"));
-      const spaceEl = mastheadName.querySelector(".m-space");
-      const measureWordDefault = (wordEl) =>
-        Array.from(wordEl.querySelectorAll(".m-glyph-default"))
-          .reduce((sum, g) => sum + g.getBoundingClientRect().width, 0);
+      const finalFontSize = probeWidth > 0 ? (120 * (mState.availWidth / probeWidth)) : 120;
+      mastheadName.style.fontSize = finalFontSize + "px";
+      mState.spaceWidth = finalFontSize * 0.24;
 
-      const wordWidths = words.map(measureWordDefault);
-      const spaceProbe = (!isMobile && spaceEl) ? spaceEl.getBoundingClientRect().width : 0;
-      const probeWidth = isMobile
-        ? Math.max(...wordWidths)
-        : wordWidths.reduce((a, b) => a + b, 0) + spaceProbe;
-
-      let finalFontSize = 120;
-      if (probeWidth > 0) {
-        const ratio = mastheadAvailWidth / probeWidth;
-        finalFontSize = 120 * ratio;
-        mastheadName.style.fontSize = finalFontSize + "px";
+      let maxH = 0;
+      for (const c of mState.chars) {
+        const defR = c.defEl.getBoundingClientRect();
+        const altR = c.altEl.getBoundingClientRect();
+        c.wDef = defR.width;
+        c.wAlt = altR.width;
+        c.p = 0;
+        c.target = 0;
+        if (defR.height > maxH) maxH = defR.height;
       }
 
-      // Scale morph blur proportionally to font size for consistent liquid ink feel
-      const morphBlur = Math.max(4, Math.min(9.5, finalFontSize * 0.052));
-      mastheadName.style.setProperty("--morph-blur", morphBlur.toFixed(1) + "px");
-
-      // Measure exact default & flipped-case advance widths + stretch ratios for every character
-      let totalDef = (!isMobile && spaceEl) ? spaceEl.getBoundingClientRect().width : 0;
-      mastheadChars.forEach((el) => {
-        const defRect = el.querySelector(".m-glyph-default").getBoundingClientRect();
-        const altRect = el.querySelector(".m-glyph-alt").getBoundingClientRect();
-        el._wDefault = defRect.width;
-        el._wAlt = altRect.width;
-        const sxDefOut = Math.max(0.72, Math.min(1.38, altRect.width / Math.max(1, defRect.width)));
-        const sxAltIn = Math.max(0.72, Math.min(1.38, defRect.width / Math.max(1, altRect.width)));
-        el.style.setProperty("--sx-def-out", sxDefOut.toFixed(3));
-        el.style.setProperty("--sx-alt-in", sxAltIn.toFixed(3));
-        totalDef += defRect.width;
-      });
-
-      mastheadBaseWidth = totalDef;
+      mState.lineHeight = maxH || finalFontSize * 0.92;
+      mastheadName.style.height = (mState.isMobile ? mState.lineHeight * 2 : mState.lineHeight).toFixed(2) + "px";
       mastheadName.classList.remove("is-measuring");
 
-      mastheadChars.forEach((el) => {
-        el.style.width = el._wDefault + "px";
-      });
-      mastheadName.style.transform = "scale(1)";
+      renderMastheadFrame();
     }
 
     buildMastheadChars();
 
-    // Hysteresis-protected pointer sweep so shrinking letters never flicker on hover
+    function hitTestMasthead(clientX, clientY, useHysteresis) {
+      const rect = mState.boxRect || mastheadName.getBoundingClientRect();
+      const lx = clientX - rect.left;
+      const ly = clientY - rect.top;
+      const { chars, lineHeight, isMobile, activeIdx } = mState;
+
+      if (ly < 0 || ly > rect.height) return -1;
+      const targetRow = isMobile && ly >= lineHeight ? 1 : 0;
+
+      // Tiny 4px deadband around the active char's live visual edge to prevent micro-jitter without delaying neighbor entry
+      if (useHysteresis && activeIdx >= 0) {
+        const ac = chars[activeIdx];
+        const acRow = isMobile ? ac.wordIdx : 0;
+        if (acRow === targetRow) {
+          const halfHold = ac.liveW * 0.5 + 4;
+          if (Math.abs(lx - ac.cx) <= halfHold) {
+            return activeIdx;
+          }
+        }
+      }
+
+      for (let i = 0; i < chars.length; i++) {
+        const c = chars[i];
+        if (isMobile && c.wordIdx !== targetRow) continue;
+        const half = c.liveW * 0.5;
+        if (lx >= c.cx - half && lx <= c.cx + half) {
+          return i;
+        }
+      }
+      return -1;
+    }
+
+    mastheadName.addEventListener("pointerenter", () => {
+      mState.boxRect = mastheadName.getBoundingClientRect();
+    });
+
     mastheadName.addEventListener("pointermove", (e) => {
       if (e.pointerType === "touch") return;
-      const x = e.clientX;
-      const y = e.clientY;
-
-      if (activeMastheadChar) {
-        const r = activeMastheadChar.getBoundingClientRect();
-        const shrinkPad = Math.max(0, (activeMastheadChar._wDefault - activeMastheadChar._wAlt) * 0.5) + 2;
-        if (y >= r.top && y <= r.bottom && x >= r.left - shrinkPad && x <= r.right + shrinkPad) {
-          return;
-        }
-      }
-
-      let found = null;
-      for (const el of mastheadChars) {
-        const r = el.getBoundingClientRect();
-        if (y >= r.top && y <= r.bottom && x >= r.left && x <= r.right) {
-          found = el;
-          break;
-        }
-      }
-      setActiveMastheadChar(found);
+      if (!mState.boxRect) mState.boxRect = mastheadName.getBoundingClientRect();
+      setActiveMastheadIdx(hitTestMasthead(e.clientX, e.clientY, true));
     });
 
     mastheadName.addEventListener("pointerleave", () => {
-      setActiveMastheadChar(null);
+      mState.boxRect = null;
+      setActiveMastheadIdx(-1);
     });
 
-    // Touch support: tap any character to morph its case smoothly
+    window.addEventListener("scroll", () => { mState.boxRect = null; }, { passive: true });
+
+    // Touch support: tap any character to flip its case smoothly
     mastheadName.addEventListener("click", (e) => {
       if (!window.matchMedia("(hover: none)").matches) return;
-      const charEl = e.target.closest(".m-char");
-      if (!charEl) return;
-      triggerMorph(charEl);
-      const nowFlipped = !charEl.classList.contains("is-flipped");
-      charEl.classList.toggle("is-flipped", nowFlipped);
-      charEl.style.width = (nowFlipped ? charEl._wAlt : charEl._wDefault) + "px";
-      updateMastheadScale();
+      mState.boxRect = mastheadName.getBoundingClientRect();
+      const idx = hitTestMasthead(e.clientX, e.clientY, false);
+      if (idx < 0) return;
+      const c = mState.chars[idx];
+      c.target = c.target > 0.5 ? 0 : 1;
+      wakeMastheadLoop();
     });
 
     window.addEventListener("resize", fitMasthead);
