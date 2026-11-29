@@ -57,13 +57,13 @@
     .wrap { max-width: var(--max-w); margin: 0 auto; padding-inline: var(--pad-x); }
 
     /* ==========================================================================
-       1. ARC-INSPIRED DARK HERO (ZERO TOP MENU BAR AT y = 0 + SCALLOPED WAVE EDGE)
+       1. PASTEL GRAINY HERO (ZERO TOP MENU BAR AT y = 0 + ARC SCALLOPED WAVE)
     ========================================================================== */
     .arc-hero {
       position: relative;
-      background: var(--hero-bg);
-      color: var(--hero-ink);
-      padding: clamp(72px, 11vh, 132px) 0 clamp(88px, 12vh, 148px);
+      background: linear-gradient(150deg, #f3f0ff 0%, #edf4ff 48%, #fdf5ee 100%);
+      color: var(--ink);
+      padding: clamp(76px, 11vh, 136px) 0 clamp(88px, 12vh, 148px);
       overflow: hidden;
     }
     .arc-hero::before {
@@ -71,9 +71,21 @@
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(circle at 20% 25%, rgba(151, 71, 255, 0.14) 0%, transparent 45%),
-        radial-gradient(circle at 80% 30%, rgba(47, 107, 255, 0.14) 0%, transparent 45%);
+        radial-gradient(circle at 18% 22%, rgba(151, 71, 255, 0.12) 0%, transparent 48%),
+        radial-gradient(circle at 82% 28%, rgba(47, 107, 255, 0.11) 0%, transparent 48%),
+        radial-gradient(circle at 52% 85%, rgba(251, 191, 36, 0.10) 0%, transparent 50%);
       pointer-events: none;
+    }
+    .arc-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.55'/%3E%3C/svg%3E");
+      background-size: 220px 220px;
+      opacity: 0.32;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+      z-index: 1;
     }
     .arc-hero-inner {
       position: relative;
@@ -86,26 +98,8 @@
       flex-direction: column;
       align-items: center;
     }
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--hero-muted);
-      margin-bottom: clamp(22px, 3vw, 34px);
-    }
-    .hero-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #4ade80;
-      box-shadow: 0 0 10px rgba(74, 222, 128, 0.7);
-    }
 
-    /* Kinetic Dirtyline Masthead in Dark Hero */
+    /* Kinetic Dirtyline Masthead in Pastel Hero */
     .hero-name-shell {
       position: relative;
       width: 100%;
@@ -127,7 +121,7 @@
       font-family: "Dirtyline", sans-serif;
       font-weight: 400;
       text-transform: none;
-      color: #ffffff;
+      color: var(--ink-pure);
       line-height: 0.92;
       white-space: nowrap;
       user-select: none;
@@ -164,11 +158,11 @@
       font-size: clamp(26px, 3.2vw, 42px);
       font-weight: 400;
       line-height: 1.18;
-      color: #ffffff;
-      max-width: 28ch;
-      margin-bottom: 18px;
+      color: var(--ink-pure);
+      max-width: 34ch;
+      margin-bottom: 0;
     }
-    .hero-sub em { font-style: italic; color: rgba(255, 255, 255, 0.7); }
+    .hero-sub em { font-style: italic; color: var(--muted); }
     .hero-lead {
       font-size: clamp(15px, 1.3vw, 17px);
       line-height: 1.65;
@@ -273,7 +267,7 @@
     }
     .timeline-split {
       display: grid;
-      grid-template-columns: 0.9fr 1.35fr;
+      grid-template-columns: 1fr 1fr;
       gap: clamp(32px, 5vw, 80px);
       align-items: start;
     }
@@ -310,14 +304,23 @@
       position: relative;
       padding-left: 34px;
     }
-    .timeline-track::before {
-      content: "";
+    .timeline-rail-bg,
+    .timeline-rail-fill {
       position: absolute;
       left: 7px;
-      top: 12px;
-      bottom: 12px;
+      top: 16px;
       width: 2px;
-      background: var(--grid-line);
+      pointer-events: none;
+    }
+    .timeline-rail-bg {
+      background: rgba(17, 17, 19, 0.14);
+      z-index: 0;
+    }
+    .timeline-rail-fill {
+      background: var(--ink-pure);
+      height: 0;
+      z-index: 1;
+      transition: height 0.08s linear;
     }
     .tl-item {
       position: relative;
@@ -332,9 +335,15 @@
       height: 16px;
       border-radius: 50%;
       background: var(--bg);
-      border: 2px solid var(--grid-line);
+      border: 2px solid rgba(17, 17, 19, 0.22);
+      z-index: 2;
+      transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
     }
-    .tl-item.is-current .tl-dot {
+    .tl-item.is-reached .tl-dot {
+      background: var(--ink-pure);
+      border-color: var(--ink-pure);
+    }
+    .tl-item.is-current.is-reached .tl-dot {
       background: var(--figma-blue);
       border-color: var(--figma-blue);
       box-shadow: 0 0 0 5px rgba(47, 107, 255, 0.16);
@@ -757,7 +766,7 @@
       transition: background 0.2s ease, box-shadow 0.2s ease;
     }
     .laurel-cell:hover { background: var(--bg-hover); box-shadow: inset 0 0 0 2px var(--figma-blue); z-index: 4; }
-    .laurel-branch { width: 32px; height: 66px; flex-shrink: 0; color: var(--ink); opacity: 0.78; transition: color 0.2s ease, opacity 0.2s ease; }
+    .laurel-branch { width: 34px; height: 70px; overflow: visible; flex-shrink: 0; color: var(--ink); opacity: 0.78; transition: color 0.2s ease, opacity 0.2s ease; }
     .laurel-branch.right { transform: scaleX(-1); }
     .laurel-cell:hover .laurel-branch { color: var(--figma-blue); opacity: 1; }
     .laurel-date { font-size: 10px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); margin-bottom: 4px; }
@@ -846,8 +855,8 @@
       content: "";
       position: absolute;
       left: 0; right: 0; bottom: 100%;
-      height: 10px;
-      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='10' viewBox='0 0 32 10'%3E%3Cpath d='M0 10 L0 5 C5.33 2.87 10.67 2.87 16 5 C21.33 7.13 26.67 7.13 32 5 L32 10 Z' fill='%23f2f2f0'/%3E%3Cpath d='M0 5 C5.33 2.87 10.67 2.87 16 5 C21.33 7.13 26.67 7.13 32 5' fill='none' stroke='rgba(17,17,19,0.24)' stroke-width='2'/%3E%3C/svg%3E") repeat-x left bottom;
+      height: 11px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='11' viewBox='0 0 22 11'%3E%3Cpath d='M0 11 L0 5.5 C3.67 1.2 7.33 1.2 11 5.5 C14.67 9.8 18.33 9.8 22 5.5 L22 11 Z' fill='%23f5f5f4'/%3E%3C/svg%3E") repeat-x left bottom;
       pointer-events: none;
     }
     .footer-grid {
@@ -960,20 +969,15 @@
     </defs>
   </svg>
 
-  <!-- 1. ARC-INSPIRED DARK HERO (ZERO TOP MENU BAR AT y = 0) -->
+  <!-- 1. PASTEL GRAINY HERO (ZERO TOP MENU BAR AT y = 0) -->
   <header class="arc-hero" id="top">
     <div class="arc-hero-inner">
-      <div class="hero-eyebrow">
-        <span class="hero-dot"></span>
-        <span>CURIOUS KID :)</span>
-      </div>
-
       <div class="hero-name-shell">
         <canvas class="hero-fx" id="heroFx" aria-hidden="true"></canvas>
         <h1 class="hero-name" id="heroName">SidDhaRth KumAr</h1>
       </div>
 
-      <p class="hero-sub" style="margin-bottom: 0; max-width: 34ch;">
+      <p class="hero-sub">
         UX Designer crafting <em>calm, scalable systems</em> &amp; living-room experiences, currently reimagining Gaming on TV at Google.
       </p>
     </div>
@@ -981,20 +985,20 @@
     <div class="hero-wave-edge" aria-hidden="true"></div>
   </header>
 
-  <!-- 2. TIMELINE & COMPANIES WORKED FOR (ARC ASYMMETRIC SPLIT) -->
+  <!-- 2. 50/50 TIMELINE WITH SCROLL-LINKED PROGRESS RAIL (GOOGLE -> TRIDENT) -->
   <section class="timeline-section" id="timeline">
     <div class="wrap">
       <div class="timeline-split">
         <div class="timeline-left">
           <div class="sec-kicker">Journey</div>
-          <h2 class="sec-title">Timeline</h2>
-          <p class="sec-sub">
-            From branding and speculative AI to enterprise reliability platforms and living-room gaming at global scale.
-          </p>
+          <h2 class="sec-title" style="margin-bottom: 0;">Timeline</h2>
         </div>
 
-        <div class="timeline-track">
-          <article class="tl-item is-current">
+        <div class="timeline-track" id="timelineTrack">
+          <span class="timeline-rail-bg" id="timelineRailBg" aria-hidden="true"></span>
+          <span class="timeline-rail-fill" id="timelineRailFill" aria-hidden="true"></span>
+
+          <article class="tl-item is-current is-reached">
             <span class="tl-dot"></span>
             <div class="tl-head">
               <img class="tl-logo" src="/assets/logos/google.svg" alt="Google" style="height:30px;">
@@ -1048,14 +1052,19 @@
     </div>
   </section>
 
-  <!-- 3. EXPLORE REGION WITH CENTERED FLOATING-TO-STICKY PILL MENU (ALL WORK · ALL PLAY · ABOUT) -->
+  <!-- 3. EXPLORE THE PORTFOLIO + FLOATING-TO-STICKY PILL MENU (HOME · ALL WORK · ALL PLAY · ABOUT) -->
   <div class="explore-region" id="explore">
+    <div class="explore-banner" style="margin-bottom: 20px;">
+      <h2 class="sec-title" style="margin-bottom: 0;">Explore the Portfolio</h2>
+    </div>
+
     <!-- Floating Pill Menu (In-Flow -> Sticks to top: 16px on Scroll!) -->
     <div class="floating-nav-wrap" id="floatingNavWrap">
       <nav class="floating-nav" id="floatingNav" aria-label="Primary navigation">
         <ul class="nav-pill-list" id="navPillList">
           <span class="nav-pill-slider" id="navPillSlider" aria-hidden="true"></span>
-          <li><a href="/work/" class="active">All Work</a></li>
+          <li><a href="#top" class="active">Home</a></li>
+          <li><a href="/work/">All Work</a></li>
           <li><a href="/play/">All Play</a></li>
           <li><a href="/about/">About</a></li>
         </ul>
@@ -1239,17 +1248,17 @@
           </div>
           <div class="laurel-cell">
             <svg class="laurel-branch" viewBox="-2 0 68 137" aria-hidden="true"><use href="#laurel-orig"/></svg>
-            <div><div class="laurel-date">Oct 2021</div><div class="laurel-title">India's Best Branding</div><div class="laurel-org">Trident Group</div></div>
+            <div><div class="laurel-date">Oct 2021</div><div class="laurel-title">India's Best Branding Award</div><div class="laurel-org">India's Best Design Awards · Trident Group</div></div>
             <svg class="laurel-branch right" viewBox="-2 0 68 137" aria-hidden="true"><use href="#laurel-orig"/></svg>
           </div>
           <div class="laurel-cell">
             <svg class="laurel-branch" viewBox="-2 0 68 137" aria-hidden="true"><use href="#laurel-orig"/></svg>
-            <div><div class="laurel-date">Sep 2018</div><div class="laurel-title">National Bronze Medal</div><div class="laurel-org">WorldSkills India</div></div>
+            <div><div class="laurel-date">Sep 2018</div><div class="laurel-title">Bronze Medal, Graphic Design</div><div class="laurel-org">National Level · WorldSkills India</div></div>
             <svg class="laurel-branch right" viewBox="-2 0 68 137" aria-hidden="true"><use href="#laurel-orig"/></svg>
           </div>
           <div class="laurel-cell">
             <svg class="laurel-branch" viewBox="-2 0 68 137" aria-hidden="true"><use href="#laurel-orig"/></svg>
-            <div><div class="laurel-date">Jun 2018</div><div class="laurel-title">Regional Gold Medal</div><div class="laurel-org">WorldSkills India</div></div>
+            <div><div class="laurel-date">Jun 2018</div><div class="laurel-title">Gold Medal, Graphic Design</div><div class="laurel-org">Regional Level · WorldSkills India</div></div>
             <svg class="laurel-branch right" viewBox="-2 0 68 137" aria-hidden="true"><use href="#laurel-orig"/></svg>
           </div>
           <div class="laurel-cell">
@@ -1333,8 +1342,8 @@
 
     function pickAccent() {
       return Math.random() < 0.5
-        ? { hex: "#c084fc", light: "#e9d5ff" }
-        : { hex: "#60a5fa", light: "#bfdbfe" };
+        ? { hex: "#9747ff", light: "#c084fc" }
+        : { hex: "#2f6bff", light: "#60a5fa" };
     }
 
     function spawnBurst(c, acc) {
@@ -1529,7 +1538,47 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHero);
     fitHero();
 
-    // 2. Arc-Style Centered Floating-to-Sticky Pill Bar (All Work · All Play · About)
+    // 2. Scroll-linked Timeline Progress Rail (starts at Google dot, stops cleanly at Trident Group dot)
+    const timelineTrack = document.getElementById("timelineTrack");
+    const railBg = document.getElementById("timelineRailBg");
+    const railFill = document.getElementById("timelineRailFill");
+    const tlItems = Array.from(timelineTrack.querySelectorAll(".tl-item"));
+    let railTop = 0;
+    let railSpan = 0;
+
+    function layoutTimelineRail() {
+      if (tlItems.length < 2) return;
+      const trackR = timelineTrack.getBoundingClientRect();
+      const firstDot = tlItems[0].querySelector(".tl-dot").getBoundingClientRect();
+      const lastDot = tlItems[tlItems.length - 1].querySelector(".tl-dot").getBoundingClientRect();
+      railTop = (firstDot.top + firstDot.height * 0.5) - trackR.top;
+      const lastY = (lastDot.top + lastDot.height * 0.5) - trackR.top;
+      railSpan = Math.max(0, lastY - railTop);
+      railBg.style.top = railTop + "px";
+      railBg.style.height = railSpan + "px";
+      railFill.style.top = railTop + "px";
+      updateTimelineProgress();
+    }
+
+    function updateTimelineProgress() {
+      if (!railSpan) return;
+      const trackR = timelineTrack.getBoundingClientRect();
+      const firstAbsY = trackR.top + railTop;
+      const triggerY = window.innerHeight * 0.62;
+      const progressPx = Math.max(0, Math.min(railSpan, triggerY - firstAbsY));
+      railFill.style.height = progressPx.toFixed(1) + "px";
+
+      tlItems.forEach((item, idx) => {
+        const dotR = item.querySelector(".tl-dot").getBoundingClientRect();
+        const dotCenterRel = (dotR.top + dotR.height * 0.5) - (trackR.top + railTop);
+        item.classList.toggle("is-reached", idx === 0 || progressPx >= dotCenterRel - 2);
+      });
+    }
+    window.addEventListener("scroll", updateTimelineProgress, { passive: true });
+    window.addEventListener("resize", layoutTimelineRail);
+    requestAnimationFrame(layoutTimelineRail);
+
+    // 3. Arc-Style Centered Floating-to-Sticky Pill Bar (Home · All Work · All Play · About)
     const floatingNav = document.getElementById("floatingNav");
     const floatingNavWrap = document.getElementById("floatingNavWrap");
     const pillList = document.getElementById("navPillList");
