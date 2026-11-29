@@ -7,7 +7,7 @@
   <link rel="icon" href="/assets/framerusercontent.com/images/cntvf9o3EKGV31MndaUfIkPbo4.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Six+Caps&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     @font-face {
       font-family: "Dirtyline";
@@ -16,61 +16,330 @@
       font-display: swap;
     }
     :root {
-      --bg: #151618; --bg-paper: #1b1c1f; --bg-hover: #212226; --bg-deep: #0e0f11;
-      --ink: #eae6dc; --ink-pure: #ffffff; --muted: #9e9b93; --dim: #6e6c66;
-      --rule: rgba(234, 230, 220, 0.16); --rule-strong: rgba(234, 230, 220, 0.30);
-      --accent-green: #34d399; --accent-amber: #f5b942;
-      --max-w: 1480px; --pad-x: clamp(16px, 2.8vw, 40px);
+      --bg: #f8f8f7;
+      --bg-paper: rgba(255, 255, 255, 0.90);
+      --bg-hover: #ffffff;
+      --bg-deep: #f2f2f0;
+      --ink: #111113;
+      --ink-pure: #09090b;
+      --muted: #5a5a62;
+      --dim: #8a8a94;
+      --rule: rgba(17, 17, 19, 0.14);
+      --rule-strong: rgba(17, 17, 19, 0.28);
+      --figma-blue: #0d99ff;
+      --figma-purple: #9747ff;
+      --accent-green: #16a34a;
+      --accent-amber: #d97706;
+      --max-w: 1480px;
+      --pad-x: clamp(16px, 2.8vw, 40px);
+      --space-band: clamp(44px, 5.2vw, 72px);
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { background: var(--bg); color: var(--ink); font-family: "Inter", sans-serif; font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    html {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(17, 17, 19, 0.08) 1px, transparent 1px);
+      background-size: 14px 14px;
+      color: var(--ink);
+      overflow-x: hidden;
+    }
     a { color: inherit; text-decoration: none; }
     .wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--pad-x); }
 
-    .top-bar { border-bottom: 1px solid var(--rule); background: rgba(21,22,24,0.92); backdrop-filter: blur(12px); position: sticky; top: 0; z-index: 60; }
-    .top-bar-inner { display: flex; align-items: center; justify-content: space-between; height: 54px; }
-    .nav-brand { font-family: "Dirtyline", sans-serif; font-size: 24px; color: var(--ink); }
+    /* Top Bar */
+    .top-bar {
+      border-bottom: 1px solid var(--rule);
+      background: rgba(248, 248, 247, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+    .top-bar-inner { display: flex; align-items: center; justify-content: space-between; height: 50px; }
+    .nav-brand {
+      font-family: "Dirtyline", sans-serif;
+      font-size: 24px;
+      line-height: 1;
+      color: var(--ink);
+      transform: translateY(3px);
+    }
     .top-nav { display: flex; gap: 32px; }
-    .top-nav a { font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .top-nav a {
+      position: relative;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 4px 0;
+    }
     .top-nav a.active, .top-nav a:hover { color: var(--ink-pure); }
+    .top-nav a.active::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 1.5px;
+      background: var(--figma-blue);
+    }
 
-    .page-head { padding: clamp(44px, 6vw, 84px) 0 32px; border-bottom: 1px solid var(--rule); }
-    .page-head h1 { font-family: "Instrument Serif", serif; font-size: clamp(48px, 6.5vw, 92px); font-weight: 400; line-height: 0.98; color: var(--ink-pure); margin-bottom: 14px; }
-    .page-head p { max-width: 580px; color: var(--muted); font-size: 16px; }
+    /* Page Header */
+    .page-head {
+      padding: var(--space-band) 0 36px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .page-head h1 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(50px, 6.2vw, 88px);
+      font-weight: 400;
+      line-height: 0.98;
+      color: var(--ink-pure);
+      margin-bottom: 14px;
+    }
+    .page-head p {
+      max-width: 620px;
+      color: var(--muted);
+      font-size: clamp(16px, 1.5vw, 19px);
+      line-height: 1.55;
+    }
 
-    .work-section { padding: 36px 0 88px; }
+    /* Work Section */
+    .work-section { padding: 40px 0 clamp(64px, 7.2vw, 96px); }
+
     .tab-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
-    .tab-btn { font-family: "JetBrains Mono", monospace; font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; padding: 8px 14px; border: 1px solid var(--rule); background: transparent; color: var(--muted); cursor: pointer; }
-    .tab-btn.active { background: var(--ink); border-color: var(--ink); color: var(--bg-deep); }
+    .tab-btn {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      border: 1px solid var(--rule);
+      background: var(--bg-paper);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .tab-btn:hover { border-color: var(--figma-blue); color: var(--figma-blue); }
+    .tab-btn.active {
+      background: var(--figma-blue);
+      border-color: var(--figma-blue);
+      color: #ffffff;
+    }
 
-    .work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); background: var(--bg-paper); }
+    /* Figma Component Frame + Square Corner Nodes */
+    .figma-frame {
+      position: relative;
+      outline: 1.5px solid rgba(151, 71, 255, 0.48);
+      outline-offset: -1px;
+    }
+    .figma-node {
+      position: absolute;
+      width: 8px; height: 8px;
+      background: #ffffff;
+      border: 1.5px solid var(--figma-purple);
+      border-radius: 0;
+      z-index: 5;
+      pointer-events: none;
+    }
+    .figma-node.tl { top: -4px; left: -4px; }
+    .figma-node.tr { top: -4px; right: -4px; }
+    .figma-node.bl { bottom: -4px; left: -4px; }
+    .figma-node.br { bottom: -4px; right: -4px; }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1px solid var(--rule);
+      border-left: 1px solid var(--rule);
+      background: var(--bg-paper);
+    }
     @media (max-width: 900px) { .work-grid { grid-template-columns: 1fr; } }
 
-    .card { padding: clamp(20px, 2.4vw, 32px); border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); display: flex; flex-direction: column; justify-content: space-between; gap: 16px; transition: background 0.22s ease; }
-    .card:hover { background: var(--bg-hover); }
+    .card {
+      position: relative;
+      padding: clamp(20px, 2.4vw, 32px);
+      border-right: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      background: var(--bg-paper);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: background 0.22s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      background: var(--bg-hover);
+      box-shadow: inset 0 0 0 1.5px var(--figma-blue);
+      z-index: 4;
+    }
     .card.hidden { display: none; }
-    .c-top { display: flex; justify-content: space-between; font-family: "JetBrains Mono", monospace; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+    .c-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
     .c-tag { padding: 2px 7px; border: 1px solid var(--rule); color: var(--ink); font-size: 10px; }
     .c-tag.live { border-color: var(--accent-green); color: var(--accent-green); }
-    .c-media { aspect-ratio: 16 / 10; border-radius: 6px; overflow: hidden; background: #0f1012; border: 1px solid rgba(255,255,255,0.07); }
-    .c-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .c-media.contain { display: flex; align-items: center; justify-content: center; padding: 12px; }
-    .c-media.contain img { width: auto; max-width: 100%; object-fit: contain; }
-    .card h2 { font-family: "Instrument Serif", serif; font-size: clamp(26px, 2.5vw, 36px); font-weight: 400; line-height: 1.08; color: var(--ink-pure); }
-    .card p { font-size: 14px; color: var(--muted); line-height: 1.55; }
-    .c-foot { padding-top: 14px; border-top: 1px dashed var(--rule); display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
-    .c-metrics { display: flex; gap: 20px; }
-    .m-val { font-family: "Six Caps", sans-serif; font-size: 38px; line-height: 0.88; color: var(--ink-pure); }
-    .m-lbl { font-family: "JetBrains Mono", monospace; font-size: 10px; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
-    .c-link { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); }
 
-    footer { background: var(--bg-deep); border-top: 1px solid var(--rule); padding: 48px 0 36px; }
-    .footer-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-    .footer-h2 { font-family: "Instrument Serif", serif; font-size: 38px; font-weight: 400; color: var(--ink-pure); }
-    .footer-links { display: flex; gap: 10px; flex-wrap: wrap; }
-    .footer-links a { font-family: "JetBrains Mono", monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; padding: 8px 14px; border: 1px solid var(--rule); }
-    .footer-links a:hover { background: var(--ink); color: var(--bg-deep); }
+    .c-media {
+      aspect-ratio: 16 / 10;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #ecece9;
+      border: 1px solid var(--rule);
+    }
+    .c-media img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.55s var(--ease);
+    }
+    .card:hover .c-media img { transform: scale(1.03); }
+
+    .card h2 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(26px, 2.5vw, 36px);
+      font-weight: 400;
+      line-height: 1.08;
+      color: var(--ink-pure);
+    }
+    .c-foot {
+      padding-top: 14px;
+      border-top: 1px dashed var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .c-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px 32px;
+      opacity: 0.66;
+    }
+    .m-val {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 32px;
+      line-height: 0.95;
+      color: var(--ink-pure);
+    }
+    .m-lbl {
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Footer matching Homepage */
+    footer {
+      background: var(--bg-deep);
+      border-top: 1px solid var(--rule);
+      padding: var(--space-band) 0 40px;
+    }
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 36px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--rule);
+    }
+    @media (max-width: 768px) {
+      .footer-grid { flex-direction: column; align-items: stretch; gap: 24px; }
+    }
+    .footer-h2 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(28px, 3vw, 42px);
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.08;
+      color: var(--ink-pure);
+      margin-bottom: 12px;
+    }
+    .footer-email {
+      display: inline-block;
+      font-size: 14px;
+      color: var(--ink);
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 3px;
+    }
+    .footer-email:hover { color: var(--accent-amber); border-color: var(--accent-amber); }
+
+    .footer-icon-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 52px);
+      border-top: 1px solid var(--rule);
+      border-left: 1px solid var(--rule);
+      width: fit-content;
+      flex-shrink: 0;
+    }
+    .footer-icon-grid a {
+      position: relative;
+      width: 52px; height: 52px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      color: var(--ink);
+      background: var(--bg-paper);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .footer-icon-grid a:hover { background: var(--ink); color: #ffffff; }
+    .footer-icon-grid svg { width: 20px; height: 20px; display: block; }
+    .footer-icon-grid a::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      bottom: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      padding: 4px 9px;
+      border-radius: 4px;
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+      z-index: 20;
+    }
+    .footer-icon-grid a:hover::after { opacity: 1; transform: translateX(-50%) translateY(0); }
+    @media (max-width: 768px) {
+      .footer-icon-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; }
+      .footer-icon-grid a { width: 100%; }
+    }
+    .footer-base {
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
   </style>
 </head>
 <body>
@@ -94,52 +363,63 @@
   <main class="work-section">
     <div class="wrap">
       <div class="tab-bar">
-        <button class="tab-btn active" data-filter="all" type="button">All (5)</button>
+        <button class="tab-btn active" data-filter="all" type="button">All (6)</button>
         <button class="tab-btn" data-filter="enterprise" type="button">Enterprise SaaS</button>
         <button class="tab-btn" data-filter="mobile" type="button">Mobile</button>
         <button class="tab-btn" data-filter="speculative" type="button">Speculative AI</button>
       </div>
 
-      <div class="work-grid">
-        <a class="card" data-cat="enterprise" href="https://siddharthkumar.pages.dev/og-migration/" target="_blank" rel="noopener">
-          <div class="c-top"><span>ATLASSIAN · 2024</span><span class="c-tag">UNDER NDA</span></div>
-          <div class="c-media"><img src="/assets/framerusercontent.com/images/HVKOeeI8sZ0okOWCvz3h7neC80I.png" alt="Opsgenie Migration"></div>
-          <h2>Migrating 1 million customers &amp; 8 million users of Opsgenie</h2>
-          <p>Lead Product Designer · 8 months · 65+ stakeholders across 4 continents.</p>
+      <div class="work-grid figma-frame">
+        <span class="figma-node tl"></span><span class="figma-node tr"></span>
+        <span class="figma-node bl"></span><span class="figma-node br"></span>
+
+        <a class="card" data-cat="enterprise" href="https://siddharthkumar.pages.dev/work/" target="_blank" rel="noopener">
+          <div class="c-top"><span>ATLASSIAN · 2026</span><span class="c-tag">UNDER NDA</span></div>
+          <div class="c-media"><img src="/assets/monitoring-command-center.png" alt="Monitoring Command Center"></div>
+          <h2>Monitoring Command Center</h2>
           <div class="c-foot">
             <div class="c-metrics">
-              <div><div class="m-val">-65%</div><div class="m-lbl">Tickets</div></div>
-              <div><div class="m-val">$80M</div><div class="m-lbl">Revenue</div></div>
+              <div><div class="m-val">1 Hub</div><div class="m-lbl">Unified Alerts &amp; Services</div></div>
+              <div><div class="m-val">0→1</div><div class="m-lbl">Novel Concept</div></div>
             </div>
-            <span class="c-link">Open ↗</span>
+          </div>
+        </a>
+
+        <a class="card" data-cat="enterprise" href="https://siddharthkumar.pages.dev/og-migration/" target="_blank" rel="noopener">
+          <div class="c-top"><span>ATLASSIAN · 2025</span><span class="c-tag">UNDER NDA</span></div>
+          <div class="c-media"><img src="/assets/framerusercontent.com/images/HVKOeeI8sZ0okOWCvz3h7neC80I.png" alt="Opsgenie Migration"></div>
+          <h2>Migrating 1 million customers &amp; 8 million users of Opsgenie</h2>
+          <div class="c-foot">
+            <div class="c-metrics">
+              <div><div class="m-val">-65%</div><div class="m-lbl">Support Tickets</div></div>
+              <div><div class="m-val">$80M</div><div class="m-lbl">Projected Revenue</div></div>
+              <div><div class="m-val">8M</div><div class="m-lbl">Users</div></div>
+            </div>
           </div>
         </a>
 
         <a class="card" data-cat="mobile" href="https://siddharthkumar.pages.dev/ios-widgets/" target="_blank" rel="noopener">
-          <div class="c-top"><span>ATLASSIAN · 2023</span><span class="c-tag live">PUBLIC</span></div>
+          <div class="c-top"><span>ATLASSIAN · 2024</span><span class="c-tag live">PUBLIC</span></div>
           <div class="c-media"><img src="/assets/framerusercontent.com/images/DcwOEJuhnScTtHKSVZZuGd0P9k.png" alt="Jira iOS Widgets"></div>
-          <h2>Goodbye screen fatigue, and hi Jira widgets!</h2>
-          <p>Small, Medium, and Large iOS widgets for on-call engineers with 2-minute launch showreel.</p>
+          <h2>Goodbye screen fatigue, hi Jira widgets!</h2>
           <div class="c-foot">
             <div class="c-metrics">
               <div><div class="m-val">87%</div><div class="m-lbl">Adoption</div></div>
-              <div><div class="m-val">+32%</div><div class="m-lbl">MRR</div></div>
+              <div><div class="m-val">+32%</div><div class="m-lbl">MRR Lift</div></div>
+              <div><div class="m-val">+14%</div><div class="m-lbl">CSAT</div></div>
             </div>
-            <span class="c-link">Read ↗</span>
           </div>
         </a>
 
         <a class="card" data-cat="enterprise" href="https://siddharthkumar.pages.dev/onboarding/" target="_blank" rel="noopener">
           <div class="c-top"><span>ATLASSIAN · 2023</span><span class="c-tag">UNDER NDA</span></div>
-          <div class="c-media contain"><img src="/assets/framerusercontent.com/images/BZUjtWOLRkGtUhDb8PpUSf9AbyU.png" alt="IT Ops Onboarding"></div>
-          <h2>Increasing the discovery &amp; adaptation of IT Operations</h2>
-          <p>Lead Designer · 6 months · 20+ participant discovery sessions across a 12-person squad.</p>
+          <div class="c-media"><img src="/assets/framerusercontent.com/images/BZUjtWOLRkGtUhDb8PpUSf9AbyU.png" alt="IT Ops Onboarding"></div>
+          <h2>Increasing discovery &amp; adoption of IT Operations</h2>
           <div class="c-foot">
             <div class="c-metrics">
               <div><div class="m-val">+80%</div><div class="m-lbl">Discovery</div></div>
               <div><div class="m-val">-45%</div><div class="m-lbl">Config Time</div></div>
             </div>
-            <span class="c-link">Open ↗</span>
           </div>
         </a>
 
@@ -147,10 +427,8 @@
           <div class="c-top"><span>ATLASSIAN · 2024</span><span class="c-tag">UNDER NDA</span></div>
           <div class="c-media"><img src="/assets/framerusercontent.com/images/QF2ZpwtllmMRikAefo4PhW3fXo.png" alt="Stakeholder Updates"></div>
           <h2>Empowering admins to standardise stakeholder updates</h2>
-          <p>Proactive incident communication templates and audience controls for enterprise admins.</p>
           <div class="c-foot">
             <div class="c-metrics"><div><div class="m-val">45%</div><div class="m-lbl">YoY Growth</div></div></div>
-            <span class="c-link">View ↗</span>
           </div>
         </a>
 
@@ -158,10 +436,8 @@
           <div class="c-top"><span>OLX GROUP · 2022</span><span class="c-tag live">BEHANCE</span></div>
           <div class="c-media"><img src="/assets/framerusercontent.com/images/KobvkIqCQiq8uH51pH11NYGu5RE.png" alt="OLX Autos"></div>
           <h2>How might car selling look in an AI-driven future?</h2>
-          <p>6-month speculative AI vision pitched to leadership, with one concept adapted into production.</p>
           <div class="c-foot">
             <div class="c-metrics"><div><div class="m-val">1</div><div class="m-lbl">Concept Shipped</div></div></div>
-            <span class="c-link">Behance ↗</span>
           </div>
         </a>
       </div>
@@ -169,13 +445,37 @@
   </main>
 
   <footer>
-    <div class="wrap footer-row">
-      <div class="footer-h2">Don't be shy, come say hi.</div>
-      <div class="footer-links">
-        <a href="mailto:uxd.siddharth@gmail.com">Email ↗</a>
-        <a href="https://www.linkedin.com/in/itsursid/" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a href="https://www.instagram.com/itsursid" target="_blank" rel="noopener">Instagram ↗</a>
-        <a href="https://www.behance.net/itsurSid" target="_blank" rel="noopener">Behance ↗</a>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-h2">Don't be shy, come say hi!</h2>
+          <a class="footer-email" href="mailto:uxd.siddharth@gmail.com">uxd.siddharth@gmail.com ↗</a>
+        </div>
+        <div class="footer-icon-grid figma-frame" aria-label="Social links">
+          <span class="figma-node tl"></span><span class="figma-node tr"></span>
+          <span class="figma-node bl"></span><span class="figma-node br"></span>
+          <a href="https://www.linkedin.com/in/itsursid/" target="_blank" rel="noopener" aria-label="LinkedIn" data-tooltip="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z"/></svg>
+          </a>
+          <a href="https://adplist.org/mentors/siddharth-kumar" target="_blank" rel="noopener" aria-label="ADPList" data-tooltip="ADPList">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5"/>
+              <path d="M8.7 10.6c-.8-.6-1.4-1.2-1.4-1.9 0-.6.5-1.1 1.1-1.1.4 0 .7.2.9.5.2-.3.5-.5.9-.5.6 0 1.1.5 1.1 1.1 0 .7-.6 1.3-1.4 1.9l-.6.5-.6-.5z" fill="currentColor" stroke="none"/>
+              <path d="M14.7 10.6c-.8-.6-1.4-1.2-1.4-1.9 0-.6.5-1.1 1.1-1.1.4 0 .7.2.9.5.2-.3.5-.5.9-.5.6 0 1.1.5 1.1 1.1 0 .7-.6 1.3-1.4 1.9l-.6.5-.6-.5z" fill="currentColor" stroke="none"/>
+              <path d="M8 14.3c.8 1.9 2.3 3 4 3s3.2-1.1 4-3"/>
+            </svg>
+          </a>
+          <a href="https://www.instagram.com/itsursid" target="_blank" rel="noopener" aria-label="Instagram" data-tooltip="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="https://www.behance.net/itsurSid" target="_blank" rel="noopener" aria-label="Behance" data-tooltip="Behance">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.84 10.89c1.05-.51 1.6-1.36 1.6-2.55 0-2.16-1.65-3.14-4.21-3.14H1.5v13.6h5.1c2.88 0 4.6-1.38 4.6-3.79 0-1.8-.93-3.44-2.36-4.12zM4.2 7.42h1.7c1.07 0 1.8.43 1.8 1.38 0 .99-.69 1.46-1.8 1.46H4.2V7.42zm2.16 9.16H4.2v-3.23h2.14c1.33 0 2.09.54 2.09 1.65 0 1.07-.75 1.58-2.07 1.58zM15.16 6.45h5.25v1.45h-5.25V6.45zm2.68 2.48c-2.83 0-4.74 2.05-4.74 5.05 0 3.09 1.88 5.02 4.82 5.02 2.22 0 3.87-1.08 4.46-2.99h-2.43c-.29.75-1.01 1.15-1.95 1.15-1.38 0-2.25-.79-2.35-2.23h6.89c.07-.34.1-.74.1-1.14 0-2.92-1.86-4.86-4.8-4.86zm-2.14 4.18c.18-1.32.98-2.13 2.13-2.13 1.17 0 1.94.79 2.09 2.13H15.7z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>Working from wherever the Wi-Fi is strong</span>
+        <span>© 2026 Siddharth Kumar</span>
       </div>
     </div>
   </footer>
