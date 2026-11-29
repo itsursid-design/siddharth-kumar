@@ -243,6 +243,67 @@
       margin-top: 3px;
     }
 
+    /* Calligraphy Gallery inside 2px Figma Component Frame */
+    .calligraphy-wrap {
+      margin-top: clamp(44px, 5vw, 68px);
+    }
+    .calligraphy-wrap.hidden,
+    .play-grid.hidden { display: none; }
+    .subsec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .subsec-head h2 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(32px, 3.4vw, 46px);
+      font-weight: 400;
+      line-height: 1.04;
+      color: var(--ink-pure);
+    }
+    .subsec-head a {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--figma-blue);
+      border-bottom: 2px solid var(--figma-blue);
+      padding-bottom: 2px;
+    }
+    .calligraphy-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 2px solid var(--grid-line);
+      border-left: 2px solid var(--grid-line);
+      background: var(--bg-paper);
+    }
+    @media (max-width: 960px) { .calligraphy-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .calligraphy-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .callig-cell {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-right: 2px solid var(--grid-line);
+      border-bottom: 2px solid var(--grid-line);
+      overflow: hidden;
+      background: var(--bg-deep);
+      transition: box-shadow 0.2s ease;
+    }
+    .callig-cell img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s var(--ease);
+    }
+    .callig-cell:hover {
+      box-shadow: inset 0 0 0 2px var(--figma-blue);
+      z-index: 4;
+    }
+    .callig-cell:hover img { transform: scale(1.04); }
+
     /* Footer matching Homepage */
     footer {
       background: var(--bg-deep);
@@ -360,12 +421,13 @@
   <main class="play-section">
     <div class="wrap">
       <div class="tab-bar">
-        <button class="tab-btn active" data-filter="all" type="button">All (5)</button>
+        <button class="tab-btn active" data-filter="all" type="button">All</button>
         <button class="tab-btn" data-filter="apps" type="button">Apps Built</button>
-        <button class="tab-btn" data-filter="type" type="button">Typefaces</button>
+        <button class="tab-btn" data-filter="type" type="button">Typography</button>
+        <button class="tab-btn" data-filter="calligraphy" type="button">Calligraphy</button>
       </div>
 
-      <div class="play-grid figma-frame">
+      <div class="play-grid figma-frame" id="playGrid">
         <span class="figma-node tl"></span><span class="figma-node tr"></span>
         <span class="figma-node bl"></span><span class="figma-node br"></span>
 
@@ -403,7 +465,7 @@
 
         <a class="card" data-cat="type" href="https://www.behance.net/gallery/105646685/Mura-Typeface-Design" target="_blank" rel="noopener">
           <div class="c-top"><span>Original Typeface</span><span class="c-tag">Behance</span></div>
-          <div class="c-media" style="background:#f1f0ec;"><span style="font-family:'Instrument Serif',serif;font-style:italic;font-size:64px;color:#111113;">Mura</span></div>
+          <div class="c-media"><img src="/assets/framerusercontent.com/images/Ygi6IhiH1zf2icNMeLI9p9RN3iI.gif" alt="Mura Display Typeface"></div>
           <h2>Mura Display Typeface</h2>
           <p>Custom display typeface crafted to translate heritage craft into a contemporary identity.</p>
           <div class="c-foot">
@@ -413,7 +475,7 @@
 
         <a class="card" data-cat="type" href="https://www.behance.net/gallery/72877903/Marth-Stencil-Regular-Typeface-Design" target="_blank" rel="noopener">
           <div class="c-top"><span>Original Typeface</span><span class="c-tag">Behance</span></div>
-          <div class="c-media" style="background:#f1f0ec;"><span style="font-family:'Instrument Serif',serif;font-size:52px;letter-spacing:0.06em;color:#111113;">MARTH STENCIL</span></div>
+          <div class="c-media"><img src="/assets/framerusercontent.com/images/ODqA4jTXILR6r85PjFTn6PJHs.png" alt="Marth Stencil Regular"></div>
           <h2>Marth Stencil Regular</h2>
           <p>Geometric stencil typeface exploring crisp negative space and modular industrial cuts.</p>
           <div class="c-foot">
@@ -421,6 +483,30 @@
           </div>
         </a>
       </div>
+
+      <!-- Calligraphy Archive -->
+      <section class="calligraphy-wrap" id="calligraphySection" aria-label="Calligraphy">
+        <div class="subsec-head">
+          <h2>Calligraphy</h2>
+          <a href="https://www.instagram.com/itsursid" target="_blank" rel="noopener">More on Instagram ↗</a>
+        </div>
+        <div class="calligraphy-grid figma-frame">
+          <span class="figma-node tl"></span><span class="figma-node tr"></span>
+          <span class="figma-node bl"></span><span class="figma-node br"></span>
+          <a class="callig-cell" href="https://www.instagram.com/itsursid" target="_blank" rel="noopener"><img src="/assets/framerusercontent.com/images/uGB1jUnl9vJZVke71ENVkg2OjQ.png" alt="Calligraphy piece 1" loading="lazy"></a>
+          <a class="callig-cell" href="https://www.instagram.com/itsursid" target="_blank" rel="noopener"><img src="/assets/framerusercontent.com/images/5TaJuq0U5Xip4PtKkL2r54QaATw.png" alt="Calligraphy piece 2" loading="lazy"></a>
+          <a class="callig-cell" href="https://www.instagram.com/itsursid" target="_blank" rel="noopener"><img src="/assets/framerusercontent.com/images/mUSp0CoW6oeVt9U7PSkZWIipdZo.png" alt="Calligraphy piece 3" loading="lazy"></a>
+          <a class="callig-cell" href="https://www.instagram.com/itsursid" target="_blank" rel="noopener"><img src="/assets/framerusercontent.com/images/loDCJm7xVbU3wdoVL4yFLvCrqlI.png" alt="Calligraphy piece 4" loading="lazy"></a>
+          <a class="callig-cell" href="https://www.instagram.com/itsursid" target="_blank" rel="noopener"><img src="/assets/framerusercontent.com/images/N3AcjkGQ8q0tGicbXdTZakNIjwk.png" alt="Calligraphy piece 5" loading="lazy"></a>
+          <a class="callig-cell" href="https://www.instagram.com/itsursid" target="_blank" rel="noopener"><img src="/assets/framerusercontent.com/images/PmNs2BHWvfEq9bKFlPzBm8Dd7oQ.png" alt="Calligraphy piece 6" loading="lazy"></a>
+          <a class="callig-cell" href="https://www.instagram.com/itsursid" target="_blank" rel="noopener"><img src="/assets/framerusercontent.com/images/crxIYYZJTmTfL7LmIc0VCvn5ku4.png" alt="Calligraphy piece 7" loading="lazy"></a>
+          <a class="callig-cell" href="https://www.instagram.com/itsursid" target="_blank" rel="noopener"><img src="/assets/framerusercontent.com/images/V3R3sCR3VRzC2bJAz4GAwmAr4.png" alt="Calligraphy piece 8" loading="lazy"></a>
+          <a class="callig-cell" href="https://www.instagram.com/itsursid" target="_blank" rel="noopener"><img src="/assets/framerusercontent.com/images/1mPHLBT5DoHKq63y2NTQg0u1DKo.png" alt="Calligraphy piece 9" loading="lazy"></a>
+          <a class="callig-cell" href="https://www.instagram.com/itsursid" target="_blank" rel="noopener"><img src="/assets/framerusercontent.com/images/xrZKUsVLjHESv9oaGtBH9HWmE.png" alt="Calligraphy piece 10" loading="lazy"></a>
+          <a class="callig-cell" href="https://www.instagram.com/itsursid" target="_blank" rel="noopener"><img src="/assets/framerusercontent.com/images/4at4dGPBu8QtEjPO3i3bSgZ1m9Y.png" alt="Calligraphy piece 11" loading="lazy"></a>
+          <a class="callig-cell" href="https://www.instagram.com/itsursid" target="_blank" rel="noopener"><img src="/assets/framerusercontent.com/images/PJQqQsLoTW8sSkXxqKxfwaJ5bY.png" alt="Calligraphy piece 12" loading="lazy"></a>
+        </div>
+      </section>
     </div>
   </main>
 
@@ -463,11 +549,18 @@
   <script>
     const btns = document.querySelectorAll(".tab-btn");
     const cards = document.querySelectorAll(".card");
+    const playGrid = document.getElementById("playGrid");
+    const calligraphySection = document.getElementById("calligraphySection");
     btns.forEach(b => b.addEventListener("click", () => {
       btns.forEach(x => x.classList.remove("active"));
       b.classList.add("active");
       const f = b.dataset.filter;
-      cards.forEach(c => c.classList.toggle("hidden", f !== "all" && c.dataset.cat !== f));
+      const showGrid = f !== "calligraphy";
+      playGrid.classList.toggle("hidden", !showGrid);
+      if (showGrid) {
+        cards.forEach(c => c.classList.toggle("hidden", f !== "all" && c.dataset.cat !== f));
+      }
+      calligraphySection.classList.toggle("hidden", f !== "all" && f !== "calligraphy");
     }));
   </script>
 </body>
