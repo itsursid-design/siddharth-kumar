@@ -451,7 +451,7 @@
     ========================================================================== */
     .companies-wrap {
       padding-top: 0;
-      padding-bottom: var(--space-section);
+      padding-bottom: clamp(40px, 4.2vw, 56px);
     }
 
     .companies-ledger {
@@ -562,7 +562,7 @@
        5. UNIFIED INTERACTIVE SHOWCASE WITH FILTER TABS (Zero Duplication!)
     ========================================================================== */
     .showcase-section {
-      padding: var(--space-section) 0;
+      padding: clamp(36px, 4vw, 52px) 0;
     }
 
     .showcase-header {
@@ -1218,6 +1218,7 @@
     footer {
       position: relative;
       border-top: none !important;
+      margin-top: clamp(64px, 7vw, 104px);
     }
     footer::before {
       content: "";
@@ -1239,10 +1240,10 @@
         padding: 56px 0 64px;
       }
       .companies-wrap {
-        padding-bottom: 72px;
+        padding-bottom: 36px;
       }
       .showcase-section {
-        padding: 64px 0;
+        padding: 36px 0;
       }
     }
 

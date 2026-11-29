@@ -111,7 +111,7 @@
     }
 
     /* Play Section */
-    .play-section { padding: 40px 0 clamp(64px, 7.2vw, 96px); }
+    .play-section { padding: 40px 0 clamp(36px, 4vw, 56px); }
 
     .tab-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
     .tab-btn {
@@ -329,7 +329,8 @@
 
     /* Dynamic 2-Row Calligraphy Marquee (borderless, alternating directions) */
     .calligraphy-wrap {
-      margin-top: clamp(44px, 5vw, 68px);
+      margin-top: clamp(28px, 3vw, 44px);
+      padding-bottom: clamp(40px, 4.5vw, 64px);
     }
     .calligraphy-wrap.hidden,
     .play-grid.hidden { display: none; }
@@ -526,6 +527,7 @@
     footer {
       position: relative;
       border-top: none !important;
+      margin-top: clamp(56px, 6vw, 88px);
     }
     footer::before {
       content: "";
