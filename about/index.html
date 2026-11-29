@@ -271,13 +271,12 @@
       .exp-year { text-align: left; }
     }
 
-    /* Recognitions Laurel Wreath Grid (3x2 Awwwards-style with big rounded outer corners inside Figma bounding box) */
+    /* Recognitions Laurel Wreath Grid (3x2 Awwwards-style) */
     .laurel-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      border: 2px solid var(--grid-line);
-      border-radius: 28px;
-      overflow: hidden;
+      border-top: 2px solid var(--grid-line);
+      border-left: 2px solid var(--grid-line);
       background: var(--bg-paper);
     }
     @media (max-width: 960px) { .laurel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -291,8 +290,6 @@
       padding: 32px 20px;
       border-right: 2px solid var(--grid-line);
       border-bottom: 2px solid var(--grid-line);
-      margin-right: -2px;
-      margin-bottom: -2px;
       text-align: center;
       transition: background 0.2s ease, box-shadow 0.2s ease;
     }
@@ -704,10 +701,9 @@
   <section class="section">
     <div class="wrap">
       <h2 class="sec-title">Recognitions</h2>
-      <div class="figma-frame">
+      <div class="laurel-grid figma-frame">
         <span class="figma-node tl"></span><span class="figma-node tr"></span>
         <span class="figma-node bl"></span><span class="figma-node br"></span>
-        <div class="laurel-grid">
 
         <div class="laurel-cell">
           <svg class="laurel-branch" viewBox="0 0 64 131" aria-hidden="true"><use href="#laurel-orig"/></svg>
@@ -767,7 +763,6 @@
             <div class="laurel-org">Government of India</div>
           </div>
           <svg class="laurel-branch right" viewBox="0 0 64 131" aria-hidden="true"><use href="#laurel-orig"/></svg>
-        </div>
         </div>
       </div>
     </div>
