@@ -308,7 +308,7 @@
     .laurel-branch.right { transform: scaleX(-1); }
     .laurel-cell:hover .laurel-branch {
       opacity: 1;
-      color: var(--figma-blue);
+      color: #F9AB00;
     }
     .laurel-body {
       max-width: 220px;
@@ -405,18 +405,31 @@
     }
     .book-cell,
     .watch-cell {
+      position: relative;
       display: flex;
       flex-direction: column;
       border-right: 2px solid var(--grid-line);
       border-bottom: 2px solid var(--grid-line);
-      transition: background 0.2s ease, box-shadow 0.2s ease;
+      transition: background 0.2s ease;
+    }
+    .book-cell::after,
+    .watch-cell::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 2px solid transparent;
+      pointer-events: none;
+      z-index: 8;
+      transition: border-color 0.2s ease;
     }
     .book-cell:hover,
     .watch-cell:hover {
       background: var(--bg-hover);
-      box-shadow: inset 0 0 0 2px var(--figma-blue);
-      position: relative;
       z-index: 4;
+    }
+    .book-cell:hover::after,
+    .watch-cell:hover::after {
+      border-color: var(--figma-blue);
     }
     .book-cover-stage {
       background: #f1f1ee;
@@ -533,10 +546,9 @@
       overflow: hidden;
       border: none;
       background: #ecece9;
-      transition: transform 0.35s var(--ease), border-radius 0.35s var(--ease);
+      transition: border-radius 0.35s var(--ease);
     }
     .life-photo:hover {
-      transform: scale(1.04);
       border-radius: 18px;
       z-index: 5;
     }
@@ -811,13 +823,12 @@
     <div class="wrap">
       <div class="hero-grid">
         <div class="hero-copy">
-          <div class="hero-eyebrow">Curious Kid · UX · Type · DIY</div>
-          <h1 class="hero-h1"><em>Curiosity</em> as a service.</h1>
-          <p class="hero-lead">
+          <div class="hero-eyebrow">Curious Kid</div>
+          <h1 class="hero-lead" style="font-size: clamp(22px, 2.2vw, 29px); font-weight: 400; line-height: 1.44; margin-bottom: 20px;">
             Senior Product Designer with 6+ years of experience building scalable, delightful,
             and user-focused solutions across consumer and enterprise products.
-            <strong>Currently reimagining Gaming on TV at Google.</strong>
-          </p>
+            <strong style="font-weight: 600;">Currently reimagining Gaming on TV at Google.</strong>
+          </h1>
           <p class="hero-body">
             They say curiosity killed the cat, but it also shapes everything worth building.
             From designing AI-native living-room experiences for Google TV and migrating 8 million
@@ -830,10 +841,10 @@
           <div class="portrait-card figma-frame">
             <span class="figma-node tl"></span><span class="figma-node tr"></span>
             <span class="figma-node bl"></span><span class="figma-node br"></span>
-            <img src="/assets/framerusercontent.com/images/GWsJsnoQWO0oz5vXawWdMVy5pQU.jpg" alt="Siddharth Kumar">
+            <img src="/assets/about/siddharth-google-ananta.jpg" alt="Siddharth Kumar at Google Ananta" style="object-position: center 22%;">
             <div class="portrait-caption">
               <span>Siddharth Kumar</span>
-              <span>Design @ Google</span>
+              <span>Google Ananta</span>
             </div>
           </div>
         </div>
@@ -868,7 +879,7 @@
           <div class="exp-logo"><img src="/assets/logos/rippling-desktop.svg" alt="Rippling"></div>
           <div>
             <div class="exp-role">Senior Product Designer</div>
-            <p class="exp-desc">Crafted enterprise workforce and benefits workflows, streamlining high-complexity setups into intuitive self-serve experiences.</p>
+            <p class="exp-desc">Primarily worked in the Benefits Marketplace domain, designing the retirement experience for the US and UK, along with the Rippling 401(k) product set to launch soon.</p>
           </div>
           <div class="exp-year">2026</div>
         </div>

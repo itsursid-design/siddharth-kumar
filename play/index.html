@@ -349,14 +349,38 @@
       line-height: 1.04;
       color: var(--ink-pure);
     }
-    .subsec-head a {
+    .section-more-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 11px;
       font-weight: 500;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--figma-blue);
-      border-bottom: 2px solid var(--figma-blue);
-      padding-bottom: 2px;
+      background: rgba(47, 107, 255, 0.06);
+      border: 2px solid var(--figma-blue);
+      padding: 7px 13px;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .section-more-link .btn-node {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      background: #ffffff;
+      border: 2px solid var(--figma-blue);
+      border-radius: 0;
+      pointer-events: none;
+    }
+    .section-more-link .btn-node.tl { top: -4.5px; left: -4.5px; }
+    .section-more-link .btn-node.tr { top: -4.5px; right: -4.5px; }
+    .section-more-link .btn-node.bl { bottom: -4.5px; left: -4.5px; }
+    .section-more-link .btn-node.br { bottom: -4.5px; right: -4.5px; }
+    .section-more-link:hover {
+      background: var(--figma-blue);
+      color: #ffffff;
     }
     .callig-marquee-wrap {
       overflow: hidden;
@@ -702,7 +726,7 @@
 
         <a class="card" data-cat="type" href="/play/marth-stencil/">
           <div class="c-top"><span>Original Typeface</span><span class="c-tag">Behance</span></div>
-          <div class="c-media"><img src="/assets/framerusercontent.com/images/ODqA4jTXILR6r85PjFTn6PJHs.png" alt="Marth Stencil Regular"></div>
+          <div class="c-media"><img src="/assets/marth-stencil/marth-cover-16x10.jpg" alt="Marth Stencil Regular"></div>
           <h2>Marth Stencil Regular</h2>
           <p>Geometric stencil typeface exploring crisp negative space and modular industrial cuts.</p>
           <div class="c-foot">
@@ -715,7 +739,11 @@
       <section class="calligraphy-wrap" id="calligraphySection" aria-label="Calligraphy">
         <div class="subsec-head">
           <h2>Calligraphy</h2>
-          <a href="https://www.instagram.com/itsursid" target="_blank" rel="noopener">More on Instagram ↗</a>
+          <a class="section-more-link" href="https://www.instagram.com/itsursid" target="_blank" rel="noopener">
+            <span class="btn-node tl"></span><span class="btn-node tr"></span>
+            <span class="btn-node bl"></span><span class="btn-node br"></span>
+            More on Instagram ↗
+          </a>
         </div>
         <div class="callig-marquee-wrap">
           <div class="callig-track row-1" id="calligTrack1"></div>
