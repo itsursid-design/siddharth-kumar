@@ -217,7 +217,9 @@
     }
 
     .masthead-name {
-      display: inline-block;
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
       font-family: "Dirtyline", "Galgo", sans-serif;
       font-weight: 400;
       text-transform: none;
@@ -227,11 +229,84 @@
       font-size: 16vw;
       white-space: nowrap;
       user-select: none;
+      transform-origin: center center;
+      transition: transform 0.36s var(--ease);
+    }
+    .masthead-name.is-measuring {
+      transition: none !important;
+      transform: none !important;
+    }
+    .m-word {
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+    }
+    .m-space {
+      display: inline-block;
+      width: 0.24em;
+      flex: 0 0 auto;
+    }
+    .m-char {
+      position: relative;
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      flex: 0 0 auto;
+      overflow: visible;
+      cursor: default;
+      transition: width 0.36s var(--ease);
+      will-change: width;
+    }
+    .masthead-name.is-measuring .m-char {
+      width: auto !important;
+      transition: none !important;
+    }
+    .m-glyph {
+      display: inline-block;
+      flex: 0 0 auto;
+      line-height: inherit;
+      font-size: inherit;
+      white-space: pre;
+      pointer-events: none;
+      transition: opacity 0.26s var(--ease), transform 0.34s var(--ease);
+    }
+    .masthead-name.is-measuring .m-glyph {
+      transition: none !important;
+      transform: none !important;
+    }
+    .m-glyph-default {
+      position: relative;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .m-glyph-alt {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      opacity: 0;
+      transform: translateX(-50%) translateY(6%) scale(0.92);
+    }
+    .m-char.is-flipped .m-glyph-default {
+      opacity: 0;
+      transform: translateY(-6%) scale(0.92);
+    }
+    .m-char.is-flipped .m-glyph-alt {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .masthead-name,
+      .m-char,
+      .m-glyph {
+        transition: none !important;
+      }
     }
     .masthead-br { display: none; }
     @media (max-width: 640px) {
-      .masthead-br { display: inline; }
+      .masthead-br { display: block; flex-basis: 100%; height: 0; }
+      .m-space { display: none; }
       .masthead-name {
+        flex-wrap: wrap;
         white-space: normal;
         text-align: center;
         line-height: 0.90;
@@ -1359,16 +1434,183 @@
   </div>
 
   <script>
-    // 1. Fit "SidDhaRth KumAr" exact end-to-end (1 line desktop, 2 lines mobile <= 640px, zero truncation)
+    // 1. Kinetic case-flipping masthead + exact end-to-end fit (1 line desktop, 2 lines mobile <= 640px)
     const mastheadName = document.getElementById("mastheadName");
+    const MASTHEAD_WORDS = ["SidDhaRth", "KumAr"];
+    let mastheadChars = [];
+    let mastheadBaseWidth = 0;
+    let mastheadAvailWidth = 0;
+    let activeMastheadChar = null;
+
+    function buildMastheadChars() {
+      mastheadName.setAttribute("aria-label", "Siddharth Kumar");
+      mastheadName.innerHTML = "";
+      mastheadChars = [];
+
+      MASTHEAD_WORDS.forEach((word, wIdx) => {
+        const wordEl = document.createElement("span");
+        wordEl.className = "m-word";
+
+        for (const ch of word) {
+          const alt = ch === ch.toUpperCase() ? ch.toLowerCase() : ch.toUpperCase();
+          const charEl = document.createElement("span");
+          charEl.className = "m-char";
+          charEl.dataset.default = ch;
+          charEl.dataset.alt = alt;
+
+          const defSpan = document.createElement("span");
+          defSpan.className = "m-glyph m-glyph-default";
+          defSpan.setAttribute("aria-hidden", "true");
+          defSpan.textContent = ch;
+
+          const altSpan = document.createElement("span");
+          altSpan.className = "m-glyph m-glyph-alt";
+          altSpan.setAttribute("aria-hidden", "true");
+          altSpan.textContent = alt;
+
+          charEl.appendChild(defSpan);
+          charEl.appendChild(altSpan);
+          wordEl.appendChild(charEl);
+          mastheadChars.push(charEl);
+        }
+
+        mastheadName.appendChild(wordEl);
+
+        if (wIdx === 0) {
+          const sp = document.createElement("span");
+          sp.className = "m-space";
+          sp.setAttribute("aria-hidden", "true");
+          mastheadName.appendChild(sp);
+
+          const br = document.createElement("span");
+          br.className = "masthead-br";
+          br.setAttribute("aria-hidden", "true");
+          mastheadName.appendChild(br);
+        }
+      });
+    }
+
+    function updateMastheadScale() {
+      if (window.innerWidth <= 640 || !mastheadBaseWidth || !mastheadAvailWidth) {
+        mastheadName.style.transform = "scale(1)";
+        return;
+      }
+      let delta = 0;
+      for (const el of mastheadChars) {
+        if (el.classList.contains("is-flipped")) {
+          delta += (el._wAlt - el._wDefault);
+        }
+      }
+      const targetTotal = mastheadBaseWidth + delta;
+      const scale = targetTotal > mastheadAvailWidth ? (mastheadAvailWidth / targetTotal) : 1;
+      mastheadName.style.transform = scale < 0.999 ? `scale(${scale.toFixed(4)})` : "scale(1)";
+    }
+
+    function setActiveMastheadChar(nextChar) {
+      if (activeMastheadChar === nextChar) return;
+      if (activeMastheadChar) {
+        activeMastheadChar.classList.remove("is-flipped");
+        activeMastheadChar.style.width = activeMastheadChar._wDefault + "px";
+      }
+      activeMastheadChar = nextChar;
+      if (activeMastheadChar) {
+        activeMastheadChar.classList.add("is-flipped");
+        activeMastheadChar.style.width = activeMastheadChar._wAlt + "px";
+      }
+      updateMastheadScale();
+    }
+
     function fitMasthead() {
       const parent = mastheadName.parentElement;
       if (!parent) return;
+
+      activeMastheadChar = null;
+      mastheadChars.forEach((el) => el.classList.remove("is-flipped"));
+
+      mastheadName.classList.add("is-measuring");
       mastheadName.style.fontSize = "120px";
-      const avail = window.innerWidth <= 640 ? (parent.clientWidth - 12) : (parent.clientWidth - 2);
-      const ratio = avail / mastheadName.scrollWidth;
-      mastheadName.style.fontSize = (120 * ratio) + "px";
+
+      const isMobile = window.innerWidth <= 640;
+      mastheadAvailWidth = isMobile ? (parent.clientWidth - 12) : (parent.clientWidth - 2);
+
+      const words = Array.from(mastheadName.querySelectorAll(".m-word"));
+      const spaceEl = mastheadName.querySelector(".m-space");
+      const measureWordDefault = (wordEl) =>
+        Array.from(wordEl.querySelectorAll(".m-glyph-default"))
+          .reduce((sum, g) => sum + g.getBoundingClientRect().width, 0);
+
+      const wordWidths = words.map(measureWordDefault);
+      const spaceProbe = (!isMobile && spaceEl) ? spaceEl.getBoundingClientRect().width : 0;
+      const probeWidth = isMobile
+        ? Math.max(...wordWidths)
+        : wordWidths.reduce((a, b) => a + b, 0) + spaceProbe;
+
+      if (probeWidth > 0) {
+        const ratio = mastheadAvailWidth / probeWidth;
+        mastheadName.style.fontSize = (120 * ratio) + "px";
+      }
+
+      // Measure exact default & flipped-case advance widths for every character
+      let totalDef = (!isMobile && spaceEl) ? spaceEl.getBoundingClientRect().width : 0;
+      mastheadChars.forEach((el) => {
+        const defRect = el.querySelector(".m-glyph-default").getBoundingClientRect();
+        const altRect = el.querySelector(".m-glyph-alt").getBoundingClientRect();
+        el._wDefault = defRect.width;
+        el._wAlt = altRect.width;
+        totalDef += defRect.width;
+      });
+
+      mastheadBaseWidth = totalDef;
+      mastheadName.classList.remove("is-measuring");
+
+      mastheadChars.forEach((el) => {
+        el.style.width = el._wDefault + "px";
+      });
+      mastheadName.style.transform = "scale(1)";
     }
+
+    buildMastheadChars();
+
+    // Hysteresis-protected pointer sweep so shrinking letters never flicker on hover
+    mastheadName.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "touch") return;
+      const x = e.clientX;
+      const y = e.clientY;
+
+      if (activeMastheadChar) {
+        const r = activeMastheadChar.getBoundingClientRect();
+        const shrinkPad = Math.max(0, (activeMastheadChar._wDefault - activeMastheadChar._wAlt) * 0.5) + 2;
+        if (y >= r.top && y <= r.bottom && x >= r.left - shrinkPad && x <= r.right + shrinkPad) {
+          return;
+        }
+      }
+
+      let found = null;
+      for (const el of mastheadChars) {
+        const r = el.getBoundingClientRect();
+        if (y >= r.top && y <= r.bottom && x >= r.left && x <= r.right) {
+          found = el;
+          break;
+        }
+      }
+      setActiveMastheadChar(found);
+    });
+
+    mastheadName.addEventListener("pointerleave", () => {
+      setActiveMastheadChar(null);
+    });
+
+    // Touch support: tap any character to flip its case smoothly
+    mastheadName.addEventListener("click", (e) => {
+      if (!window.matchMedia("(hover: none)").matches) return;
+      const charEl = e.target.closest(".m-char");
+      if (!charEl) return;
+      const nowFlipped = !charEl.classList.contains("is-flipped");
+      charEl.classList.toggle("is-flipped", nowFlipped);
+      charEl.style.width = (nowFlipped ? charEl._wAlt : charEl._wDefault) + "px";
+      updateMastheadScale();
+    });
+
     window.addEventListener("resize", fitMasthead);
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(fitMasthead);
