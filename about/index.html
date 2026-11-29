@@ -431,7 +431,8 @@
     .watch-cell:hover::after {
       border-color: var(--figma-blue);
     }
-    .book-cover-stage {
+    .book-cover-stage,
+    .watch-logo-stage {
       background: #f1f1ee;
       padding: clamp(26px, 3vw, 38px) 24px;
       display: flex;
@@ -441,7 +442,8 @@
       border-bottom: 1.5px solid var(--rule);
       overflow: hidden;
     }
-    .book-cover-img {
+    .book-cover-img,
+    .watch-poster-img {
       height: 226px;
       width: auto;
       max-width: 100%;
@@ -451,7 +453,8 @@
       box-shadow: 0 14px 28px rgba(17, 17, 19, 0.16), 0 2px 6px rgba(17, 17, 19, 0.08);
       transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
     }
-    .book-cell:hover .book-cover-img {
+    .book-cell:hover .book-cover-img,
+    .watch-cell:hover .watch-poster-img {
       transform: translateY(-6px) rotate(-1deg);
       box-shadow: 0 22px 36px rgba(17, 17, 19, 0.22), 0 4px 10px rgba(17, 17, 19, 0.1);
     }
@@ -480,34 +483,11 @@
       color: var(--muted);
       margin-top: 4px;
     }
-    .watch-logo-stage {
-      background: #ffffff;
-      padding: 28px 32px;
-      height: 180px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-bottom: 1.5px solid var(--rule);
-    }
-    .watch-logo-img {
-      width: auto;
-      height: auto;
-      max-width: 82%;
-      max-height: 84px;
-      object-fit: contain;
-      display: block;
-      transition: transform 0.3s var(--ease);
-    }
-    .watch-logo-img.logo-office { width: 215px; max-width: 82%; height: auto; max-height: 46px; }
-    .watch-logo-img.logo-simpsons { width: 204px; max-width: 82%; height: auto; max-height: 112px; }
-    .watch-logo-img.logo-f1 { width: 168px; max-width: 76%; height: auto; max-height: 46px; }
-    .watch-cell:hover .watch-logo-img {
-      transform: scale(1.05);
-    }
     @media (max-width: 760px) {
-      .book-cover-stage { min-height: 256px; padding: 24px 20px; }
-      .book-cover-img { height: 210px; }
-      .watch-logo-stage { height: 150px; padding: 24px; }
+      .book-cover-stage,
+      .watch-logo-stage { min-height: 256px; padding: 24px 20px; }
+      .book-cover-img,
+      .watch-poster-img { height: 210px; }
     }
 
     /* Life Outside Work 3-Row Borderless Photo Marquee */
@@ -824,17 +804,11 @@
       <div class="hero-grid">
         <div class="hero-copy">
           <div class="hero-eyebrow">Curious Kid</div>
-          <h1 class="hero-lead" style="font-size: clamp(22px, 2.2vw, 29px); font-weight: 400; line-height: 1.44; margin-bottom: 20px;">
+          <h1 class="hero-lead" style="font-size: clamp(22px, 2.2vw, 29px); font-weight: 400; line-height: 1.44; margin-bottom: 0;">
             Senior Product Designer with 6+ years of experience building scalable, delightful,
             and user-focused solutions across consumer and enterprise products.
             <strong style="font-weight: 600;">Currently reimagining Gaming on TV at Google.</strong>
           </h1>
-          <p class="hero-body">
-            They say curiosity killed the cat, but it also shapes everything worth building.
-            From designing AI-native living-room experiences for Google TV and migrating 8 million
-            enterprise users at Atlassian, to shipping native Swift macOS apps and custom display
-            typefaces on weekends, craft starts with refusing to stop asking why.
-          </p>
         </div>
 
         <div class="hero-portrait-wrap">
@@ -1076,7 +1050,7 @@
 
         <div class="watch-cell">
           <div class="watch-logo-stage">
-            <img class="watch-logo-img logo-office" src="/assets/about/logo-the-office.svg" alt="The Office logo" loading="lazy" decoding="async">
+            <img class="watch-poster-img" src="/assets/about/show-the-office.jpg" alt="The Office TV poster" loading="lazy" decoding="async">
           </div>
           <div class="watch-meta">
             <div class="watch-num">01</div>
@@ -1087,7 +1061,7 @@
 
         <div class="watch-cell">
           <div class="watch-logo-stage">
-            <img class="watch-logo-img logo-simpsons" src="/assets/about/logo-the-simpsons.svg" alt="The Simpsons logo" loading="lazy" decoding="async">
+            <img class="watch-poster-img" src="/assets/about/show-the-simpsons.jpg" alt="The Simpsons TV poster" loading="lazy" decoding="async">
           </div>
           <div class="watch-meta">
             <div class="watch-num">02</div>
@@ -1098,7 +1072,7 @@
 
         <div class="watch-cell">
           <div class="watch-logo-stage">
-            <img class="watch-logo-img logo-f1" src="/assets/about/logo-f1.svg" alt="Formula 1 logo" loading="lazy" decoding="async">
+            <img class="watch-poster-img" src="/assets/about/show-f1.jpg" alt="Formula 1 poster" loading="lazy" decoding="async">
           </div>
           <div class="watch-meta">
             <div class="watch-num">03</div>

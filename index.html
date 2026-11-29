@@ -297,7 +297,7 @@
       }
     }
 
-    /* Single Figma blue guiding line with 2 square vector anchor nodes */
+    /* Single Figma blue guiding line below masthead + double-line framed Design @ Google bar */
     .masthead-blue-line {
       position: relative;
       height: 0;
@@ -305,8 +305,10 @@
     }
     .masthead-subbar {
       position: relative;
-      margin-top: clamp(28px, 3.2vw, 42px);
-      padding: 4px 0;
+      margin-top: clamp(32px, 3.8vw, 52px);
+      border-top: 2px solid var(--figma-blue);
+      border-bottom: 2px solid var(--figma-blue);
+      padding: 15px 4px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -325,6 +327,8 @@
     }
     .guide-node.tl { top: -5.5px; left: -4.5px; }
     .guide-node.tr { top: -5.5px; right: -4.5px; }
+    .guide-node.bl { bottom: -5.5px; left: -4.5px; }
+    .guide-node.br { bottom: -5.5px; right: -4.5px; }
 
     /* Figma Component Frame with 4 Corner Nodes + Optional Purple Component Label */
     .figma-frame {
@@ -403,7 +407,7 @@
        3. HERO EDITORIAL INTRO (9-Column Horizontal Page Grid)
     ========================================================================== */
     .intro-section {
-      padding: var(--space-band) 0;
+      padding: clamp(36px, 4.2vw, 56px) 0 clamp(28px, 3.2vw, 44px);
     }
 
     .editorial-grid {
@@ -1368,6 +1372,8 @@
       </div>
 
       <div class="masthead-subbar">
+        <span class="guide-node tl"></span><span class="guide-node tr"></span>
+        <span class="guide-node bl"></span><span class="guide-node br"></span>
         <a class="design-at-google" href="https://www.google.com/" target="_blank" rel="noopener" aria-label="Design at Google">
           <span>Design @</span>
           <img src="/assets/logos/google.svg" alt="Google">
@@ -1786,12 +1792,20 @@
         });
       };
 
-      // 1. Single blue guiding line below the masthead
+      // 1. Blue guiding lines (top single line + Design @ Google sub-bar lines)
       const blueLine = document.querySelector(".masthead-blue-line");
       if (blueLine) {
         const r = blueLine.getBoundingClientRect();
         if (r.width > 0) {
-          addLedge(r.left + sx, r.right + sx, r.top + sy + 1, true, 0.54, 9);
+          addLedge(r.left + sx, r.right + sx, r.top + sy + 1, true, 0.45, 8);
+        }
+      }
+      const subbar = document.querySelector(".masthead-subbar");
+      if (subbar) {
+        const r = subbar.getBoundingClientRect();
+        if (r.width > 0) {
+          addLedge(r.left + sx, r.right + sx, r.top + sy + 1, true, 0.50, 9);
+          addLedge(r.left + sx, r.right + sx, r.bottom + sy - 1, true, 0.42, 8);
         }
       }
 
