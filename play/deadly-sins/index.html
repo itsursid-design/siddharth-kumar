@@ -15,6 +15,12 @@
       font-weight: 400;
       font-display: swap;
     }
+    @font-face {
+      font-family: "DeadlySins";
+      src: url("/assets/fonts/DeadlySins-Variable.ttf") format("truetype");
+      font-weight: 1 1000;
+      font-display: swap;
+    }
 
     :root {
       --bg: #f8f8f7;
@@ -493,6 +499,334 @@
       color: var(--muted);
     }
 
+    /* Interactive Foundry Type Tester (Google Fonts / Type Foundry inspired) */
+    .tester-shell {
+      border: 2px solid var(--grid-line);
+      background: var(--bg-paper);
+    }
+    .tester-sliders {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-bottom: 2px solid var(--grid-line);
+    }
+    @media (max-width: 960px) { .tester-sliders { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .tester-sliders { grid-template-columns: 1fr; } }
+    .tester-slider-cell {
+      padding: 14px 18px;
+      border-right: 2px solid var(--grid-line);
+      border-bottom: 2px solid var(--grid-line);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      background: var(--bg-paper);
+    }
+    .tester-sliders .tester-slider-cell { margin-bottom: -2px; }
+    .tester-slider-cell:nth-child(4n) { border-right: none; }
+    @media (max-width: 960px) {
+      .tester-slider-cell:nth-child(4n) { border-right: 2px solid var(--grid-line); }
+      .tester-slider-cell:nth-child(2n) { border-right: none; }
+    }
+    @media (max-width: 520px) {
+      .tester-slider-cell { border-right: none !important; }
+    }
+    .tester-slider-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .tester-slider-val {
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-pure);
+      font-weight: 600;
+    }
+    .tester-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      background: rgba(17, 17, 19, 0.16);
+      outline: none;
+      cursor: pointer;
+    }
+    .tester-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      background: #ffffff;
+      border: 2px solid var(--figma-blue);
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .tester-range::-webkit-slider-thumb:hover {
+      background: var(--figma-blue);
+      transform: scale(1.12);
+    }
+    .tester-range::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 0;
+      background: #ffffff;
+      border: 2px solid var(--figma-blue);
+      cursor: pointer;
+    }
+
+    .tester-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      padding: 12px 18px;
+      border-bottom: 2px solid var(--grid-line);
+      background: var(--bg-deep);
+    }
+    .tester-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tester-chip {
+      appearance: none;
+      font-family: "Inter", sans-serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: #ffffff;
+      border: 1.5px solid var(--grid-line);
+      padding: 5px 10px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .tester-chip:hover {
+      color: var(--ink-pure);
+      border-color: var(--ink-pure);
+    }
+    .tester-chip.is-active {
+      background: var(--figma-blue);
+      border-color: var(--figma-blue);
+      color: #ffffff;
+    }
+    .tester-icon-btn {
+      appearance: none;
+      width: 30px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border: 1.5px solid var(--grid-line);
+      color: var(--muted);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .tester-icon-btn svg { width: 14px; height: 14px; display: block; }
+    .tester-icon-btn:hover { color: var(--ink-pure); border-color: var(--ink-pure); }
+    .tester-icon-btn.is-active {
+      background: var(--ink-pure);
+      border-color: var(--ink-pure);
+      color: #ffffff;
+    }
+    .tester-swatch {
+      width: 24px;
+      height: 24px;
+      border: 2px solid var(--grid-line);
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .tester-swatch.is-active {
+      border-color: var(--figma-blue);
+      transform: scale(1.1);
+    }
+
+    /* Live Editable Specimen Canvas */
+    .tester-stage {
+      position: relative;
+      padding: clamp(28px, 4vw, 52px) clamp(20px, 3vw, 40px);
+      min-height: 240px;
+      background: #ffffff;
+      color: #09090b;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    .tester-stage[data-surface="dark"] {
+      background: #0e0e11;
+      color: #f8f8f7;
+    }
+    .tester-stage[data-surface="crimson"] {
+      background: #9f1239;
+      color: #fff7ed;
+    }
+    .tester-input {
+      font-family: "DeadlySins", "Instrument Serif", serif;
+      font-size: 92px;
+      line-height: 1.04;
+      letter-spacing: -0.01em;
+      font-variation-settings: "wght" 650;
+      font-feature-settings: "liga" 1, "dlig" 1;
+      outline: none;
+      min-height: 140px;
+      width: 100%;
+      word-break: break-word;
+      caret-color: var(--figma-blue);
+    }
+    .tester-stage[data-surface="crimson"] .tester-input { caret-color: #fde047; }
+    .tester-input:empty::before {
+      content: "Type anything to test Deadly Sins...";
+      opacity: 0.32;
+    }
+    .tester-phrases {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 18px;
+      border-top: 2px solid var(--grid-line);
+      background: var(--bg-paper);
+    }
+    .tester-phrases-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-right: 4px;
+    }
+
+    /* 7-Weight Live Waterfall (Google Fonts style) */
+    .waterfall-grid {
+      border-top: 2px solid var(--grid-line);
+      background: #ffffff;
+    }
+    .waterfall-row {
+      display: grid;
+      grid-template-columns: 160px minmax(0, 1fr);
+      align-items: baseline;
+      gap: 16px;
+      padding: 18px 22px;
+      border-bottom: 1.5px solid var(--rule);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .waterfall-row:last-child { border-bottom: none; }
+    .waterfall-row:hover { background: var(--bg-deep); }
+    .waterfall-row.is-active { background: rgba(47, 107, 255, 0.05); }
+    @media (max-width: 680px) {
+      .waterfall-row { grid-template-columns: 1fr; gap: 6px; padding: 14px 16px; }
+    }
+    .waterfall-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .waterfall-name {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-pure);
+    }
+    .waterfall-row.is-active .waterfall-name { color: var(--figma-blue); }
+    .waterfall-wght {
+      font-size: 10.5px;
+      color: var(--dim);
+      font-variant-numeric: tabular-nums;
+    }
+    .waterfall-sample {
+      font-family: "DeadlySins", serif;
+      font-size: clamp(28px, 3.2vw, 44px);
+      line-height: 1.1;
+      color: var(--ink-pure);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Interactive Glyph Inspector (Click or Hover Any Character) */
+    .glyph-lab {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      border: 2px solid var(--grid-line);
+      background: var(--bg-paper);
+      margin-top: 24px;
+    }
+    @media (max-width: 820px) {
+      .glyph-lab { grid-template-columns: 1fr; }
+    }
+    .glyph-loupe {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px;
+      border-right: 2px solid var(--grid-line);
+      background: #ffffff;
+      min-height: 240px;
+    }
+    @media (max-width: 820px) {
+      .glyph-loupe { border-right: none; border-bottom: 2px solid var(--grid-line); min-height: 190px; }
+    }
+    .glyph-loupe-char {
+      font-family: "DeadlySins", serif;
+      font-size: 132px;
+      line-height: 1;
+      color: var(--ink-pure);
+      text-align: center;
+      padding: 16px 0;
+      font-variation-settings: "wght" 650;
+      user-select: none;
+    }
+    .glyph-loupe-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1.5px solid var(--rule);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .glyph-cells {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+      background: var(--bg-paper);
+    }
+    .glyph-cell {
+      appearance: none;
+      border: none;
+      border-right: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      background: transparent;
+      height: 50px;
+      font-family: "DeadlySins", serif;
+      font-size: 24px;
+      color: var(--ink-pure);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-variation-settings: "wght" 650;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+    .glyph-cell:hover,
+    .glyph-cell.is-active {
+      background: var(--figma-blue);
+      color: #ffffff;
+    }
+    @media (max-width: 640px) {
+      .tester-input { font-size: 52px; }
+    }
+
     /* Stats for Nerds Specs Grid (3x2) */
     .specs-grid {
       display: grid;
@@ -942,9 +1276,9 @@
           <h1>Deadly Sins: <em>Bold display geometry.</em></h1>
           <p class="project-lead">An experimental geometric display typeface built for poster headlines, editorial titles, and expressive typographic compositions.</p>
           <div class="meta-strip">
-            <span class="meta-item">Display Typeface</span>
-            <span class="meta-item">OpenType (OTF)</span>
-            <span class="meta-item">Custom Letterforms</span>
+            <span class="meta-item">Variable Display</span>
+            <span class="meta-item">7 Weights (1–1000)</span>
+            <span class="meta-item">OpenType Ligatures</span>
             <span class="meta-item">Free Personal Use</span>
           </div>
         </div>
@@ -973,6 +1307,131 @@
           <span class="figma-node tl"></span><span class="figma-node tr"></span>
           <span class="figma-node bl"></span><span class="figma-node br"></span>
           <img src="/assets/deadly-sins.png" alt="Deadly Sins Display Typeface Poster">
+        </div>
+      </div>
+    </section>
+
+    <!-- 2B. LIVE INTERACTIVE TYPE TESTER (Variable Axis + Waterfall + Glyph Inspector) -->
+    <section class="section" id="type-tester">
+      <div class="wrap">
+        <div class="sec-kicker">Interactive Type Specimen · Live Variable Font</div>
+        <h2 class="sec-title">Test Deadly Sins live.</h2>
+        <p class="sec-sub">Click directly into the canvas to type your own headline, scrub the continuous variable weight axis from Thin (1) to Heavy (1000), or inspect every glyph below.</p>
+
+        <div class="tester-shell">
+          <!-- Sliders Row -->
+          <div class="tester-sliders">
+            <div class="tester-slider-cell">
+              <div class="tester-slider-head">
+                <label for="dsWeight">Weight (wght)</label>
+                <span class="tester-slider-val" id="dsWeightVal">650 · Semibold</span>
+              </div>
+              <input class="tester-range" id="dsWeight" type="range" min="1" max="1000" step="1" value="650">
+            </div>
+
+            <div class="tester-slider-cell">
+              <div class="tester-slider-head">
+                <label for="dsSize">Size</label>
+                <span class="tester-slider-val" id="dsSizeVal">92px</span>
+              </div>
+              <input class="tester-range" id="dsSize" type="range" min="28" max="168" step="1" value="92">
+            </div>
+
+            <div class="tester-slider-cell">
+              <div class="tester-slider-head">
+                <label for="dsTrack">Tracking</label>
+                <span class="tester-slider-val" id="dsTrackVal">-0.01em</span>
+              </div>
+              <input class="tester-range" id="dsTrack" type="range" min="-8" max="20" step="1" value="-1">
+            </div>
+
+            <div class="tester-slider-cell">
+              <div class="tester-slider-head">
+                <label for="dsLead">Leading</label>
+                <span class="tester-slider-val" id="dsLeadVal">1.04</span>
+              </div>
+              <input class="tester-range" id="dsLead" type="range" min="80" max="160" step="2" value="104">
+            </div>
+          </div>
+
+          <!-- Weight Instance Chips + Formatting + Surface Swatches -->
+          <div class="tester-toolbar">
+            <div class="tester-group" id="dsWeightPresets" aria-label="Named weight instances">
+              <button class="tester-chip" type="button" data-wght="1">Thin</button>
+              <button class="tester-chip" type="button" data-wght="200">UltraLight</button>
+              <button class="tester-chip" type="button" data-wght="350">Light</button>
+              <button class="tester-chip" type="button" data-wght="500">Regular</button>
+              <button class="tester-chip is-active" type="button" data-wght="650">Semibold</button>
+              <button class="tester-chip" type="button" data-wght="800">Bold</button>
+              <button class="tester-chip" type="button" data-wght="1000">Heavy</button>
+              <button class="tester-chip" type="button" id="dsAnimateBtn" aria-pressed="false">▶ Animate</button>
+            </div>
+
+            <div class="tester-group">
+              <button class="tester-icon-btn is-active" type="button" data-align="left" aria-label="Align left" title="Align left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg>
+              </button>
+              <button class="tester-icon-btn" type="button" data-align="center" aria-label="Align center" title="Align center">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="6" y1="12" x2="18" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+              </button>
+              <button class="tester-icon-btn" type="button" data-align="right" aria-label="Align right" title="Align right">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="9" y1="12" x2="21" y2="12"/><line x1="6" y1="18" x2="21" y2="18"/></svg>
+              </button>
+
+              <button class="tester-chip is-active" type="button" data-case="none" title="Original case">Aa</button>
+              <button class="tester-chip" type="button" data-case="uppercase" title="Uppercase">AA</button>
+              <button class="tester-chip" type="button" data-case="lowercase" title="Lowercase">aa</button>
+              <button class="tester-chip is-active" type="button" id="dsLigaBtn" aria-pressed="true" title="Toggle OpenType Ligatures">Ligatures</button>
+
+              <button class="tester-swatch is-active" type="button" data-surface="light" style="background:#ffffff;" aria-label="Light canvas" title="Light canvas"></button>
+              <button class="tester-swatch" type="button" data-surface="dark" style="background:#0e0e11;" aria-label="Dark canvas" title="Dark canvas"></button>
+              <button class="tester-swatch" type="button" data-surface="crimson" style="background:#9f1239;" aria-label="Crimson poster canvas" title="Crimson canvas"></button>
+
+              <button class="tester-chip" type="button" id="dsResetBtn">Reset</button>
+            </div>
+          </div>
+
+          <!-- Editable Live Specimen Canvas -->
+          <div class="tester-stage" id="dsStage" data-surface="light">
+            <div class="tester-input" id="dsInput" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true" aria-label="Type here to preview Deadly Sins">Seven Deadly Sins</div>
+          </div>
+
+          <!-- Quick Specimen Phrase Chips -->
+          <div class="tester-phrases" id="dsPhrases">
+            <span class="tester-phrases-label">Try phrase</span>
+            <button class="tester-chip" type="button" data-phrase="Seven Deadly Sins">Seven Deadly Sins</button>
+            <button class="tester-chip" type="button" data-phrase="Pride, Envy, Wrath &amp; Greed">Pride &amp; Wrath</button>
+            <button class="tester-chip" type="button" data-phrase="Sphinx of black quartz, judge my vow.">Pangram</button>
+            <button class="tester-chip" type="button" data-phrase="ABCDEFGHIJKLMNOPQRSTUVWXYZ">A–Z</button>
+            <button class="tester-chip" type="button" data-phrase="0123456789 &amp; % $ @ ! ?">Numerals</button>
+          </div>
+
+          <!-- 7-Weight Live Waterfall -->
+          <div class="waterfall-grid" id="dsWaterfall" aria-label="Deadly Sins weight waterfall">
+            <div class="waterfall-row" data-wght="1"><div class="waterfall-meta"><span class="waterfall-name">Thin</span><span class="waterfall-wght">wght 1</span></div><div class="waterfall-sample" style="font-variation-settings:'wght' 1;">Seven Deadly Sins</div></div>
+            <div class="waterfall-row" data-wght="200"><div class="waterfall-meta"><span class="waterfall-name">UltraLight</span><span class="waterfall-wght">wght 200</span></div><div class="waterfall-sample" style="font-variation-settings:'wght' 200;">Seven Deadly Sins</div></div>
+            <div class="waterfall-row" data-wght="350"><div class="waterfall-meta"><span class="waterfall-name">Light</span><span class="waterfall-wght">wght 350</span></div><div class="waterfall-sample" style="font-variation-settings:'wght' 350;">Seven Deadly Sins</div></div>
+            <div class="waterfall-row" data-wght="500"><div class="waterfall-meta"><span class="waterfall-name">Regular</span><span class="waterfall-wght">wght 500</span></div><div class="waterfall-sample" style="font-variation-settings:'wght' 500;">Seven Deadly Sins</div></div>
+            <div class="waterfall-row is-active" data-wght="650"><div class="waterfall-meta"><span class="waterfall-name">Semibold</span><span class="waterfall-wght">wght 650</span></div><div class="waterfall-sample" style="font-variation-settings:'wght' 650;">Seven Deadly Sins</div></div>
+            <div class="waterfall-row" data-wght="800"><div class="waterfall-meta"><span class="waterfall-name">Bold</span><span class="waterfall-wght">wght 800</span></div><div class="waterfall-sample" style="font-variation-settings:'wght' 800;">Seven Deadly Sins</div></div>
+            <div class="waterfall-row" data-wght="1000"><div class="waterfall-meta"><span class="waterfall-name">Heavy</span><span class="waterfall-wght">wght 1000</span></div><div class="waterfall-sample" style="font-variation-settings:'wght' 1000;">Seven Deadly Sins</div></div>
+          </div>
+        </div>
+
+        <!-- Interactive Glyph Inspector -->
+        <div class="glyph-lab" aria-label="Deadly Sins character set inspector">
+          <div class="glyph-loupe">
+            <div class="tester-slider-head">
+              <span>Glyph Inspector</span>
+              <span id="dsGlyphCode">U+0053</span>
+            </div>
+            <div class="glyph-loupe-char" id="dsGlyphChar">S</div>
+            <div class="glyph-loupe-foot">
+              <span id="dsGlyphName">Latin Capital S</span>
+              <span id="dsGlyphWght">wght 650</span>
+            </div>
+          </div>
+          <div class="glyph-cells" id="dsGlyphGrid"></div>
         </div>
       </div>
     </section>
@@ -1110,6 +1569,262 @@
         });
       });
     });
+
+    // Interactive Deadly Sins Variable Type Tester
+    (() => {
+      const input = document.getElementById("dsInput");
+      const stage = document.getElementById("dsStage");
+      const weightSlider = document.getElementById("dsWeight");
+      const sizeSlider = document.getElementById("dsSize");
+      const trackSlider = document.getElementById("dsTrack");
+      const leadSlider = document.getElementById("dsLead");
+      const weightVal = document.getElementById("dsWeightVal");
+      const sizeVal = document.getElementById("dsSizeVal");
+      const trackVal = document.getElementById("dsTrackVal");
+      const leadVal = document.getElementById("dsLeadVal");
+      const animateBtn = document.getElementById("dsAnimateBtn");
+      const ligaBtn = document.getElementById("dsLigaBtn");
+      const resetBtn = document.getElementById("dsResetBtn");
+      const glyphGrid = document.getElementById("dsGlyphGrid");
+      const glyphChar = document.getElementById("dsGlyphChar");
+      const glyphCode = document.getElementById("dsGlyphCode");
+      const glyphName = document.getElementById("dsGlyphName");
+      const glyphWght = document.getElementById("dsGlyphWght");
+      if (!input || !weightSlider) return;
+
+      const INSTANCES = [
+        { name: "Thin", w: 1 },
+        { name: "UltraLight", w: 200 },
+        { name: "Light", w: 350 },
+        { name: "Regular", w: 500 },
+        { name: "Semibold", w: 650 },
+        { name: "Bold", w: 800 },
+        { name: "Heavy", w: 1000 }
+      ];
+
+      const nearestInstanceName = (w) => {
+        let best = INSTANCES[0];
+        let bestD = Infinity;
+        for (const inst of INSTANCES) {
+          const d = Math.abs(inst.w - w);
+          if (d < bestD) { bestD = d; best = inst; }
+        }
+        return bestD <= 45 ? ` · ${best.name}` : "";
+      };
+
+      let ligaturesOn = true;
+      let animRaf = 0;
+      let animStart = 0;
+
+      const setWeight = (w) => {
+        const clamped = Math.max(1, Math.min(1000, Math.round(w)));
+        weightSlider.value = String(clamped);
+        weightVal.textContent = `${clamped}${nearestInstanceName(clamped)}`;
+        input.style.fontVariationSettings = `"wght" ${clamped}`;
+        if (glyphChar) glyphChar.style.fontVariationSettings = `"wght" ${clamped}`;
+        if (glyphWght) glyphWght.textContent = `wght ${clamped}`;
+        if (glyphGrid) {
+          glyphGrid.querySelectorAll(".glyph-cell").forEach((c) => {
+            c.style.fontVariationSettings = `"wght" ${clamped}`;
+          });
+        }
+        document.querySelectorAll("#dsWeightPresets [data-wght]").forEach((btn) => {
+          btn.classList.toggle("is-active", Number(btn.dataset.wght) === clamped);
+        });
+        document.querySelectorAll("#dsWaterfall .waterfall-row").forEach((row) => {
+          row.classList.toggle("is-active", Number(row.dataset.wght) === clamped);
+        });
+      };
+
+      const stopAxisAnim = () => {
+        if (animRaf) {
+          cancelAnimationFrame(animRaf);
+          animRaf = 0;
+        }
+        if (animateBtn) {
+          animateBtn.classList.remove("is-active");
+          animateBtn.setAttribute("aria-pressed", "false");
+          animateBtn.textContent = "▶ Animate";
+        }
+      };
+
+      const applySize = () => {
+        const px = Number(sizeSlider.value);
+        input.style.fontSize = px + "px";
+        sizeVal.textContent = px + "px";
+      };
+      const applyTrack = () => {
+        const em = (Number(trackSlider.value) / 100).toFixed(2);
+        input.style.letterSpacing = em + "em";
+        trackVal.textContent = (Number(em) > 0 ? "+" : "") + em + "em";
+      };
+      const applyLead = () => {
+        const lh = (Number(leadSlider.value) / 100).toFixed(2);
+        input.style.lineHeight = lh;
+        leadVal.textContent = lh;
+      };
+
+      const syncWaterfallText = () => {
+        const raw = (input.textContent || "").trim() || "Seven Deadly Sins";
+        const singleLine = raw.replace(/\s+/g, " ").slice(0, 64);
+        document.querySelectorAll("#dsWaterfall .waterfall-sample").forEach((el) => {
+          el.textContent = singleLine;
+        });
+      };
+
+      // Responsive default size on mobile
+      if (window.innerWidth <= 640) {
+        sizeSlider.value = "52";
+      }
+      applySize();
+      applyTrack();
+      applyLead();
+      setWeight(650);
+
+      weightSlider.addEventListener("input", () => {
+        stopAxisAnim();
+        setWeight(Number(weightSlider.value));
+      });
+      sizeSlider.addEventListener("input", applySize);
+      trackSlider.addEventListener("input", applyTrack);
+      leadSlider.addEventListener("input", applyLead);
+      input.addEventListener("input", syncWaterfallText);
+
+      // Weight preset chips & waterfall row clicks
+      document.querySelectorAll("#dsWeightPresets [data-wght], #dsWaterfall .waterfall-row").forEach((el) => {
+        el.addEventListener("click", () => {
+          stopAxisAnim();
+          setWeight(Number(el.dataset.wght));
+        });
+      });
+
+      // Animate continuous variable weight wave (1 <-> 1000)
+      if (animateBtn) {
+        animateBtn.addEventListener("click", () => {
+          if (animRaf) {
+            stopAxisAnim();
+            return;
+          }
+          animateBtn.classList.add("is-active");
+          animateBtn.setAttribute("aria-pressed", "true");
+          animateBtn.textContent = "❚❚ Pause";
+          animStart = performance.now();
+          const tick = (now) => {
+            const phase = ((now - animStart) / 2800) * Math.PI * 2;
+            const w = 1 + ((Math.sin(phase - Math.PI / 2) + 1) / 2) * 999;
+            setWeight(w);
+            animRaf = requestAnimationFrame(tick);
+          };
+          animRaf = requestAnimationFrame(tick);
+        });
+      }
+
+      // Alignment buttons
+      document.querySelectorAll("[data-align]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-align]").forEach((b) => b.classList.remove("is-active"));
+          btn.classList.add("is-active");
+          input.style.textAlign = btn.dataset.align;
+        });
+      });
+
+      // Case buttons
+      document.querySelectorAll("[data-case]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-case]").forEach((b) => b.classList.remove("is-active"));
+          btn.classList.add("is-active");
+          input.style.textTransform = btn.dataset.case;
+        });
+      });
+
+      // Ligatures toggle
+      if (ligaBtn) {
+        ligaBtn.addEventListener("click", () => {
+          ligaturesOn = !ligaturesOn;
+          ligaBtn.classList.toggle("is-active", ligaturesOn);
+          ligaBtn.setAttribute("aria-pressed", String(ligaturesOn));
+          input.style.fontFeatureSettings = ligaturesOn ? '"liga" 1, "dlig" 1' : '"liga" 0, "dlig" 0';
+        });
+      }
+
+      // Surface swatches
+      document.querySelectorAll("[data-surface]").forEach((btn) => {
+        if (!btn.classList.contains("tester-swatch")) return;
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tester-swatch").forEach((b) => b.classList.remove("is-active"));
+          btn.classList.add("is-active");
+          if (stage) stage.dataset.surface = btn.dataset.surface;
+        });
+      });
+
+      // Phrase chips
+      document.querySelectorAll("#dsPhrases [data-phrase]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          input.textContent = btn.dataset.phrase;
+          syncWaterfallText();
+        });
+      });
+
+      // Reset
+      if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+          stopAxisAnim();
+          input.textContent = "Seven Deadly Sins";
+          sizeSlider.value = window.innerWidth <= 640 ? "52" : "92";
+          trackSlider.value = "-1";
+          leadSlider.value = "104";
+          input.style.textAlign = "left";
+          input.style.textTransform = "none";
+          ligaturesOn = true;
+          input.style.fontFeatureSettings = '"liga" 1, "dlig" 1';
+          if (ligaBtn) { ligaBtn.classList.add("is-active"); ligaBtn.setAttribute("aria-pressed", "true"); }
+          if (stage) stage.dataset.surface = "light";
+          document.querySelectorAll("[data-align]").forEach((b) => b.classList.toggle("is-active", b.dataset.align === "left"));
+          document.querySelectorAll("[data-case]").forEach((b) => b.classList.toggle("is-active", b.dataset.case === "none"));
+          document.querySelectorAll(".tester-swatch").forEach((b) => b.classList.toggle("is-active", b.dataset.surface === "light"));
+          applySize();
+          applyTrack();
+          applyLead();
+          setWeight(650);
+          syncWaterfallText();
+        });
+      }
+
+      // Populate Interactive Glyph Grid (exact Deadly Sins ASCII glyph set)
+      if (glyphGrid) {
+        const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!&%$+-=?@:;.,()/".split("");
+        const describeChar = (ch) => {
+          const cp = ch.codePointAt(0);
+          if (cp >= 65 && cp <= 90) return `Latin Capital ${ch}`;
+          if (cp >= 97 && cp <= 122) return `Latin Small ${ch}`;
+          if (cp >= 48 && cp <= 57) return `Digit ${ch}`;
+          const names = {
+            "!": "Exclamation Mark", "&": "Ampersand", "%": "Percent Sign", "$": "Dollar Sign",
+            "+": "Plus Sign", "-": "Hyphen-Minus", "=": "Equals Sign", "?": "Question Mark",
+            "@": "At Sign", ":": "Colon", ";": "Semicolon", ".": "Full Stop", ",": "Comma",
+            "(": "Left Paren", ")": "Right Paren", "/": "Solidus"
+          };
+          return names[ch] || "Symbol";
+        };
+        const selectGlyph = (ch, btn) => {
+          glyphGrid.querySelectorAll(".glyph-cell").forEach((c) => c.classList.remove("is-active"));
+          if (btn) btn.classList.add("is-active");
+          if (glyphChar) glyphChar.textContent = ch;
+          if (glyphCode) glyphCode.textContent = "U+" + ch.codePointAt(0).toString(16).toUpperCase().padStart(4, "0");
+          if (glyphName) glyphName.textContent = describeChar(ch);
+        };
+        GLYPHS.forEach((ch) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "glyph-cell" + (ch === "S" ? " is-active" : "");
+          btn.textContent = ch;
+          btn.setAttribute("aria-label", describeChar(ch));
+          btn.addEventListener("mouseenter", () => selectGlyph(ch, btn));
+          btn.addEventListener("click", () => selectGlyph(ch, btn));
+          glyphGrid.appendChild(btn);
+        });
+      }
+    })();
   </script>
 </body>
 </html>
