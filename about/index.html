@@ -468,9 +468,13 @@
       overflow: hidden;
       border: none;
       background: #ecece9;
-      transition: transform 0.3s var(--ease);
+      transition: transform 0.35s var(--ease), border-radius 0.35s var(--ease);
     }
-    .life-photo:hover { transform: scale(1.04); z-index: 5; }
+    .life-photo:hover {
+      transform: scale(1.04);
+      border-radius: 18px;
+      z-index: 5;
+    }
     .life-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     /* Footer matching Homepage */
