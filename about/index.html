@@ -573,14 +573,15 @@
 
 
 
-    /* True Arc-style 22x11 scalloped wavy header & footer edges + compact 48px top bar */
+
+    /* Seamless horizontal-tangent 24x11 scalloped wave + optically centered compact header */
     .top-bar {
       background: #f8f8f7 !important;
       border-bottom: none !important;
     }
     .top-bar-inner {
-      height: 48px !important;
-      padding-top: 0 !important;
+      height: 50px !important;
+      padding-top: 6px !important;
       padding-bottom: 0 !important;
     }
     .top-bar::after {
@@ -591,7 +592,8 @@
       top: 100%;
       bottom: auto;
       height: 11px;
-      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='11' viewBox='0 0 22 11'%3E%3Cpath d='M0 0 L22 0 L22 5.5 C18.33 9.8 14.67 9.8 11 5.5 C7.33 1.2 3.67 1.2 0 5.5 Z' fill='%23f8f8f7'/%3E%3Cpath d='M0 5.5 C3.67 1.2 7.33 1.2 11 5.5 C14.67 9.8 18.33 9.8 22 5.5' fill='none' stroke='rgba(17,17,19,0.22)' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x left top;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='11' viewBox='0 0 24 11'%3E%3Cpath d='M0 0 L24 0 L24 3 C19.5 3 16.5 8 12 8 C7.5 8 4.5 3 0 3 Z' fill='%23f8f8f7'/%3E%3Cpath d='M-2 3 L0 3 C4.5 3 7.5 8 12 8 C16.5 8 19.5 3 24 3 L26 3' fill='none' stroke='rgba(17,17,19,0.22)' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x left top;
+      background-size: 24px 11px;
       pointer-events: none;
     }
     footer {
@@ -606,7 +608,8 @@
       bottom: 100%;
       top: auto;
       height: 11px;
-      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='11' viewBox='0 0 22 11'%3E%3Cpath d='M0 11 L0 5.5 C3.67 1.2 7.33 1.2 11 5.5 C14.67 9.8 18.33 9.8 22 5.5 L22 11 Z' fill='%23f2f2f0'/%3E%3Cpath d='M0 5.5 C3.67 1.2 7.33 1.2 11 5.5 C14.67 9.8 18.33 9.8 22 5.5' fill='none' stroke='rgba(17,17,19,0.22)' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x left bottom;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='11' viewBox='0 0 24 11'%3E%3Cpath d='M0 11 L0 3 C4.5 3 7.5 8 12 8 C16.5 8 19.5 3 24 3 L24 11 Z' fill='%23f2f2f0'/%3E%3Cpath d='M-2 3 L0 3 C4.5 3 7.5 8 12 8 C16.5 8 19.5 3 24 3 L26 3' fill='none' stroke='rgba(17,17,19,0.22)' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x left bottom;
+      background-size: 24px 11px;
       pointer-events: none;
     }
   </style>
