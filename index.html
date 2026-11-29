@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Siddharth Kumar — Design @ Google</title>
+  <title>Siddharth Kumar | Design @ Google</title>
   <meta name="description" content="Reimagining gaming on TV at Google. Designing consumer-focused, AI-native experiences across TV, web, and mobile.">
   <link rel="icon" href="/assets/framerusercontent.com/images/cntvf9o3EKGV31MndaUfIkPbo4.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -89,11 +89,11 @@
       scroll-behavior: smooth;
     }
 
-    /* Figma Dot-Grid Canvas Background */
+    /* Denser, subtly faded Figma Dot-Grid Canvas Background */
     body {
       background-color: var(--bg);
-      background-image: radial-gradient(rgba(17, 17, 19, 0.16) 1px, transparent 1px);
-      background-size: 20px 20px;
+      background-image: radial-gradient(rgba(17, 17, 19, 0.08) 1px, transparent 1px);
+      background-size: 14px 14px;
       color: var(--ink);
       overflow-x: hidden;
     }
@@ -125,11 +125,39 @@
       height: 50px;
       gap: 16px;
     }
+    .nav-left-slot {
+      position: relative;
+      height: 32px;
+      min-width: 240px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .nav-tagline-top {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+      white-space: nowrap;
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.24s var(--ease), transform 0.28s var(--ease);
+    }
+    .top-bar.show-brand .nav-tagline-top {
+      opacity: 0;
+      transform: translateY(120%);
+      pointer-events: none;
+    }
     .nav-brand-scroll {
+      position: absolute;
+      left: 0;
       font-family: "Dirtyline", "Galgo", sans-serif;
       font-size: 24px;
       line-height: 1;
       color: var(--ink);
+      white-space: nowrap;
       opacity: 0;
       transform: translateY(-120%);
       pointer-events: none;
@@ -137,7 +165,7 @@
     }
     .top-bar.show-brand .nav-brand-scroll {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(3px);
       pointer-events: auto;
     }
 
@@ -148,7 +176,7 @@
     }
     .top-nav a {
       position: relative;
-      font-family: "JetBrains Mono", monospace;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 12px;
       font-weight: 500;
       letter-spacing: 0.1em;
@@ -198,8 +226,27 @@
       white-space: nowrap;
       user-select: none;
     }
+    .masthead-br { display: none; }
+    @media (max-width: 640px) {
+      .masthead-br { display: inline; }
+      .masthead-name {
+        white-space: normal;
+        text-align: center;
+        line-height: 0.90;
+      }
+      .masthead-name-shell {
+        padding-top: 10px;
+        padding-bottom: 20px;
+      }
+      .editorial-left {
+        text-align: left !important;
+      }
+      .editorial-left .editorial-body {
+        margin-left: 0 !important;
+      }
+    }
 
-    /* Uniform 1px Figma guiding-line sub-bar with vector anchor circles at both ends */
+    /* Uniform 1px Figma guiding-line sub-bar with vector anchor circles at ALL 4 ends */
     .masthead-subbar {
       position: relative;
       border-top: 1px solid var(--figma-blue);
@@ -211,37 +258,43 @@
       flex-wrap: wrap;
       gap: 14px;
     }
-    .masthead-subbar::before,
-    .masthead-subbar::after {
-      content: "";
+    .guide-node {
       position: absolute;
-      top: -4px;
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: #ffffff;
       border: 1.5px solid var(--figma-blue);
+      pointer-events: none;
+      z-index: 5;
     }
-    .masthead-subbar::before { left: -4px; }
-    .masthead-subbar::after  { right: -4px; }
+    .guide-node.tl { top: -4.5px; left: -4px; }
+    .guide-node.tr { top: -4.5px; right: -4px; }
+    .guide-node.bl { bottom: -4.5px; left: -4px; }
+    .guide-node.br { bottom: -4.5px; right: -4px; }
 
-    /* Figma Component Frame with 4 Corner Nodes + Component Purple Label */
+    /* Figma Component Frame with 4 Corner Nodes + Optional Purple Component Label */
     .figma-frame {
       position: relative;
-      outline: 1px solid rgba(151, 71, 255, 0.35);
+      outline: 1.5px solid rgba(151, 71, 255, 0.48);
       outline-offset: -1px;
     }
-    .figma-frame::before {
-      content: attr(data-figma-name);
-      position: absolute;
-      top: -22px;
-      left: 0;
-      font-family: "JetBrains Mono", monospace;
-      font-size: 10.5px;
+    .figma-comp-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 12px;
       font-weight: 500;
       letter-spacing: 0.04em;
       color: var(--figma-purple);
-      pointer-events: none;
+      margin-bottom: 10px;
+    }
+    .figma-comp-tag svg {
+      width: 15px;
+      height: 15px;
+      display: block;
+      flex-shrink: 0;
     }
     .figma-node {
       position: absolute;
@@ -258,45 +311,33 @@
     .figma-node.bl { bottom: -4px; left: -4px; }
     .figma-node.br { bottom: -4px; right: -4px; }
 
-    /* Card hover Figma blue selection outline */
+    /* Clean card hover Figma blue selection outline (no stray corner square) */
     .work-cell:hover {
       background: var(--bg-hover);
       box-shadow: inset 0 0 0 1.5px var(--figma-blue);
       z-index: 4;
     }
-    .work-cell::after {
-      content: "";
-      position: absolute;
-      top: -4px;
-      right: -4px;
-      width: 7px;
-      height: 7px;
-      background: #ffffff;
-      border: 1.5px solid var(--figma-blue);
-      opacity: 0;
-      transition: opacity 0.15s ease;
-      pointer-events: none;
-    }
-    .work-cell:hover::after { opacity: 1; }
 
     .design-at-google {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      font-family: "Instrument Serif", Georgia, serif;
-      font-size: clamp(21px, 2vw, 27px);
-      color: var(--ink);
+      gap: 9px;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: clamp(11px, 0.95vw, 12.5px);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
       line-height: 1;
     }
     .design-at-google img {
-      height: clamp(21px, 1.95vw, 26px);
+      height: clamp(17px, 1.5vw, 20px);
       width: auto;
       display: block;
-      transform: translateY(2px);
+      transform: translateY(1px);
     }
 
     .subbar-craft {
-      font-family: "JetBrains Mono", monospace;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: clamp(11px, 0.95vw, 12.5px);
       letter-spacing: 0.12em;
       text-transform: uppercase;
@@ -314,7 +355,7 @@
       display: grid;
       grid-template-columns: repeat(9, minmax(0, 1fr));
       gap: clamp(24px, 3vw, 48px);
-      align-items: end;
+      align-items: center;
     }
     .editorial-left {
       grid-column: span 5;
@@ -331,7 +372,7 @@
     }
 
     .sub-label {
-      font-family: "JetBrains Mono", monospace;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 11px;
       letter-spacing: 0.12em;
       text-transform: uppercase;
@@ -376,13 +417,9 @@
       .companies-ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .company-cell.span-2 { grid-column: span 2; }
     }
-    @media (max-width: 480px) {
-      .companies-ledger { grid-template-columns: 1fr; }
-      .company-cell.span-2 { grid-column: span 1; }
-    }
 
     .company-cell {
-      padding: 34px 24px;
+      padding: 20px 18px;
       border-right: 1px solid var(--rule);
       border-bottom: 1px solid var(--rule);
       display: flex;
@@ -390,14 +427,14 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      gap: 14px;
+      gap: 8px;
       transition: background 0.22s ease;
     }
     .company-cell:hover { background: var(--bg-hover); }
 
     .company-logo-box {
       width: 100%;
-      height: 44px;
+      height: 36px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -415,7 +452,7 @@
     }
 
     .company-year {
-      font-family: "JetBrains Mono", monospace;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 11px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -458,7 +495,7 @@
       gap: 8px;
     }
     .tab-btn {
-      font-family: "JetBrains Mono", monospace;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 11.5px;
       font-weight: 500;
       letter-spacing: 0.08em;
@@ -532,7 +569,7 @@
     }
 
     .section-more-link {
-      font-family: "JetBrains Mono", monospace;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 11.5px;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -561,7 +598,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      font-family: "JetBrains Mono", monospace;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 10.5px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -579,7 +616,7 @@
       color: var(--accent-green);
     }
 
-    /* Properly Matched Image Containers — ZERO Weird Crops */
+    /* Properly Matched Image Containers | ZERO Weird Crops */
     .wc-media {
       width: 100%;
       overflow: hidden;
@@ -656,7 +693,7 @@
     }
     .he-item strong {
       display: block;
-      font-family: "JetBrains Mono", monospace;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 9.5px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -695,17 +732,18 @@
     .wc-metrics {
       display: flex;
       flex-wrap: wrap;
-      gap: 20px;
+      gap: 28px 36px;
+      width: 100%;
     }
     .m-val {
-      font-family: "Six Caps", sans-serif;
-      font-size: 38px;
-      line-height: 0.88;
-      letter-spacing: 0.02em;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 34px;
+      line-height: 0.95;
+      letter-spacing: -0.01em;
       color: var(--ink-pure);
     }
     .m-lbl {
-      font-family: "JetBrains Mono", monospace;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 10px;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -713,7 +751,7 @@
       margin-top: 3px;
     }
     .wc-arrow {
-      font-family: "JetBrains Mono", monospace;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 11px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -726,7 +764,7 @@
     }
 
     /* ==========================================================================
-       6. CLEAN FOOTER ("Don't be shy, come say hi." — NO Phone, NO Colophon)
+       6. CLEAN FOOTER ("Don't be shy, come say hi." | NO Phone, NO Colophon)
     ========================================================================== */
     footer {
       background: var(--bg-deep);
@@ -734,15 +772,11 @@
       padding: 60px 0 42px;
     }
     .footer-grid {
-      display: grid;
-      grid-template-columns: 1.3fr 1fr;
-      gap: 36px;
-      align-items: end;
-      padding-bottom: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      padding-bottom: 32px;
       border-bottom: 1px solid var(--rule);
-    }
-    @media (max-width: 820px) {
-      .footer-grid { grid-template-columns: 1fr; }
     }
     .footer-h2 {
       font-family: "Instrument Serif", Georgia, serif;
@@ -755,7 +789,7 @@
     }
     .footer-email {
       display: inline-block;
-      font-family: "JetBrains Mono", monospace;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 14px;
       color: var(--ink);
       border-bottom: 1px solid var(--ink);
@@ -763,25 +797,20 @@
     }
     .footer-email:hover { color: var(--accent-amber); border-color: var(--accent-amber); }
 
-    /* 4-icon grid (2x2) on the bottom-right of footer */
+    /* Full-width 4-in-a-row end-to-end social icon bar */
     .footer-icon-grid {
       display: grid;
-      grid-template-columns: repeat(2, 56px);
-      justify-content: end;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       border-top: 1px solid var(--rule);
       border-left: 1px solid var(--rule);
-      width: fit-content;
-      margin-left: auto;
-    }
-    @media (max-width: 820px) {
-      .footer-icon-grid { margin-left: 0; }
+      width: 100%;
     }
     .footer-icon-grid a {
-      width: 56px;
-      height: 56px;
+      height: 58px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 8px;
       border-right: 1px solid var(--rule);
       border-bottom: 1px solid var(--rule);
       color: var(--ink);
@@ -804,7 +833,7 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      font-family: "JetBrains Mono", monospace;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 11px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -841,7 +870,7 @@
       border: 1px solid var(--rule-strong);
       background: var(--bg-paper);
       color: var(--ink);
-      font-family: "JetBrains Mono", monospace;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 18px;
       cursor: pointer;
       z-index: 130;
@@ -852,7 +881,7 @@
       margin: 24px auto 40px;
     }
     .reader-kicker {
-      font-family: "JetBrains Mono", monospace;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 11.5px;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -905,7 +934,7 @@
     }
     .reader-cta {
       display: inline-block;
-      font-family: "JetBrains Mono", monospace;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 12px;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -917,10 +946,13 @@
   </style>
 </head>
 <body>
-  <!-- 1. MINIMAL TOP BAR (Scroll-reveal Dirtyline Name Left · ONLY Work & Play Right) -->
+  <!-- 1. MINIMAL TOP BAR (Curiosity as a service ↔ Scroll-reveal Dirtyline Name) -->
   <div class="top-bar" id="topBar">
     <div class="wrap top-bar-inner">
-      <a class="nav-brand-scroll" href="#top" aria-label="Back to top">SidDhaRth KumAr</a>
+      <div class="nav-left-slot">
+        <span class="nav-tagline-top">Curiosity as a service</span>
+        <a class="nav-brand-scroll" href="#top" aria-label="Back to top">SidDhaRth KumAr</a>
+      </div>
       <nav class="top-nav" aria-label="Primary">
         <a href="/work/">Work</a>
         <a href="/play/">Play</a>
@@ -932,15 +964,17 @@
   <header class="masthead" id="top">
     <div class="wrap">
       <div class="masthead-name-shell">
-        <h1 class="masthead-name" id="mastheadName">SidDhaRth KumAr</h1>
+        <h1 class="masthead-name" id="mastheadName">SidDhaRth<br class="masthead-br"> KumAr</h1>
       </div>
 
       <div class="masthead-subbar">
+        <span class="guide-node tl"></span><span class="guide-node tr"></span>
+        <span class="guide-node bl"></span><span class="guide-node br"></span>
         <a class="design-at-google" href="https://www.google.com/" target="_blank" rel="noopener" aria-label="Design at Google">
           <span>Design @</span>
           <img src="/assets/logos/google.svg" alt="Google">
         </a>
-        <div class="subbar-craft">Product Design · Typography · Code</div>
+        <div class="subbar-craft">UX · Type · DIY</div>
       </div>
     </div>
   </header>
@@ -949,25 +983,36 @@
   <section class="intro-section">
     <div class="wrap">
       <div class="editorial-grid">
-        <div class="editorial-left">
-          <div class="sub-label">Design Philosophy</div>
-          <h2 class="editorial-h2">Design makes tech edible.</h2>
+        <div class="editorial-body" style="grid-column: span 4;">
+          <p>
+            Senior Product Designer with 5+ years of experience building scalable, user-focused
+            solutions across enterprise and consumer products.
+          </p>
+          <p style="margin-top: 12px;">
+            <strong>Currently reimagining gaming on TV at Google.</strong>
+          </p>
         </div>
 
-        <p class="editorial-body">
-          A Senior Product Designer with 5+ years of experience in building scalable,
-          user-focused, and delightful solutions across enterprise and consumer domains.
-          <strong>Currently reimagining gaming on TV at Google.</strong>
-        </p>
+        <div class="editorial-left" style="grid-column: span 5; text-align: right;">
+          <h2 class="editorial-h2">Curiosity as a service.</h2>
+          <p class="editorial-body" style="margin-top: 12px; max-width: 460px; margin-left: auto;">
+            They say curiosity killed the cat, but it also shapes everything worth building.
+          </p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 4. PAST EXPERIENCE — GOOGLE (2-COL) + RIPPLING, ATLASSIAN, OLX, TRIDENT -->
+  <!-- 4. PAST EXPERIENCE | GOOGLE (2-COL) + RIPPLING, ATLASSIAN, OLX, TRIDENT -->
   <section class="companies-wrap" aria-label="Past Experience">
     <div class="wrap">
-      <div class="sub-label">Past Experience</div>
-      <div class="companies-ledger figma-frame" data-figma-name="❖ Past Experience">
+      <div class="figma-comp-tag">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M8 0.8L10.9 3.7L8 6.6L5.1 3.7L8 0.8ZM12.3 5.1L15.2 8L12.3 10.9L9.4 8L12.3 5.1ZM8 9.4L10.9 12.3L8 15.2L5.1 12.3L8 9.4ZM3.7 5.1L6.6 8L3.7 10.9L0.8 8L3.7 5.1Z"/>
+        </svg>
+        <span>Experience</span>
+      </div>
+      <div class="companies-ledger figma-frame">
         <span class="figma-node tl"></span><span class="figma-node tr"></span>
         <span class="figma-node bl"></span><span class="figma-node br"></span>
         <a class="company-cell span-2" href="https://www.google.com/" target="_blank" rel="noopener">
@@ -979,28 +1024,28 @@
 
         <a class="company-cell" href="https://www.rippling.com/" target="_blank" rel="noopener">
           <div class="company-logo-box">
-            <img src="/assets/logos/rippling-real.png" alt="Rippling" style="height:36px;border-radius:4px;">
+            <img src="/assets/logos/rippling-desktop.svg" alt="Rippling" style="height:34px;max-width:170px;">
           </div>
           <span class="company-year">2026</span>
         </a>
 
         <a class="company-cell" href="https://www.atlassian.com/" target="_blank" rel="noopener">
           <div class="company-logo-box">
-            <img src="/assets/logos/atlassian-real.png" alt="Atlassian" style="height:40px;max-width:175px;">
+            <img src="/assets/logos/atlassian-desktop.svg" alt="Atlassian" style="height:30px;max-width:175px;">
           </div>
           <span class="company-year">2022–2026</span>
         </a>
 
         <a class="company-cell" href="https://www.olxgroup.com/" target="_blank" rel="noopener">
           <div class="company-logo-box">
-            <img src="/assets/framerusercontent.com/images/WI7dQDE4UNLtY3Ul7uY2RYYwlk.png" alt="OLX Group" style="height:38px;">
+            <img src="/assets/logos/olx.svg" alt="OLX Group" style="height:36px;">
           </div>
           <span class="company-year">2021</span>
         </a>
 
         <a class="company-cell" href="https://www.tridentindia.com/" target="_blank" rel="noopener">
           <div class="company-logo-box">
-            <img src="/assets/logos/trident-official.svg" alt="Trident Group" style="height:44px;">
+            <img src="/assets/logos/trident-official.svg" alt="Trident Group" style="height:36px;">
           </div>
           <span class="company-year">2019–2020</span>
         </a>
@@ -1016,58 +1061,67 @@
         <a class="section-more-link" href="/work/">View all work →</a>
       </div>
 
-      <div class="work-grid figma-frame" data-figma-name="❖ Selected Work">
+      <div class="work-grid figma-frame">
         <span class="figma-node tl"></span><span class="figma-node tr"></span>
         <span class="figma-node bl"></span><span class="figma-node br"></span>
-        <article class="work-cell span-12-horiz" data-project="opsgenie">
-          <div class="wc-media ratio-4-3 ratio-fit">
-            <img src="/assets/framerusercontent.com/images/HVKOeeI8sZ0okOWCvz3h7neC80I.png" alt="Opsgenie Migration">
-            <div class="hover-evidence">
-              <div class="he-item"><strong>Role &amp; Timeline</strong><span>Lead Product Designer · 8 Months</span></div>
-              <div class="he-item"><strong>Scope</strong><span>65+ stakeholders · 4 Continents</span></div>
-              <div class="he-item"><strong>Teams</strong><span>18 Eng · 9 PM · 9 Exec · 6 Commerce · 4 Legal</span></div>
-              <div class="he-item"><strong>Evidence</strong><span>Self-serve migration &amp; validation research</span></div>
-            </div>
+        <!-- 1. Full-Width Horizontal Hero Card: Monitoring Command Center -->
+        <article class="work-cell span-12-horiz" data-project="monitoring">
+          <div class="wc-media ratio-16-10 ratio-fit">
+            <img src="/assets/monitoring-command-center.png" alt="Monitoring Command Center">
           </div>
 
           <div class="wc-horiz-body">
             <div>
               <div class="wc-top">
-                <span>ATLASSIAN · OPSGENIE → JSM · 2024</span>
+                <span>ATLASSIAN · 2026</span>
                 <span class="wc-tag">UNDER NDA</span>
               </div>
-              <h3 class="wc-title" style="font-size: clamp(32px, 3.2vw, 46px);">Migrating 1 million customers &amp; 8 million users of Opsgenie</h3>
+              <h3 class="wc-title" style="font-size: clamp(32px, 3.2vw, 46px);">Monitoring Command Center</h3>
               <p class="wc-desc" style="font-size: 15px; margin-top: 12px;">
-                Architected self-serve migration flows from Opsgenie into Jira Service Management without disrupting mission-critical on-call alerting across four continents.
+                A novel, centralized space unifying alerts and real-time monitoring across IT services, reimagining the maintenance phase of the software development lifecycle.
               </p>
             </div>
             <div class="wc-foot">
               <div class="wc-metrics">
-                <div><div class="m-val">-65%</div><div class="m-lbl">Support Tickets</div></div>
-                <div><div class="m-val">$80M</div><div class="m-lbl">Projected Revenue</div></div>
-                <div><div class="m-val">8M</div><div class="m-lbl">Users Migrated</div></div>
+                <div><div class="m-val">1 Hub</div><div class="m-lbl">Unified Alerts &amp; Services</div></div>
+                <div><div class="m-val">0→1</div><div class="m-lbl">Novel Concept</div></div>
               </div>
-              <span class="wc-arrow">Inspect →</span>
             </div>
           </div>
         </article>
 
-        <!-- 2. Bottom Left: Jira iOS Widgets -->
+        <!-- 2. Bottom Left: Opsgenie Migration -->
+        <article class="work-cell" data-project="opsgenie">
+          <div>
+            <div class="wc-top">
+              <span>ATLASSIAN · 2025</span>
+              <span class="wc-tag">UNDER NDA</span>
+            </div>
+            <div class="wc-media ratio-16-10 ratio-fit">
+              <img src="/assets/framerusercontent.com/images/HVKOeeI8sZ0okOWCvz3h7neC80I.png" alt="Opsgenie Migration">
+            </div>
+            <h3 class="wc-title">Migrating 1 million customers &amp; 8 million users of Opsgenie</h3>
+          </div>
+          <div class="wc-foot">
+            <div class="wc-metrics">
+              <div><div class="m-val">-65%</div><div class="m-lbl">Support Tickets</div></div>
+              <div><div class="m-val">$80M</div><div class="m-lbl">Projected Revenue</div></div>
+              <div><div class="m-val">8M</div><div class="m-lbl">Users</div></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Bottom Right: Jira iOS Widgets -->
         <article class="work-cell" data-project="widgets">
           <div>
             <div class="wc-top">
-              <span>ATLASSIAN · JIRA IOS · 2023</span>
+              <span>ATLASSIAN · 2024</span>
               <span class="wc-tag live">PUBLIC</span>
             </div>
-            <div class="wc-media ratio-144 ratio-fit">
+            <div class="wc-media ratio-16-10 ratio-fit">
               <img src="/assets/framerusercontent.com/images/DcwOEJuhnScTtHKSVZZuGd0P9k.png" alt="Jira iOS Widgets">
-              <div class="hover-evidence">
-                <div class="he-item"><strong>Contribution</strong><span>End-to-end UX · Micro-interactions</span></div>
-                <div class="he-item"><strong>Surfaces</strong><span>Small · Medium · Large iOS Widgets</span></div>
-              </div>
             </div>
             <h3 class="wc-title">Goodbye screen fatigue, hi Jira widgets!</h3>
-            <p class="wc-desc">Glanceable iOS home-screen widgets helping on-call engineers triage critical alerts with less anxiety.</p>
           </div>
           <div class="wc-foot">
             <div class="wc-metrics">
@@ -1075,106 +1129,68 @@
               <div><div class="m-val">+32%</div><div class="m-lbl">MRR Lift</div></div>
               <div><div class="m-val">+14%</div><div class="m-lbl">CSAT</div></div>
             </div>
-            <span class="wc-arrow">Read →</span>
-          </div>
-        </article>
-
-        <!-- 3. Bottom Right: IT Ops Onboarding -->
-        <article class="work-cell" data-project="onboarding">
-          <div>
-            <div class="wc-top">
-              <span>ATLASSIAN · JSM · 2023</span>
-              <span class="wc-tag">UNDER NDA</span>
-            </div>
-            <div class="wc-media ratio-contain">
-              <img src="/assets/framerusercontent.com/images/BZUjtWOLRkGtUhDb8PpUSf9AbyU.png" alt="IT Operations Onboarding">
-              <div class="hover-evidence">
-                <div class="he-item"><strong>Role &amp; Timeline</strong><span>Lead Designer · 6 Months</span></div>
-                <div class="he-item"><strong>Research</strong><span>20+ participant discovery sessions</span></div>
-              </div>
-            </div>
-            <h3 class="wc-title">Increasing discovery &amp; adoption of IT Operations</h3>
-            <p class="wc-desc">Turned buried enterprise ITSM capabilities into high-intent guided onboarding funnels across a 12-person PM &amp; Eng squad.</p>
-          </div>
-          <div class="wc-foot">
-            <div class="wc-metrics">
-              <div><div class="m-val">+80%</div><div class="m-lbl">Discovery</div></div>
-              <div><div class="m-val">-45%</div><div class="m-lbl">Config Time</div></div>
-            </div>
-            <span class="wc-arrow">Inspect →</span>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- 6. PLAY (2 Items Side-by-Side: LookAway + Mura Typeface) -->
+  <!-- 6. PLAY (2 Items Side-by-Side: LookAway + Deadly Sans) -->
   <section class="showcase-section" id="play" style="padding-top: clamp(44px, 5.5vw, 72px);">
     <div class="wrap">
       <div class="showcase-header">
         <h2 class="showcase-title">Play</h2>
-        <a class="section-more-link" href="/play/">Explore Play →</a>
       </div>
 
-      <div class="work-grid figma-frame" data-figma-name="❖ Play">
+      <div class="work-grid figma-frame">
         <span class="figma-node tl"></span><span class="figma-node tr"></span>
         <span class="figma-node bl"></span><span class="figma-node br"></span>
         <!-- 1. LookAway -->
         <article class="work-cell" data-project="lookaway">
           <div>
             <div class="wc-top">
-              <span>NATIVE MACOS · SWIFTUI · OPEN SOURCE</span>
-              <span class="wc-tag live">SHIPPED APP</span>
+              <span>Native macOS app</span>
+              <span class="wc-tag live">Available for free</span>
             </div>
-            <div class="wc-media ratio-224 ratio-fit">
-              <img src="/assets/lookaway/hero-banner.png" alt="LookAway macOS App">
-              <div class="hover-evidence">
-                <div class="he-item"><strong>Stack</strong><span>Native Swift &amp; SwiftUI (Zero Electron)</span></div>
-                <div class="he-item"><strong>Craft</strong><span>Liquid Glass notch pill · 220 Hz blink cue</span></div>
-              </div>
+            <div class="wc-media ratio-16-10 ratio-fit">
+              <img src="/assets/lookaway/AppIcon.png" alt="LookAway MacOS App">
             </div>
-            <h3 class="wc-title">LookAway — Rest your eyes, effortlessly</h3>
-            <p class="wc-desc">A featherlight Liquid Glass capsule that unfolds below your MacBook notch every 20 minutes to pace 20 full blinks.</p>
+            <h3 class="wc-title">LookAway: Rest your eyes, effortlessly</h3>
+            <p class="wc-desc">Every day we tend to use screens but we forget to blink, causing real harm to our eyes. This is a clinically proven reminder every 20 blinks.</p>
           </div>
           <div class="wc-foot">
             <div class="wc-metrics">
-              <div><div class="m-val">177KB</div><div class="m-lbl">Native Binary</div></div>
-              <div><div class="m-val">0%</div><div class="m-lbl">Idle GPU</div></div>
+              <div><div class="m-val">Free</div><div class="m-lbl">Download</div></div>
+              <div><div class="m-val">20 blinks</div><div class="m-lbl">Clinically Proven</div></div>
             </div>
-            <span class="wc-arrow">Explore →</span>
           </div>
         </article>
 
-        <!-- 2. Mura Typeface -->
+        <!-- 2. Deadly Sans -->
         <article class="work-cell" data-project="typefaces">
           <div>
             <div class="wc-top">
-              <span>ORIGINAL TYPEFACE · DISPLAY</span>
-              <span class="wc-tag live">BEHANCE</span>
+              <span>Display Typeface</span>
+              <span class="wc-tag live">Available for free</span>
             </div>
-            <div class="wc-media media-typo" style="aspect-ratio: 224 / 100;">
-              <span style="font-family:'Instrument Serif',serif;font-style:italic;font-size:66px;line-height:0.95;color:var(--accent-amber);">Mura Typeface</span>
-              <span style="font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);">Custom Display Geometry &amp; Craft</span>
-              <div class="hover-evidence">
-                <div class="he-item"><strong>Typeface</strong><span>Mura Display · Full Character Set</span></div>
-                <div class="he-item"><strong>Roots</strong><span>Hand-crafted glyph geometry</span></div>
-              </div>
+            <div class="wc-media ratio-16-10 ratio-fit">
+              <img src="/assets/deadly-sins.png" alt="Deadly Sins Display Typeface">
             </div>
-            <h3 class="wc-title">Mura — Custom Display Typeface</h3>
-            <p class="wc-desc">An original display typeface crafted to translate heritage craft and community into a sharp, contemporary visual identity.</p>
+            <h3 class="wc-title">Deadly Sins</h3>
+            <p class="wc-desc">An experimental geometric display typeface exploring sharp vertical rhythm and bold negative space. Designed from first principles for high-impact headlines.</p>
           </div>
           <div class="wc-foot">
             <div class="wc-metrics">
-              <div><div class="m-val">Aa</div><div class="m-lbl">Custom Font</div></div>
+              <div><div class="m-val">Free</div><div class="m-lbl">Download</div></div>
+              <div><div class="m-val">Display</div><div class="m-lbl">Custom Letterforms</div></div>
             </div>
-            <span class="wc-arrow">View →</span>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- 6. CLEAN FOOTER ("Don't be shy, come say hi." — NO phone, NO Colophon) -->
+  <!-- 6. CLEAN FOOTER ("Don't be shy, come say hi." | NO phone, NO Colophon) -->
   <footer>
     <div class="wrap">
       <div class="footer-grid">
@@ -1183,7 +1199,9 @@
           <a class="footer-email" href="mailto:uxd.siddharth@gmail.com">uxd.siddharth@gmail.com ↗</a>
         </div>
 
-        <div class="footer-icon-grid" aria-label="Social links">
+        <div class="footer-icon-grid figma-frame" aria-label="Social links">
+          <span class="figma-node tl"></span><span class="figma-node tr"></span>
+          <span class="figma-node bl"></span><span class="figma-node br"></span>
           <a href="https://www.linkedin.com/in/itsursid/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z"/></svg>
           </a>
@@ -1221,11 +1239,15 @@
   </div>
 
   <script>
-    // 1. Fit "SIDDHARTH KUMAR" exact end-to-end (extreme left to extreme right)
+    // 1. Fit "SidDhaRth KumAr" exact end-to-end (1 line desktop, 2 lines mobile <= 640px)
     const mastheadName = document.getElementById("mastheadName");
     function fitMasthead() {
       const parent = mastheadName.parentElement;
       if (!parent) return;
+      if (window.innerWidth <= 640) {
+        mastheadName.style.fontSize = "clamp(58px, 21vw, 112px)";
+        return;
+      }
       mastheadName.style.fontSize = "120px";
       const avail = parent.clientWidth - 2;
       const ratio = avail / mastheadName.scrollWidth;
@@ -1274,6 +1296,22 @@
 
     // 4. Case Study Reader Modal with Deep Evidence
     const PROJECTS = {
+      monitoring: {
+        kicker: "ATLASSIAN · 2025 · UNDER NDA",
+        title: "Monitoring Command Center",
+        img: "/assets/monitoring-command-center.png",
+        desc: "A novel, centralized space unifying alerts and real-time monitoring across IT services, reimagining the maintenance phase of the software development lifecycle.",
+        evidence: [
+          { k: "Scope", v: "Centralized IT Service Alerting & Monitoring" },
+          { k: "Type", v: "0→1 Novel Concept · Enterprise SaaS" }
+        ],
+        stats: [
+          { val: "1 Hub", lbl: "Unified Alerts & Services" },
+          { val: "0→1", lbl: "Novel Concept" }
+        ],
+        href: "https://siddharthkumar.pages.dev/work/",
+        cta: "View in Work Archive ↗"
+      },
       opsgenie: {
         kicker: "ATLASSIAN · OPSGENIE → JSM · 2024 · UNDER NDA",
         title: "Migrating 1 million customers & 8 million users of Opsgenie",
@@ -1312,11 +1350,11 @@
       },
       lookaway: {
         kicker: "NATIVE MACOS · SWIFT & SWIFTUI · OPEN SOURCE",
-        title: "LookAway — Rest your eyes, effortlessly",
+        title: "LookAway | Rest your eyes, effortlessly",
         img: "/assets/lookaway/hero-banner.png",
-        desc: "A 177 KB native Apple Silicon Liquid Glass capsule that unfolds below your MacBook notch every 20 minutes—giving you 5 seconds to breathe and pacing 20 full blinks with a 220 Hz cue.",
+        desc: "A 177 KB native Apple Silicon Liquid Glass capsule that unfolds below your MacBook notch every 20 minutes, giving you 5 seconds to breathe and pacing 20 full blinks with a 220 Hz cue.",
         evidence: [
-          { k: "Architecture", v: "100% Native Swift & SwiftUI — zero Electron bloat" },
+          { k: "Architecture", v: "100% Native Swift & SwiftUI | zero Electron bloat" },
           { k: "Privacy & Battery", v: "Zero idle GPU/audio · 100% offline · sleep/wake aware" }
         ],
         stats: [
@@ -1361,7 +1399,7 @@
         kicker: "OLX GROUP · SPECULATIVE AI · 2022 · PUBLIC",
         title: "How might car selling look in an AI-driven future?",
         img: "/assets/framerusercontent.com/images/KobvkIqCQiq8uH51pH11NYGu5RE.png",
-        desc: "Explored speculative user journeys for future car buyers and sellers in an AI-driven world over 6 months, pitching vision-led concepts to leadership—with one concept adapted into production.",
+        desc: "Explored speculative user journeys for future car buyers and sellers in an AI-driven world over 6 months, pitching vision-led concepts to leadership, with one concept adapted into production.",
         evidence: [
           { k: "Timeline", v: "6-month vision-led speculative project" },
           { k: "Outcome", v: "Pitched to leadership · 1 concept shipped" }
