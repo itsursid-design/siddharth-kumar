@@ -296,7 +296,7 @@
       margin-top: 3px;
     }
 
-    /* Calligraphy Gallery inside 2px Figma Component Frame */
+    /* Dynamic 2-Row Calligraphy Marquee (borderless, alternating directions) */
     .calligraphy-wrap {
       margin-top: clamp(44px, 5vw, 68px);
     }
@@ -326,36 +326,51 @@
       border-bottom: 2px solid var(--figma-blue);
       padding-bottom: 2px;
     }
-    .calligraphy-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      border-top: 2px solid var(--grid-line);
-      border-left: 2px solid var(--grid-line);
-      background: var(--bg-paper);
+    .callig-marquee-wrap {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
     }
-    @media (max-width: 960px) { .calligraphy-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    @media (max-width: 600px) { .calligraphy-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @keyframes callig-scroll {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    .callig-track {
+      display: flex;
+      gap: 4px;
+      width: max-content;
+      animation: callig-scroll 42s linear infinite;
+      will-change: transform;
+    }
+    .callig-track.row-2 {
+      animation-duration: 48s;
+      animation-direction: reverse;
+    }
+    .callig-track:hover { animation-play-state: paused; }
     .callig-cell {
       position: relative;
+      flex: 0 0 clamp(210px, 20vw, 290px);
       aspect-ratio: 1 / 1;
-      border-right: 2px solid var(--grid-line);
-      border-bottom: 2px solid var(--grid-line);
+      border: none;
+      border-radius: 0;
       overflow: hidden;
       background: var(--bg-deep);
-      transition: box-shadow 0.2s ease;
+      transition: transform 0.35s var(--ease);
     }
     .callig-cell img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.5s var(--ease);
+      transition: transform 0.45s var(--ease);
     }
     .callig-cell:hover {
-      box-shadow: inset 0 0 0 2px var(--figma-blue);
       z-index: 4;
     }
-    .callig-cell:hover img { transform: scale(1.04); }
+    .callig-cell:hover img { transform: scale(1.05); }
 
     /* Footer matching Homepage */
     footer {
@@ -537,27 +552,15 @@
         </a>
       </div>
 
-      <!-- Calligraphy Archive -->
+      <!-- Dynamic Calligraphy Marquee -->
       <section class="calligraphy-wrap" id="calligraphySection" aria-label="Calligraphy">
         <div class="subsec-head">
           <h2>Calligraphy</h2>
           <a href="https://www.instagram.com/itsursid" target="_blank" rel="noopener">More on Instagram ↗</a>
         </div>
-        <div class="calligraphy-grid figma-frame">
-          <span class="figma-node tl"></span><span class="figma-node tr"></span>
-          <span class="figma-node bl"></span><span class="figma-node br"></span>
-          <a class="callig-cell" href="https://www.instagram.com/itsursid" target="_blank" rel="noopener"><img src="/assets/framerusercontent.com/images/uGB1jUnl9vJZVke71ENVkg2OjQ.png" alt="Calligraphy piece 1" loading="lazy"></a>
-          <a class="callig-cell" href="https://www.instagram.com/itsursid" target="_blank" rel="noopener"><img src="/assets/framerusercontent.com/images/5TaJuq0U5Xip4PtKkL2r54QaATw.png" alt="Calligraphy piece 2" loading="lazy"></a>
-          <a class="callig-cell" href="https://www.instagram.com/itsursid" target="_blank" rel="noopener"><img src="/assets/framerusercontent.com/images/mUSp0CoW6oeVt9U7PSkZWIipdZo.png" alt="Calligraphy piece 3" loading="lazy"></a>
-          <a class="callig-cell" href="https://www.instagram.com/itsursid" target="_blank" rel="noopener"><img src="/assets/framerusercontent.com/images/loDCJm7xVbU3wdoVL4yFLvCrqlI.png" alt="Calligraphy piece 4" loading="lazy"></a>
-          <a class="callig-cell" href="https://www.instagram.com/itsursid" target="_blank" rel="noopener"><img src="/assets/framerusercontent.com/images/N3AcjkGQ8q0tGicbXdTZakNIjwk.png" alt="Calligraphy piece 5" loading="lazy"></a>
-          <a class="callig-cell" href="https://www.instagram.com/itsursid" target="_blank" rel="noopener"><img src="/assets/framerusercontent.com/images/PmNs2BHWvfEq9bKFlPzBm8Dd7oQ.png" alt="Calligraphy piece 6" loading="lazy"></a>
-          <a class="callig-cell" href="https://www.instagram.com/itsursid" target="_blank" rel="noopener"><img src="/assets/framerusercontent.com/images/crxIYYZJTmTfL7LmIc0VCvn5ku4.png" alt="Calligraphy piece 7" loading="lazy"></a>
-          <a class="callig-cell" href="https://www.instagram.com/itsursid" target="_blank" rel="noopener"><img src="/assets/framerusercontent.com/images/V3R3sCR3VRzC2bJAz4GAwmAr4.png" alt="Calligraphy piece 8" loading="lazy"></a>
-          <a class="callig-cell" href="https://www.instagram.com/itsursid" target="_blank" rel="noopener"><img src="/assets/framerusercontent.com/images/1mPHLBT5DoHKq63y2NTQg0u1DKo.png" alt="Calligraphy piece 9" loading="lazy"></a>
-          <a class="callig-cell" href="https://www.instagram.com/itsursid" target="_blank" rel="noopener"><img src="/assets/framerusercontent.com/images/xrZKUsVLjHESv9oaGtBH9HWmE.png" alt="Calligraphy piece 10" loading="lazy"></a>
-          <a class="callig-cell" href="https://www.instagram.com/itsursid" target="_blank" rel="noopener"><img src="/assets/framerusercontent.com/images/4at4dGPBu8QtEjPO3i3bSgZ1m9Y.png" alt="Calligraphy piece 11" loading="lazy"></a>
-          <a class="callig-cell" href="https://www.instagram.com/itsursid" target="_blank" rel="noopener"><img src="/assets/framerusercontent.com/images/PJQqQsLoTW8sSkXxqKxfwaJ5bY.png" alt="Calligraphy piece 12" loading="lazy"></a>
+        <div class="callig-marquee-wrap">
+          <div class="callig-track row-1" id="calligTrack1"></div>
+          <div class="callig-track row-2" id="calligTrack2"></div>
         </div>
       </section>
     </div>
@@ -600,6 +603,44 @@
   </footer>
 
   <script>
+    const calligRows = [
+      {
+        id: "calligTrack1",
+        items: [
+          "/assets/framerusercontent.com/images/uGB1jUnl9vJZVke71ENVkg2OjQ.png",
+          "/assets/framerusercontent.com/images/5TaJuq0U5Xip4PtKkL2r54QaATw.png",
+          "/assets/framerusercontent.com/images/mUSp0CoW6oeVt9U7PSkZWIipdZo.png",
+          "/assets/framerusercontent.com/images/loDCJm7xVbU3wdoVL4yFLvCrqlI.png",
+          "/assets/framerusercontent.com/images/N3AcjkGQ8q0tGicbXdTZakNIjwk.png",
+          "/assets/framerusercontent.com/images/PmNs2BHWvfEq9bKFlPzBm8Dd7oQ.png"
+        ]
+      },
+      {
+        id: "calligTrack2",
+        items: [
+          "/assets/framerusercontent.com/images/crxIYYZJTmTfL7LmIc0VCvn5ku4.png",
+          "/assets/framerusercontent.com/images/V3R3sCR3VRzC2bJAz4GAwmAr4.png",
+          "/assets/framerusercontent.com/images/1mPHLBT5DoHKq63y2NTQg0u1DKo.png",
+          "/assets/framerusercontent.com/images/xrZKUsVLjHESv9oaGtBH9HWmE.png",
+          "/assets/framerusercontent.com/images/4at4dGPBu8QtEjPO3i3bSgZ1m9Y.png",
+          "/assets/framerusercontent.com/images/PJQqQsLoTW8sSkXxqKxfwaJ5bY.png"
+        ]
+      }
+    ];
+    calligRows.forEach(({ id, items }) => {
+      const track = document.getElementById(id);
+      if (!track) return;
+      [...items, ...items].forEach((src, i) => {
+        const a = document.createElement("a");
+        a.className = "callig-cell";
+        a.href = "https://www.instagram.com/itsursid";
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.innerHTML = `<img src="${src}" alt="Calligraphy piece ${i + 1}" loading="lazy" decoding="async">`;
+        track.appendChild(a);
+      });
+    });
+
     const btns = document.querySelectorAll(".tab-btn");
     const cards = document.querySelectorAll(".card");
     const playGrid = document.getElementById("playGrid");
