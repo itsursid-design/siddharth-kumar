@@ -834,6 +834,25 @@
       .top-nav { gap: 18px !important; }
       .top-nav a { font-size: 11px !important; letter-spacing: 0.08em !important; }
     }
+
+    /* Mobile-only 2x2 symmetrical meta-strip + full-width buttons (matching LookAway) */
+    @media (max-width: 680px) {
+      .meta-strip {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+      }
+      .meta-item {
+        padding: 8px 10px;
+        text-align: center;
+        white-space: normal;
+      }
+      .install-pane { min-width: 0; max-width: 100%; overflow-wrap: break-word; }
+    }
+    @media (max-width: 520px) {
+      .head-actions, .cta-row { width: 100%; }
+      .head-actions .figma-btn, .cta-row .figma-btn { flex: 1 1 100%; white-space: normal; text-align: center; }
+    }
   </style>
 </head>
 <body>

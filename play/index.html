@@ -547,6 +547,30 @@
       .top-nav { gap: 18px !important; }
       .top-nav a { font-size: 11px !important; letter-spacing: 0.08em !important; }
     }
+
+    /* Mobile-only generous top breathing room */
+    @media (max-width: 640px) {
+      .page-head {
+        padding: 96px 0 64px;
+      }
+      .page-head h1 {
+        font-size: 64px;
+        line-height: 0.96;
+        margin-bottom: 18px;
+      }
+      .page-head p {
+        font-size: 16.5px;
+        line-height: 1.62;
+      }
+      .work-section,
+      .play-section {
+        padding-top: 16px;
+      }
+      .tab-bar {
+        gap: 10px;
+        margin-bottom: 28px;
+      }
+    }
   </style>
 </head>
 <body>
