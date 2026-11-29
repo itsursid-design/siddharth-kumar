@@ -390,45 +390,111 @@
       white-space: nowrap;
     }
 
-    /* Reading Shelf (6-Card Grid) */
-    .books-grid {
+    /* Reading Shelf (3-Book Cover Grid) & What Am I Watching (3-Logo Grid) */
+    .books-grid,
+    .watch-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       border-top: 2px solid var(--grid-line);
       border-left: 2px solid var(--grid-line);
       background: var(--bg-paper);
     }
-    @media (max-width: 820px) { .books-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 520px) { .books-grid { grid-template-columns: 1fr; } }
-    .book-cell {
-      padding: 20px 22px;
+    @media (max-width: 760px) {
+      .books-grid,
+      .watch-grid { grid-template-columns: 1fr; }
+    }
+    .book-cell,
+    .watch-cell {
+      display: flex;
+      flex-direction: column;
       border-right: 2px solid var(--grid-line);
       border-bottom: 2px solid var(--grid-line);
       transition: background 0.2s ease, box-shadow 0.2s ease;
     }
-    .book-cell:hover {
+    .book-cell:hover,
+    .watch-cell:hover {
       background: var(--bg-hover);
       box-shadow: inset 0 0 0 2px var(--figma-blue);
       position: relative;
       z-index: 4;
     }
-    .book-num {
+    .book-cover-stage {
+      background: #f1f1ee;
+      padding: clamp(26px, 3vw, 38px) 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 290px;
+      border-bottom: 1.5px solid var(--rule);
+      overflow: hidden;
+    }
+    .book-cover-img {
+      height: 226px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      display: block;
+      border-radius: 2px 4px 4px 2px;
+      box-shadow: 0 14px 28px rgba(17, 17, 19, 0.16), 0 2px 6px rgba(17, 17, 19, 0.08);
+      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+    }
+    .book-cell:hover .book-cover-img {
+      transform: translateY(-6px) rotate(-1deg);
+      box-shadow: 0 22px 36px rgba(17, 17, 19, 0.22), 0 4px 10px rgba(17, 17, 19, 0.1);
+    }
+    .book-meta,
+    .watch-meta {
+      padding: 20px 22px 22px;
+    }
+    .book-num,
+    .watch-num {
       font-size: 10px;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--dim);
       margin-bottom: 6px;
     }
-    .book-title {
+    .book-title,
+    .watch-title {
       font-family: "Instrument Serif", Georgia, serif;
-      font-size: 24px;
-      line-height: 1.15;
+      font-size: 26px;
+      line-height: 1.12;
       color: var(--ink-pure);
     }
-    .book-author {
-      font-size: 12.5px;
+    .book-author,
+    .watch-sub {
+      font-size: 13px;
       color: var(--muted);
       margin-top: 4px;
+    }
+    .watch-logo-stage {
+      background: #ffffff;
+      padding: 28px 32px;
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1.5px solid var(--rule);
+    }
+    .watch-logo-img {
+      width: auto;
+      height: auto;
+      max-width: 82%;
+      max-height: 84px;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.3s var(--ease);
+    }
+    .watch-logo-img.logo-office { width: 215px; max-width: 82%; height: auto; max-height: 46px; }
+    .watch-logo-img.logo-simpsons { width: 204px; max-width: 82%; height: auto; max-height: 112px; }
+    .watch-logo-img.logo-f1 { width: 168px; max-width: 76%; height: auto; max-height: 46px; }
+    .watch-cell:hover .watch-logo-img {
+      transform: scale(1.05);
+    }
+    @media (max-width: 760px) {
+      .book-cover-stage { min-height: 256px; padding: 24px 20px; }
+      .book-cover-img { height: 210px; }
+      .watch-logo-stage { height: 150px; padding: 24px; }
     }
 
     /* Life Outside Work 3-Row Borderless Photo Marquee */
@@ -951,12 +1017,83 @@
       <div class="books-grid figma-frame">
         <span class="figma-node tl"></span><span class="figma-node tr"></span>
         <span class="figma-node bl"></span><span class="figma-node br"></span>
-        <div class="book-cell"><div class="book-num">01</div><div class="book-title">Unreasonable Hospitality</div><div class="book-author">Will Guidara</div></div>
-        <div class="book-cell"><div class="book-num">02</div><div class="book-title">Storytelling in Design</div><div class="book-author">Anna Dahlström</div></div>
-        <div class="book-cell"><div class="book-num">03</div><div class="book-title">Speculative Everything</div><div class="book-author">Anthony Dunne &amp; Fiona Raby</div></div>
-        <div class="book-cell"><div class="book-num">04</div><div class="book-title">Surveillance Capitalism</div><div class="book-author">Shoshana Zuboff</div></div>
-        <div class="book-cell"><div class="book-num">05</div><div class="book-title">The Essential Rumi</div><div class="book-author">Coleman Barks</div></div>
-        <div class="book-cell"><div class="book-num">06</div><div class="book-title">Masala Lab</div><div class="book-author">Krish Ashok</div></div>
+
+        <div class="book-cell">
+          <div class="book-cover-stage">
+            <img class="book-cover-img" src="/assets/about/book-storytelling-in-design.jpg" alt="Storytelling in Design book cover" loading="lazy" decoding="async">
+          </div>
+          <div class="book-meta">
+            <div class="book-num">01</div>
+            <div class="book-title">Storytelling in Design</div>
+            <div class="book-author">Anna Dahlström</div>
+          </div>
+        </div>
+
+        <div class="book-cell">
+          <div class="book-cover-stage">
+            <img class="book-cover-img" src="/assets/about/book-speculative-everything.jpg" alt="Speculative Everything book cover" loading="lazy" decoding="async">
+          </div>
+          <div class="book-meta">
+            <div class="book-num">02</div>
+            <div class="book-title">Speculative Everything</div>
+            <div class="book-author">Anthony Dunne &amp; Fiona Raby</div>
+          </div>
+        </div>
+
+        <div class="book-cell">
+          <div class="book-cover-stage">
+            <img class="book-cover-img" src="/assets/about/book-essential-rumi.jpg" alt="The Essential Rumi book cover" loading="lazy" decoding="async">
+          </div>
+          <div class="book-meta">
+            <div class="book-num">03</div>
+            <div class="book-title">The Essential Rumi</div>
+            <div class="book-author">Coleman Barks</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. WHAT AM I WATCHING? -->
+  <section class="section">
+    <div class="wrap">
+      <h2 class="sec-title">What am I watching?</h2>
+      <div class="watch-grid figma-frame">
+        <span class="figma-node tl"></span><span class="figma-node tr"></span>
+        <span class="figma-node bl"></span><span class="figma-node br"></span>
+
+        <div class="watch-cell">
+          <div class="watch-logo-stage">
+            <img class="watch-logo-img logo-office" src="/assets/about/logo-the-office.svg" alt="The Office logo" loading="lazy" decoding="async">
+          </div>
+          <div class="watch-meta">
+            <div class="watch-num">01</div>
+            <div class="watch-title">The Office</div>
+            <div class="watch-sub">Comedy · Comfort Rewatch</div>
+          </div>
+        </div>
+
+        <div class="watch-cell">
+          <div class="watch-logo-stage">
+            <img class="watch-logo-img logo-simpsons" src="/assets/about/logo-the-simpsons.svg" alt="The Simpsons logo" loading="lazy" decoding="async">
+          </div>
+          <div class="watch-meta">
+            <div class="watch-num">02</div>
+            <div class="watch-title">The Simpsons</div>
+            <div class="watch-sub">Animated Sitcom · Classic</div>
+          </div>
+        </div>
+
+        <div class="watch-cell">
+          <div class="watch-logo-stage">
+            <img class="watch-logo-img logo-f1" src="/assets/about/logo-f1.svg" alt="Formula 1 logo" loading="lazy" decoding="async">
+          </div>
+          <div class="watch-meta">
+            <div class="watch-num">03</div>
+            <div class="watch-title">Formula 1</div>
+            <div class="watch-sub">Motorsport · Race Weekends</div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
