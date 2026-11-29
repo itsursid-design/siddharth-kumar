@@ -2447,19 +2447,19 @@
         cta: "Read full case study ↗"
       },
       lookaway: {
-        kicker: "NATIVE MACOS · SWIFT & SWIFTUI · OPEN SOURCE",
+        kicker: "NATIVE MACOS · SWIFT & SWIFTUI · OPEN SOURCE · V2.0",
         title: "LookAway | Rest your eyes, effortlessly",
-        img: "/assets/lookaway/hero-banner.png",
-        desc: "A 177 KB native Apple Silicon Liquid Glass capsule that unfolds below your MacBook notch every 20 minutes, giving you 5 seconds to breathe and pacing 20 full blinks with a 220 Hz cue.",
+        img: "/assets/lookaway/v2-style-compact.png",
+        desc: "A featherlight native Apple Silicon Liquid Glass pill with 3 visual styles (Compact Pill, Large Pill, and Expanded Notch) that unfolds below your MacBook notch every 20 minutes, giving you 5 seconds to breathe and pacing 20 full blinks with a 220 Hz cue.",
         evidence: [
-          { k: "Architecture", v: "100% Native Swift & SwiftUI | zero Electron bloat" },
-          { k: "Privacy & Battery", v: "Zero idle GPU/audio · 100% offline · sleep/wake aware" }
+          { k: "Architecture", v: "100% Native Swift & SwiftUI · 3 unified light Liquid Glass styles" },
+          { k: "Privacy & Battery", v: "Zero idle GPU/audio · 100% offline · multi-display & sleep/wake aware" }
         ],
         stats: [
-          { val: "177KB", lbl: "Native Binary" },
+          { val: "v2.0", lbl: "3 Glass Styles" },
           { val: "0%", lbl: "Idle GPU" }
         ],
-        href: "https://siddharthkumar.pages.dev/play/lookaway/",
+        href: "/play/lookaway/",
         cta: "Explore & Download LookAway ↗"
       },
       onboarding: {
@@ -2581,6 +2581,10 @@
         }
         if (el.dataset.project === "deadly") {
           window.location.href = "/play/deadly-sins/";
+          return;
+        }
+        if (el.dataset.project === "widgets") {
+          window.location.href = "/work/jira-widgets/";
           return;
         }
         openReader(el.dataset.project);
