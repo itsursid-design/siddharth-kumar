@@ -435,12 +435,15 @@
       margin-top: 4px;
     }
 
-    /* Life Outside Work Smooth Photo Strip */
+    /* Life Outside Work 3-Row Borderless Photo Marquee */
     .life-strip-wrap {
       overflow: hidden;
-      padding: 20px 0 8px;
-      mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);
+      padding: 16px 0 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
     }
     @keyframes life-marquee {
       0% { transform: translate3d(0, 0, 0); }
@@ -448,22 +451,29 @@
     }
     .life-track {
       display: flex;
-      gap: 12px;
+      gap: 14px;
       width: max-content;
       animation: life-marquee 48s linear infinite;
       will-change: transform;
     }
-    .life-strip-wrap:hover .life-track { animation-play-state: paused; }
+    .life-track.row-2 {
+      animation-duration: 54s;
+      animation-direction: reverse;
+    }
+    .life-track.row-3 {
+      animation-duration: 50s;
+    }
+    .life-track:hover { animation-play-state: paused; }
     .life-photo {
-      flex: 0 0 clamp(220px, 22vw, 310px);
+      flex: 0 0 clamp(210px, 21vw, 300px);
       aspect-ratio: 4 / 3;
-      border-radius: 6px;
+      border-radius: 10px;
       overflow: hidden;
-      border: 2px solid var(--grid-line);
+      border: none;
       background: #ecece9;
       transition: transform 0.3s var(--ease);
     }
-    .life-photo:hover { transform: scale(1.06); z-index: 5; }
+    .life-photo:hover { transform: scale(1.04); z-index: 5; }
     .life-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     /* Footer matching Homepage */
@@ -794,7 +804,9 @@
       <h2 class="sec-title">Life outside work</h2>
     </div>
     <div class="life-strip-wrap">
-      <div class="life-track" id="lifeTrack"></div>
+      <div class="life-track row-1" id="lifeTrack1"></div>
+      <div class="life-track row-2" id="lifeTrack2"></div>
+      <div class="life-track row-3" id="lifeTrack3"></div>
     </div>
   </section>
 
@@ -852,24 +864,55 @@
   </footer>
 
   <script>
-    const photos = [
-      "/assets/framerusercontent.com/images/tYdmKcz5SKKoffjRummAHp150.jpeg",
-      "/assets/framerusercontent.com/images/d7WKGww0aEHJfc3amPOjIsIiQk.jpeg",
-      "/assets/framerusercontent.com/images/wP4u1Abs2Re5tJIov4XbmV2wU8.jpeg",
-      "/assets/framerusercontent.com/images/jdsw0kWTgLmoUfmeqqTudew9ew.jpeg",
-      "/assets/framerusercontent.com/images/lXbcx7DFyi6QgCOZ0Vm791sjQ.jpeg",
-      "/assets/framerusercontent.com/images/XoWtpRyFtIYGgC81WV8gEARoP7Q.jpeg",
-      "/assets/framerusercontent.com/images/wf0St4cjAtpxFx0AcAt5iZ11o.jpeg",
-      "/assets/framerusercontent.com/images/js4jRWb8o2EcJX57nuCw1LXlbY.jpeg",
-      "/assets/framerusercontent.com/images/wpN6W8rqSLhRpnYM8dBKWgD5hQ.jpg",
-      "/assets/framerusercontent.com/images/Anjm3GOwmqcHAr5M5Gi3JXptEBI.jpg"
+    const lifeRows = [
+      {
+        id: "lifeTrack1",
+        photos: [
+          "/assets/framerusercontent.com/images/tYdmKcz5SKKoffjRummAHp150.jpeg",
+          "/assets/framerusercontent.com/images/d7WKGww0aEHJfc3amPOjIsIiQk.jpeg",
+          "/assets/framerusercontent.com/images/wP4u1Abs2Re5tJIov4XbmV2wU8.jpeg",
+          "/assets/framerusercontent.com/images/VcWAgwfX78nrtI1mTqGuvdxfx7U.jpeg",
+          "/assets/framerusercontent.com/images/QS6nVcTkxzUw1KAOoINAH3wrZw.jpeg",
+          "/assets/framerusercontent.com/images/ZH0RCnbEg1H3fje0vrQn3WdA.jpeg",
+          "/assets/framerusercontent.com/images/jdsw0kWTgLmoUfmeqqTudew9ew.jpeg"
+        ]
+      },
+      {
+        id: "lifeTrack2",
+        photos: [
+          "/assets/framerusercontent.com/images/lXbcx7DFyi6QgCOZ0Vm791sjQ.jpeg",
+          "/assets/framerusercontent.com/images/qtj60P24chXwsm2XGPBnk9UuBU.jpeg",
+          "/assets/framerusercontent.com/images/u3R5qG7j12ctmtGFvvD2D9qukS4.jpeg",
+          "/assets/framerusercontent.com/images/daV04AFQnen3gxoVDu6vVhLi7HQ.jpeg",
+          "/assets/framerusercontent.com/images/r4DBFET7BHQo1DwBP7qsMxHQ.png",
+          "/assets/framerusercontent.com/images/XoWtpRyFtIYGgC81WV8gEARoP7Q.jpeg",
+          "/assets/framerusercontent.com/images/wf0St4cjAtpxFx0AcAt5iZ11o.jpeg"
+        ]
+      },
+      {
+        id: "lifeTrack3",
+        photos: [
+          "/assets/framerusercontent.com/images/js4jRWb8o2EcJX57nuCw1LXlbY.jpeg",
+          "/assets/framerusercontent.com/images/dEfR9y09aEXW5NI7QY6276xqOR4.jpeg",
+          "/assets/framerusercontent.com/images/kt2GNM9ZT6bE1rkYVhllvT1Xfg.jpeg",
+          "/assets/framerusercontent.com/images/6uV22qcppSqWoQBReMOayauTnA.jpeg",
+          "/assets/framerusercontent.com/images/zcnuLVRGMWLzjIj2JdcYr2Qb7cI.jpeg",
+          "/assets/framerusercontent.com/images/Oc8IzMFqVytleQti0e1pWwdQ.jpeg",
+          "/assets/framerusercontent.com/images/nN5iyGC7ayxKX2XamuwrcC0OnwY.jpeg",
+          "/assets/framerusercontent.com/images/Ciz3htbG4QohVntmUawh9g35sE.jpeg"
+        ]
+      }
     ];
-    const track = document.getElementById("lifeTrack");
-    [...photos, ...photos].forEach((src) => {
-      const div = document.createElement("div");
-      div.className = "life-photo";
-      div.innerHTML = `<img src="${src}" alt="Life outside work" loading="lazy" decoding="async">`;
-      track.appendChild(div);
+
+    lifeRows.forEach(({ id, photos }) => {
+      const track = document.getElementById(id);
+      if (!track) return;
+      [...photos, ...photos].forEach((src) => {
+        const div = document.createElement("div");
+        div.className = "life-photo";
+        div.innerHTML = `<img src="${src}" alt="Life outside work" loading="lazy" decoding="async">`;
+        track.appendChild(div);
+      });
     });
   </script>
 </body>
