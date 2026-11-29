@@ -2168,7 +2168,13 @@
     }
 
     document.querySelectorAll("[data-project]").forEach(el => {
-      el.addEventListener("click", () => openReader(el.dataset.project));
+      el.addEventListener("click", () => {
+        if (el.dataset.project === "lookaway") {
+          window.location.href = "/play/lookaway/";
+          return;
+        }
+        openReader(el.dataset.project);
+      });
     });
     closeBtn.addEventListener("click", closeReader);
     window.addEventListener("keydown", (e) => { if (e.key === "Escape") closeReader(); });
