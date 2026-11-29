@@ -209,12 +209,21 @@
     }
 
     .masthead-name-shell {
+      position: relative;
       width: 100%;
       overflow: hidden;
       padding-top: var(--space-band);
       padding-bottom: var(--space-band);
       display: flex;
       justify-content: center;
+    }
+    .masthead-fx {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 6;
     }
 
     .masthead-name {
@@ -1191,6 +1200,7 @@
   <header class="masthead" id="top">
     <div class="wrap">
       <div class="masthead-name-shell">
+        <canvas class="masthead-fx" id="mastheadFx" aria-hidden="true"></canvas>
         <h1 class="masthead-name" id="mastheadName">SidDhaRth<br class="masthead-br"> KumAr</h1>
       </div>
 
@@ -1475,15 +1485,21 @@
   </div>
 
   <script>
-    // 1. 120fps GPU-only kinetic flip + smooth grid reflow on "SidDhaRth KumAr" (zero layout thrash)
+    // 1. 120fps GPU-only kinetic morph + magical radiating particles on "SidDhaRth KumAr"
     const mastheadName = document.getElementById("mastheadName");
+    const mastheadFx = document.getElementById("mastheadFx");
+    const fxCtx = mastheadFx ? mastheadFx.getContext("2d") : null;
     const MASTHEAD_WORDS = ["SidDhaRth", "KumAr"];
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const mState = {
       chars: [],          // { el, defEl, altEl, wordIdx, wDef, wAlt, p, target, cx, cy, liveW }
+      particles: [],      // { x, y, vx, vy, size, life, maxLife, color, kind, rot, vrot, r0, r1 }
       availWidth: 0,
       shellWidth: 0,
+      shellHeight: 0,
+      offsetTop: 0,
+      dpr: 1,
       lineHeight: 0,
       spaceWidth: 0,
       isMobile: false,
@@ -1619,6 +1635,132 @@
       }
     }
 
+    function pickFigmaAccent() {
+      return Math.random() < 0.5
+        ? { css: "var(--figma-purple)", hex: "#9747ff", light: "#c084fc" }
+        : { css: "var(--figma-blue)",   hex: "#2f6bff", light: "#60a5fa" };
+    }
+
+    function spawnCharBurst(c, accent) {
+      if (!fxCtx || prefersReducedMotion.matches) return;
+      const originX = c.cx;
+      const originY = mState.offsetTop + c.cy + mState.lineHeight * 0.50;
+      const spreadX = Math.max(12, c.liveW * 0.28);
+      const spreadY = Math.max(16, mState.lineHeight * 0.26);
+
+      // Keep array bounded even during ultra-fast scrubbing
+      if (mState.particles.length > 150) {
+        mState.particles.splice(0, mState.particles.length - 120);
+      }
+
+      // 1) Crisp fast expanding radiation ring
+      mState.particles.push({
+        kind: "ring",
+        x: originX,
+        y: originY,
+        r0: 10,
+        r1: Math.min(82, mState.lineHeight * 0.44),
+        life: 0,
+        maxLife: 0.26,
+        color: accent.hex
+      });
+
+      // 2) 16 quick radiating micro-sparks (4-pt stars, Figma squares, luminous dots)
+      const count = 16;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.42;
+        const speed = 155 + Math.random() * 215;
+        const roll = Math.random();
+        const kind = roll < 0.36 ? "star" : (roll < 0.68 ? "dot" : "square");
+        const color = Math.random() < 0.72 ? accent.hex : accent.light;
+        mState.particles.push({
+          kind,
+          x: originX + (Math.random() - 0.5) * spreadX,
+          y: originY + (Math.random() - 0.5) * spreadY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 18,
+          size: kind === "star" ? (3.2 + Math.random() * 3.4) : (2.0 + Math.random() * 2.6),
+          rot: Math.random() * Math.PI,
+          vrot: (Math.random() - 0.5) * 9,
+          life: 0,
+          maxLife: 0.30 + Math.random() * 0.22,
+          color
+        });
+      }
+    }
+
+    function stepAndDrawParticles(dt) {
+      if (!fxCtx) return false;
+      const list = mState.particles;
+      fxCtx.clearRect(0, 0, mState.shellWidth, mState.shellHeight);
+      if (!list.length) return false;
+
+      const drag = Math.exp(-5.4 * dt);
+      for (let i = list.length - 1; i >= 0; i--) {
+        const p = list[i];
+        p.life += dt;
+        if (p.life >= p.maxLife) {
+          list.splice(i, 1);
+          continue;
+        }
+        const t = p.life / p.maxLife;
+        const easeOut = 1 - Math.pow(1 - t, 3);
+
+        if (p.kind === "ring") {
+          const r = p.r0 + (p.r1 - p.r0) * easeOut;
+          fxCtx.save();
+          fxCtx.globalAlpha = (1 - t) * 0.34;
+          fxCtx.strokeStyle = p.color;
+          fxCtx.lineWidth = 1.5;
+          fxCtx.beginPath();
+          fxCtx.arc(p.x, p.y, r, 0, Math.PI * 2);
+          fxCtx.stroke();
+          fxCtx.restore();
+          continue;
+        }
+
+        p.vx *= drag;
+        p.vy *= drag;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.rot += p.vrot * dt;
+
+        const alpha = t < 0.15 ? (t / 0.15) : Math.pow(1 - (t - 0.15) / 0.85, 1.5);
+        const s = p.size * (1 - t * 0.45);
+
+        fxCtx.save();
+        fxCtx.globalAlpha = Math.max(0, Math.min(1, alpha));
+        fxCtx.fillStyle = p.color;
+        fxCtx.translate(p.x, p.y);
+        fxCtx.rotate(p.rot);
+
+        if (p.kind === "dot") {
+          fxCtx.beginPath();
+          fxCtx.arc(0, 0, s * 0.72, 0, Math.PI * 2);
+          fxCtx.fill();
+        } else if (p.kind === "square") {
+          fxCtx.fillRect(-s * 0.65, -s * 0.65, s * 1.3, s * 1.3);
+        } else {
+          // 4-point crisp magic sparkle star
+          const outer = s * 1.35;
+          const inner = s * 0.34;
+          fxCtx.beginPath();
+          for (let k = 0; k < 8; k++) {
+            const rad = k % 2 === 0 ? outer : inner;
+            const ang = (k * Math.PI) / 4;
+            const px = Math.cos(ang) * rad;
+            const py = Math.sin(ang) * rad;
+            if (k === 0) fxCtx.moveTo(px, py);
+            else fxCtx.lineTo(px, py);
+          }
+          fxCtx.closePath();
+          fxCtx.fill();
+        }
+        fxCtx.restore();
+      }
+      return list.length > 0;
+    }
+
     function stepMasthead(now) {
       const dt = mState.lastTime ? Math.min(0.05, (now - mState.lastTime) / 1000) : 0.016;
       mState.lastTime = now;
@@ -1638,8 +1780,9 @@
       }
 
       renderMastheadFrame();
+      const hasParticles = stepAndDrawParticles(dt);
 
-      if (moving) {
+      if (moving || hasParticles) {
         mState.rafId = requestAnimationFrame(stepMasthead);
       } else {
         mState.rafId = 0;
@@ -1654,10 +1797,6 @@
       }
     }
 
-    function pickFigmaAccent() {
-      return Math.random() < 0.5 ? "var(--figma-purple)" : "var(--figma-blue)";
-    }
-
     function setActiveMastheadIdx(nextIdx) {
       if (mState.activeIdx === nextIdx) return;
       if (mState.activeIdx >= 0) {
@@ -1666,8 +1805,10 @@
       mState.activeIdx = nextIdx;
       if (mState.activeIdx >= 0) {
         const nextChar = mState.chars[mState.activeIdx];
-        nextChar.altEl.style.color = pickFigmaAccent();
+        const accent = pickFigmaAccent();
+        nextChar.altEl.style.color = accent.css;
         nextChar.target = 1;
+        spawnCharBurst(nextChar, accent);
       }
       wakeMastheadLoop();
     }
@@ -1716,6 +1857,18 @@
       mState.lineHeight = maxH || finalFontSize * 0.92;
       mastheadName.style.height = (mState.isMobile ? mState.lineHeight * 2 : mState.lineHeight).toFixed(2) + "px";
       mastheadName.classList.remove("is-measuring");
+
+      // Size Retina particle canvas to full masthead shell
+      mState.shellHeight = parent.clientHeight;
+      mState.offsetTop = mastheadName.offsetTop;
+      mState.particles.length = 0;
+      if (mastheadFx && fxCtx) {
+        mState.dpr = Math.min(window.devicePixelRatio || 1, 2);
+        mastheadFx.width = Math.max(1, Math.round(mState.shellWidth * mState.dpr));
+        mastheadFx.height = Math.max(1, Math.round(mState.shellHeight * mState.dpr));
+        fxCtx.setTransform(mState.dpr, 0, 0, mState.dpr, 0, 0);
+        fxCtx.clearRect(0, 0, mState.shellWidth, mState.shellHeight);
+      }
 
       renderMastheadFrame();
     }
@@ -1778,7 +1931,11 @@
       const idx = hitTestMasthead(e.clientX, e.clientY, false);
       if (idx < 0) return;
       const c = mState.chars[idx];
-      if (c.target <= 0.5) c.altEl.style.color = pickFigmaAccent();
+      if (c.target <= 0.5) {
+        const accent = pickFigmaAccent();
+        c.altEl.style.color = accent.css;
+        spawnCharBurst(c, accent);
+      }
       c.target = c.target > 0.5 ? 0 : 1;
       wakeMastheadLoop();
     });
