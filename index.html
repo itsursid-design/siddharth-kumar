@@ -258,9 +258,13 @@
       transition: width 0.36s var(--ease);
       will-change: width;
     }
+    .m-char.is-morphing {
+      filter: url(#ink-morph);
+    }
     .masthead-name.is-measuring .m-char {
       width: auto !important;
       transition: none !important;
+      filter: none !important;
     }
     .m-glyph {
       display: inline-block;
@@ -269,37 +273,48 @@
       font-size: inherit;
       white-space: pre;
       pointer-events: none;
-      transition: opacity 0.26s var(--ease), transform 0.34s var(--ease);
+      transform-origin: center 58%;
+      transition:
+        opacity 0.32s cubic-bezier(0.35, 0, 0.25, 1),
+        filter 0.34s cubic-bezier(0.35, 0, 0.25, 1),
+        transform 0.36s var(--ease);
+      will-change: opacity, filter, transform;
     }
     .masthead-name.is-measuring .m-glyph {
       transition: none !important;
       transform: none !important;
+      filter: none !important;
     }
     .m-glyph-default {
       position: relative;
       opacity: 1;
-      transform: translateY(0) scale(1);
+      filter: blur(0px);
+      transform: scaleX(1) scaleY(1);
     }
     .m-glyph-alt {
       position: absolute;
       top: 0;
       left: 50%;
       opacity: 0;
-      transform: translateX(-50%) translateY(6%) scale(0.92);
+      filter: blur(var(--morph-blur, 7px));
+      transform: translateX(-50%) scaleX(var(--sx-alt-in, 1)) scaleY(0.95);
     }
     .m-char.is-flipped .m-glyph-default {
       opacity: 0;
-      transform: translateY(-6%) scale(0.92);
+      filter: blur(var(--morph-blur, 7px));
+      transform: scaleX(var(--sx-def-out, 1)) scaleY(0.95);
     }
     .m-char.is-flipped .m-glyph-alt {
       opacity: 1;
-      transform: translateX(-50%) translateY(0) scale(1);
+      filter: blur(0px);
+      transform: translateX(-50%) scaleX(1) scaleY(1);
     }
     @media (prefers-reduced-motion: reduce) {
       .masthead-name,
       .m-char,
       .m-glyph {
         transition: none !important;
+        filter: none !important;
       }
     }
     .masthead-br { display: none; }
@@ -1134,6 +1149,19 @@
   </style>
 </head>
 <body>
+  <!-- Hidden SVG Liquid Ink Metamorphosis Filter (only active during glyph morph) -->
+  <svg width="0" height="0" style="position:absolute;width:0;height:0;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <filter id="ink-morph" color-interpolation-filters="sRGB" x="-40%" y="-30%" width="180%" height="160%">
+        <feColorMatrix type="matrix" values="
+          1 0 0 0 0
+          0 1 0 0 0
+          0 0 1 0 0
+          0 0 0 26 -10" />
+      </filter>
+    </defs>
+  </svg>
+
   <!-- 1. MINIMAL TOP BAR (Curiosity as a service ↔ Scroll-reveal Dirtyline Name) -->
   <div class="top-bar" id="topBar">
     <div class="wrap top-bar-inner">
@@ -1507,14 +1535,24 @@
       mastheadName.style.transform = scale < 0.999 ? `scale(${scale.toFixed(4)})` : "scale(1)";
     }
 
+    function triggerMorph(el) {
+      el.classList.add("is-morphing");
+      clearTimeout(el._morphTimer);
+      el._morphTimer = setTimeout(() => {
+        el.classList.remove("is-morphing");
+      }, 390);
+    }
+
     function setActiveMastheadChar(nextChar) {
       if (activeMastheadChar === nextChar) return;
       if (activeMastheadChar) {
+        triggerMorph(activeMastheadChar);
         activeMastheadChar.classList.remove("is-flipped");
         activeMastheadChar.style.width = activeMastheadChar._wDefault + "px";
       }
       activeMastheadChar = nextChar;
       if (activeMastheadChar) {
+        triggerMorph(activeMastheadChar);
         activeMastheadChar.classList.add("is-flipped");
         activeMastheadChar.style.width = activeMastheadChar._wAlt + "px";
       }
@@ -1526,7 +1564,10 @@
       if (!parent) return;
 
       activeMastheadChar = null;
-      mastheadChars.forEach((el) => el.classList.remove("is-flipped"));
+      mastheadChars.forEach((el) => {
+        clearTimeout(el._morphTimer);
+        el.classList.remove("is-flipped", "is-morphing");
+      });
 
       mastheadName.classList.add("is-measuring");
       mastheadName.style.fontSize = "120px";
@@ -1546,18 +1587,28 @@
         ? Math.max(...wordWidths)
         : wordWidths.reduce((a, b) => a + b, 0) + spaceProbe;
 
+      let finalFontSize = 120;
       if (probeWidth > 0) {
         const ratio = mastheadAvailWidth / probeWidth;
-        mastheadName.style.fontSize = (120 * ratio) + "px";
+        finalFontSize = 120 * ratio;
+        mastheadName.style.fontSize = finalFontSize + "px";
       }
 
-      // Measure exact default & flipped-case advance widths for every character
+      // Scale morph blur proportionally to font size for consistent liquid ink feel
+      const morphBlur = Math.max(4, Math.min(9.5, finalFontSize * 0.052));
+      mastheadName.style.setProperty("--morph-blur", morphBlur.toFixed(1) + "px");
+
+      // Measure exact default & flipped-case advance widths + stretch ratios for every character
       let totalDef = (!isMobile && spaceEl) ? spaceEl.getBoundingClientRect().width : 0;
       mastheadChars.forEach((el) => {
         const defRect = el.querySelector(".m-glyph-default").getBoundingClientRect();
         const altRect = el.querySelector(".m-glyph-alt").getBoundingClientRect();
         el._wDefault = defRect.width;
         el._wAlt = altRect.width;
+        const sxDefOut = Math.max(0.72, Math.min(1.38, altRect.width / Math.max(1, defRect.width)));
+        const sxAltIn = Math.max(0.72, Math.min(1.38, defRect.width / Math.max(1, altRect.width)));
+        el.style.setProperty("--sx-def-out", sxDefOut.toFixed(3));
+        el.style.setProperty("--sx-alt-in", sxAltIn.toFixed(3));
         totalDef += defRect.width;
       });
 
@@ -1601,11 +1652,12 @@
       setActiveMastheadChar(null);
     });
 
-    // Touch support: tap any character to flip its case smoothly
+    // Touch support: tap any character to morph its case smoothly
     mastheadName.addEventListener("click", (e) => {
       if (!window.matchMedia("(hover: none)").matches) return;
       const charEl = e.target.closest(".m-char");
       if (!charEl) return;
+      triggerMorph(charEl);
       const nowFlipped = !charEl.classList.contains("is-flipped");
       charEl.classList.toggle("is-flipped", nowFlipped);
       charEl.style.width = (nowFlipped ? charEl._wAlt : charEl._wDefault) + "px";
