@@ -57,32 +57,27 @@
     .wrap { max-width: var(--max-w); margin: 0 auto; padding-inline: var(--pad-x); }
 
     /* ==========================================================================
-       1. PASTEL GRAINY HERO (ZERO TOP MENU BAR AT y = 0 + ARC SCALLOPED WAVE)
+       1. PASTEL SAND-GRAIN HERO (3/5 SCREEN HEIGHT + EDGE-TO-EDGE MASTHEAD)
     ========================================================================== */
     .arc-hero {
       position: relative;
-      background: linear-gradient(150deg, #f3f0ff 0%, #edf4ff 48%, #fdf5ee 100%);
+      min-height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #eae6f5;
       color: var(--ink);
-      padding: clamp(76px, 11vh, 136px) 0 clamp(88px, 12vh, 148px);
+      padding: clamp(56px, 7vh, 96px) 0 clamp(68px, 8vh, 108px);
       overflow: hidden;
     }
-    .arc-hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at 18% 22%, rgba(151, 71, 255, 0.12) 0%, transparent 48%),
-        radial-gradient(circle at 82% 28%, rgba(47, 107, 255, 0.11) 0%, transparent 48%),
-        radial-gradient(circle at 52% 85%, rgba(251, 191, 36, 0.10) 0%, transparent 50%);
-      pointer-events: none;
-    }
+    /* Clearly visible fine sand / risograph grain texture */
     .arc-hero::after {
       content: "";
       position: absolute;
       inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.55'/%3E%3C/svg%3E");
-      background-size: 220px 220px;
-      opacity: 0.32;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='sand'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='1.45' intercept='-0.22'/%3E%3CfeFuncG type='linear' slope='1.45' intercept='-0.22'/%3E%3CfeFuncB type='linear' slope='1.45' intercept='-0.22'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23sand)'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+      opacity: 0.42;
       mix-blend-mode: multiply;
       pointer-events: none;
       z-index: 1;
@@ -90,7 +85,8 @@
     .arc-hero-inner {
       position: relative;
       z-index: 2;
-      max-width: 1080px;
+      width: 100%;
+      max-width: var(--max-w);
       margin: 0 auto;
       padding-inline: var(--pad-x);
       text-align: center;
@@ -247,14 +243,15 @@
       color: #ffffff;
     }
 
-    /* Exact Arc-style tight continuous scalloped sinusoidal wave edge (Dark Hero -> Pure White) */
+    /* Seamless horizontal-tangent 24x11 scalloped wave with crisp outline (Hero -> Pure White) */
     .hero-wave-edge {
       position: absolute;
       left: 0;
       right: 0;
       bottom: -1px;
       height: 11px;
-      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='11' viewBox='0 0 24 11'%3E%3Cpath d='M0 11 L0 3 C4.5 3 7.5 8 12 8 C16.5 8 19.5 3 24 3 L24 11 Z' fill='%23ffffff'/%3E%3C/svg%3E") repeat-x left bottom; background-size: 24px 11px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='11' viewBox='0 0 24 11'%3E%3Cpath d='M0 11 L0 3 C4.5 3 7.5 8 12 8 C16.5 8 19.5 3 24 3 L24 11 Z' fill='%23ffffff'/%3E%3Cpath d='M-2 3 L0 3 C4.5 3 7.5 8 12 8 C16.5 8 19.5 3 24 3 L26 3' fill='none' stroke='rgba(17,17,19,0.24)' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x left bottom;
+      background-size: 24px 11px;
       z-index: 4;
       pointer-events: none;
     }
@@ -346,7 +343,6 @@
     .tl-item.is-current.is-reached .tl-dot {
       background: var(--figma-blue);
       border-color: var(--figma-blue);
-      box-shadow: 0 0 0 5px rgba(47, 107, 255, 0.16);
     }
     .tl-head {
       display: flex;
@@ -856,7 +852,8 @@
       position: absolute;
       left: 0; right: 0; bottom: 100%;
       height: 11px;
-      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='11' viewBox='0 0 24 11'%3E%3Cpath d='M0 11 L0 3 C4.5 3 7.5 8 12 8 C16.5 8 19.5 3 24 3 L24 11 Z' fill='%23f5f5f4'/%3E%3C/svg%3E") repeat-x left bottom; background-size: 24px 11px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='11' viewBox='0 0 24 11'%3E%3Cpath d='M0 11 L0 3 C4.5 3 7.5 8 12 8 C16.5 8 19.5 3 24 3 L24 11 Z' fill='%23f5f5f4'/%3E%3Cpath d='M-2 3 L0 3 C4.5 3 7.5 8 12 8 C16.5 8 19.5 3 24 3 L26 3' fill='none' stroke='rgba(17,17,19,0.24)' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x left bottom;
+      background-size: 24px 11px;
       pointer-events: none;
     }
     .footer-grid {
@@ -948,23 +945,25 @@
   </style>
 </head>
 <body>
-  <!-- Original Laurel Wreath SVG Symbol -->
+  <!-- Clean Continuous Editorial Laurel Wreath SVG Symbol -->
   <svg width="0" height="0" style="position:absolute;width:0;height:0;pointer-events:none;" aria-hidden="true">
     <defs>
-      <symbol id="laurel-orig" viewBox="-2 0 68 137">
-        <path d="M57.0696 99.3889C60.5711 101.731 62.9515 105.649 63.1539 110.18C63.3564 114.711 61.3341 118.826 58.0551 121.47C54.5542 119.128 52.1742 115.211 51.9718 110.68C51.7694 106.149 53.7905 102.034 57.0696 99.3889Z" fill="currentColor"></path>
-        <path d="M45.6912 88.0324C48.3416 91.3072 49.4535 95.7553 48.3035 100.143C47.1535 104.531 44.0029 107.861 40.0875 109.415C37.4375 106.14 36.3261 101.692 37.4761 97.3042C38.626 92.9163 41.7759 89.5867 45.6912 88.0324Z" fill="currentColor"></path>
-        <path d="M35.5349 74.0609C37.4192 77.8342 37.5547 82.4046 35.4876 86.4472C33.4205 90.4899 29.6223 93.0772 25.4488 93.7586C23.5648 89.9854 23.4296 85.4153 25.4966 81.3727C27.5637 77.3301 31.3616 74.7425 35.5349 74.0609Z" fill="currentColor"></path>
-        <path d="M27.3197 58.5008C28.4486 62.5673 27.6941 67.0815 24.872 70.6423C22.0499 74.2031 17.8072 76.0086 13.575 75.8685C12.4463 71.8022 13.2007 67.2882 16.0228 63.7274C18.8449 60.1666 23.0874 58.361 27.3197 58.5008Z" fill="currentColor"></path>
-        <path d="M21.842 41.3694C22.2266 45.5735 20.6776 49.8837 17.2564 52.8855C13.8352 55.8873 9.33875 56.912 5.19037 56.0176C4.80586 51.8136 6.3548 47.5035 9.776 44.5017C13.1972 41.4999 17.6936 40.4751 21.842 41.3694Z" fill="currentColor"></path>
-        <path d="M19.5144 23.2229C19.162 27.429 16.8859 31.3963 12.9776 33.7664C9.06929 36.1365 4.46719 36.3596 0.52572 34.7478C0.878118 30.5418 3.15419 26.5746 7.0625 24.2045C10.9708 21.8344 15.5729 21.6112 19.5144 23.2229Z" fill="currentColor"></path>
-        <path d="M20.2193 4.82869C19.1604 8.9182 16.245 12.4357 11.9885 14.1112C7.73201 15.7867 3.14635 15.2369 -0.491032 12.9777C0.567832 8.88816 3.48322 5.37069 7.73972 3.69519C11.9962 2.01969 16.5819 2.56947 20.2193 4.82869Z" fill="currentColor"></path>
-        <path d="M35.2909 114.623C39.461 115.324 43.2469 117.929 45.295 121.982C47.3431 126.034 47.1858 130.604 45.2837 134.368C41.1137 133.667 37.3279 131.062 35.2799 127.01C33.2319 122.957 33.3889 118.387 35.2909 114.623Z" fill="currentColor"></path>
-        <path d="M22.2998 102.509C26.5313 102.389 30.7654 104.215 33.5709 107.789C36.3764 111.363 37.1098 115.88 35.9621 119.941C31.7307 120.061 27.4967 118.235 24.6913 114.661C21.8858 111.087 21.1523 106.57 22.2998 102.509Z" fill="currentColor"></path>
-        <path d="M12.3137 86.7834C16.4662 85.9087 20.9576 86.9547 24.3646 89.9726C27.7716 92.9905 29.2998 97.3079 28.8952 101.51C24.7428 102.385 20.2515 101.339 16.8445 98.3211C13.4375 95.3032 11.9092 90.9857 12.3137 86.7834Z" fill="currentColor"></path>
-        <path d="M6.48935 68.7889C10.4383 67.1958 15.0394 67.4408 18.9364 69.8293C22.8334 72.2178 25.0906 76.1957 25.4232 80.4034C21.4743 81.9965 16.8732 81.7515 12.9762 79.363C9.07925 76.9745 6.82202 72.9966 6.48935 68.7889Z" fill="currentColor"></path>
-        <path d="M5.55293 49.4937C9.20089 47.2517 13.7839 46.7235 18.0324 48.4191C22.2809 50.1147 25.1797 53.6458 26.2193 57.7402C22.5714 59.9822 17.9884 60.5104 13.7399 58.8148C9.49144 57.1192 6.5926 53.5881 5.55293 49.4937Z" fill="currentColor"></path>
-        <path d="M11.1973 27.9437C15.1766 29.3263 18.4687 32.5177 19.8079 36.8512C21.147 41.1846 20.2291 45.6761 17.7239 49.0627C13.7447 47.6801 10.4528 44.4895 9.11359 40.1562C7.77435 35.8226 8.69182 31.3304 11.1973 27.9437Z" fill="currentColor"></path>
+      <symbol id="laurel-orig" viewBox="0 0 44 96">
+        <!-- Smooth continuous curved stem -->
+        <path d="M36 90 C19 80 11 63 11 45 C11 28 18 14 31 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <!-- Outer leaves (cleanly attached to stem) -->
+        <path d="M27 8 C20 6 14 9 12 15 C19 16 25 13 27 8 Z" fill="currentColor"/>
+        <path d="M18 19 C10 18 5 23 4 30 C11 30 16 25 18 19 Z" fill="currentColor"/>
+        <path d="M13 33 C5 34 1 40 2 47 C9 46 13 40 13 33 Z" fill="currentColor"/>
+        <path d="M12 49 C5 51 2 58 5 64 C11 62 14 55 12 49 Z" fill="currentColor"/>
+        <path d="M16 64 C10 68 9 75 13 80 C18 76 19 69 16 64 Z" fill="currentColor"/>
+        <path d="M25 77 C20 82 20 88 26 91 C29 86 29 80 25 77 Z" fill="currentColor"/>
+        <!-- Inner leaves (cleanly attached to stem) -->
+        <path d="M24 14 C28 19 29 25 25 30 C21 25 20 19 24 14 Z" fill="currentColor"/>
+        <path d="M18 28 C23 32 25 39 22 45 C17 41 15 34 18 28 Z" fill="currentColor"/>
+        <path d="M16 44 C22 47 25 53 23 60 C17 57 14 51 16 44 Z" fill="currentColor"/>
+        <path d="M19 60 C25 62 29 67 28 74 C22 72 18 67 19 60 Z" fill="currentColor"/>
+        <path d="M27 73 C33 74 38 78 39 84 C33 83 28 79 27 73 Z" fill="currentColor"/>
       </symbol>
     </defs>
   </svg>
@@ -1237,34 +1236,34 @@
           <span class="figma-node bl"></span><span class="figma-node br"></span>
 
           <div class="laurel-cell">
-            <svg class="laurel-branch" viewBox="-2 0 68 137" aria-hidden="true"><use href="#laurel-orig"/></svg>
+            <svg class="laurel-branch" viewBox="0 0 44 96" aria-hidden="true"><use href="#laurel-orig"/></svg>
             <div><div class="laurel-date">Mar 2024</div><div class="laurel-title">Unplugged Award</div><div class="laurel-org">ShipIt 58 · Atlassian</div></div>
-            <svg class="laurel-branch right" viewBox="-2 0 68 137" aria-hidden="true"><use href="#laurel-orig"/></svg>
+            <svg class="laurel-branch right" viewBox="0 0 44 96" aria-hidden="true"><use href="#laurel-orig"/></svg>
           </div>
           <div class="laurel-cell">
-            <svg class="laurel-branch" viewBox="-2 0 68 137" aria-hidden="true"><use href="#laurel-orig"/></svg>
+            <svg class="laurel-branch" viewBox="0 0 44 96" aria-hidden="true"><use href="#laurel-orig"/></svg>
             <div><div class="laurel-date">Jul 2022</div><div class="laurel-title">People's Choice Award</div><div class="laurel-org">ShipIt 55 · Atlassian</div></div>
-            <svg class="laurel-branch right" viewBox="-2 0 68 137" aria-hidden="true"><use href="#laurel-orig"/></svg>
+            <svg class="laurel-branch right" viewBox="0 0 44 96" aria-hidden="true"><use href="#laurel-orig"/></svg>
           </div>
           <div class="laurel-cell">
-            <svg class="laurel-branch" viewBox="-2 0 68 137" aria-hidden="true"><use href="#laurel-orig"/></svg>
+            <svg class="laurel-branch" viewBox="0 0 44 96" aria-hidden="true"><use href="#laurel-orig"/></svg>
             <div><div class="laurel-date">Oct 2021</div><div class="laurel-title">India's Best Branding Award</div><div class="laurel-org">India's Best Design Awards · Trident Group</div></div>
-            <svg class="laurel-branch right" viewBox="-2 0 68 137" aria-hidden="true"><use href="#laurel-orig"/></svg>
+            <svg class="laurel-branch right" viewBox="0 0 44 96" aria-hidden="true"><use href="#laurel-orig"/></svg>
           </div>
           <div class="laurel-cell">
-            <svg class="laurel-branch" viewBox="-2 0 68 137" aria-hidden="true"><use href="#laurel-orig"/></svg>
+            <svg class="laurel-branch" viewBox="0 0 44 96" aria-hidden="true"><use href="#laurel-orig"/></svg>
             <div><div class="laurel-date">Sep 2018</div><div class="laurel-title">Bronze Medal, Graphic Design</div><div class="laurel-org">National Level · WorldSkills India</div></div>
-            <svg class="laurel-branch right" viewBox="-2 0 68 137" aria-hidden="true"><use href="#laurel-orig"/></svg>
+            <svg class="laurel-branch right" viewBox="0 0 44 96" aria-hidden="true"><use href="#laurel-orig"/></svg>
           </div>
           <div class="laurel-cell">
-            <svg class="laurel-branch" viewBox="-2 0 68 137" aria-hidden="true"><use href="#laurel-orig"/></svg>
+            <svg class="laurel-branch" viewBox="0 0 44 96" aria-hidden="true"><use href="#laurel-orig"/></svg>
             <div><div class="laurel-date">Jun 2018</div><div class="laurel-title">Gold Medal, Graphic Design</div><div class="laurel-org">Regional Level · WorldSkills India</div></div>
-            <svg class="laurel-branch right" viewBox="-2 0 68 137" aria-hidden="true"><use href="#laurel-orig"/></svg>
+            <svg class="laurel-branch right" viewBox="0 0 44 96" aria-hidden="true"><use href="#laurel-orig"/></svg>
           </div>
           <div class="laurel-cell">
-            <svg class="laurel-branch" viewBox="-2 0 68 137" aria-hidden="true"><use href="#laurel-orig"/></svg>
+            <svg class="laurel-branch" viewBox="0 0 44 96" aria-hidden="true"><use href="#laurel-orig"/></svg>
             <div><div class="laurel-date">Nov 2013</div><div class="laurel-title">Young Child Scientist</div><div class="laurel-org">Government of India</div></div>
-            <svg class="laurel-branch right" viewBox="-2 0 68 137" aria-hidden="true"><use href="#laurel-orig"/></svg>
+            <svg class="laurel-branch right" viewBox="0 0 44 96" aria-hidden="true"><use href="#laurel-orig"/></svg>
           </div>
         </div>
       </div>
@@ -1478,13 +1477,13 @@
       const parent = heroName.parentElement;
       st.mobile = window.innerWidth <= 640;
       st.shellW = parent.clientWidth;
-      st.availW = st.mobile ? (st.shellW - 12) : Math.min(st.shellW - 4, 1020);
+      st.availW = st.mobile ? (st.shellW - 12) : (st.shellW - 4);
       heroName.classList.add("is-measuring");
       heroName.style.fontSize = "120px";
       const wp = [0, 0];
       for (const c of st.chars) wp[c.wIdx] += c.defEl.getBoundingClientRect().width;
       const probe = st.mobile ? Math.max(wp[0], wp[1]) : (wp[0] + 120 * 0.24 + wp[1]);
-      const fs = probe > 0 ? Math.min(168, 120 * (st.availW / probe)) : 120;
+      const fs = probe > 0 ? (120 * (st.availW / probe)) : 120;
       heroName.style.fontSize = fs + "px";
       st.spaceW = fs * 0.24;
       let maxH = 0;
