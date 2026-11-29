@@ -251,8 +251,8 @@
     /* Uniform 1px Figma guiding-line sub-bar with vector anchor circles at ALL 4 ends */
     .masthead-subbar {
       position: relative;
-      border-top: 1px solid var(--figma-blue);
-      border-bottom: 1px solid var(--figma-blue);
+      border-top: 2px solid var(--figma-blue);
+      border-bottom: 2px solid var(--figma-blue);
       padding: 15px 4px;
       display: flex;
       align-items: center;
@@ -262,23 +262,23 @@
     }
     .guide-node {
       position: absolute;
-      width: 8px;
-      height: 8px;
+      width: 9px;
+      height: 9px;
       border-radius: 0;
       background: #ffffff;
-      border: 1.5px solid var(--figma-blue);
+      border: 2px solid var(--figma-blue);
       pointer-events: none;
       z-index: 5;
     }
-    .guide-node.tl { top: -4.5px; left: -4px; }
-    .guide-node.tr { top: -4.5px; right: -4px; }
-    .guide-node.bl { bottom: -4.5px; left: -4px; }
-    .guide-node.br { bottom: -4.5px; right: -4px; }
+    .guide-node.tl { top: -5.5px; left: -4.5px; }
+    .guide-node.tr { top: -5.5px; right: -4.5px; }
+    .guide-node.bl { bottom: -5.5px; left: -4.5px; }
+    .guide-node.br { bottom: -5.5px; right: -4.5px; }
 
     /* Figma Component Frame with 4 Corner Nodes + Optional Purple Component Label */
     .figma-frame {
       position: relative;
-      outline: 1.5px solid rgba(151, 71, 255, 0.85);
+      outline: 2px solid rgba(151, 71, 255, 0.92);
       outline-offset: -1px;
     }
     .figma-comp-tag {
@@ -300,23 +300,23 @@
     }
     .figma-node {
       position: absolute;
-      width: 8px;
-      height: 8px;
+      width: 9px;
+      height: 9px;
       background: #ffffff;
-      border: 1.5px solid var(--figma-purple);
+      border: 2px solid var(--figma-purple);
       border-radius: 0;
       z-index: 5;
       pointer-events: none;
     }
-    .figma-node.tl { top: -4px; left: -4px; }
-    .figma-node.tr { top: -4px; right: -4px; }
-    .figma-node.bl { bottom: -4px; left: -4px; }
-    .figma-node.br { bottom: -4px; right: -4px; }
+    .figma-node.tl { top: -4.5px; left: -4.5px; }
+    .figma-node.tr { top: -4.5px; right: -4.5px; }
+    .figma-node.bl { bottom: -4.5px; left: -4.5px; }
+    .figma-node.br { bottom: -4.5px; right: -4.5px; }
 
     /* Clean card hover Figma blue selection outline (no stray corner square) */
     .work-cell:hover {
       background: var(--bg-hover);
-      box-shadow: inset 0 0 0 1.5px var(--figma-blue);
+      box-shadow: inset 0 0 0 2px var(--figma-blue);
       z-index: 4;
     }
 
@@ -466,7 +466,7 @@
     }
     .company-cell:hover {
       background: var(--bg-hover);
-      box-shadow: inset 0 0 0 1.5px var(--figma-blue);
+      box-shadow: inset 0 0 0 2px var(--figma-blue);
       z-index: 4;
     }
     .company-cell img {
@@ -627,23 +627,23 @@
       text-transform: uppercase;
       color: var(--figma-blue);
       background: rgba(47, 107, 255, 0.06);
-      border: 1px solid var(--figma-blue);
+      border: 2px solid var(--figma-blue);
       padding: 7px 13px;
       transition: background 0.18s ease, color 0.18s ease;
     }
     .section-more-link .btn-node {
       position: absolute;
-      width: 6px;
-      height: 6px;
+      width: 7px;
+      height: 7px;
       background: #ffffff;
-      border: 1.5px solid var(--figma-blue);
+      border: 2px solid var(--figma-blue);
       border-radius: 0;
       pointer-events: none;
     }
-    .section-more-link .btn-node.tl { top: -3.5px; left: -3.5px; }
-    .section-more-link .btn-node.tr { top: -3.5px; right: -3.5px; }
-    .section-more-link .btn-node.bl { bottom: -3.5px; left: -3.5px; }
-    .section-more-link .btn-node.br { bottom: -3.5px; right: -3.5px; }
+    .section-more-link .btn-node.tl { top: -4.5px; left: -4.5px; }
+    .section-more-link .btn-node.tr { top: -4.5px; right: -4.5px; }
+    .section-more-link .btn-node.bl { bottom: -4.5px; left: -4.5px; }
+    .section-more-link .btn-node.br { bottom: -4.5px; right: -4.5px; }
     .section-more-link:hover {
       background: var(--figma-blue);
       color: #ffffff;

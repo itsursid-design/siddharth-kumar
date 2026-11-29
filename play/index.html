@@ -137,22 +137,22 @@
     /* Figma Component Frame + Square Corner Nodes */
     .figma-frame {
       position: relative;
-      outline: 1.5px solid rgba(151, 71, 255, 0.85);
+      outline: 2px solid rgba(151, 71, 255, 0.92);
       outline-offset: -1px;
     }
     .figma-node {
       position: absolute;
-      width: 8px; height: 8px;
+      width: 9px; height: 9px;
       background: #ffffff;
-      border: 1.5px solid var(--figma-purple);
+      border: 2px solid var(--figma-purple);
       border-radius: 0;
       z-index: 5;
       pointer-events: none;
     }
-    .figma-node.tl { top: -4px; left: -4px; }
-    .figma-node.tr { top: -4px; right: -4px; }
-    .figma-node.bl { bottom: -4px; left: -4px; }
-    .figma-node.br { bottom: -4px; right: -4px; }
+    .figma-node.tl { top: -4.5px; left: -4.5px; }
+    .figma-node.tr { top: -4.5px; right: -4.5px; }
+    .figma-node.bl { bottom: -4.5px; left: -4.5px; }
+    .figma-node.br { bottom: -4.5px; right: -4.5px; }
 
     .play-grid {
       display: grid;
@@ -177,7 +177,7 @@
     }
     .card:hover {
       background: var(--bg-hover);
-      box-shadow: inset 0 0 0 1.5px var(--figma-blue);
+      box-shadow: inset 0 0 0 2px var(--figma-blue);
       z-index: 4;
     }
     .card.hidden { display: none; }
