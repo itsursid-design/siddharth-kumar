@@ -22,10 +22,10 @@
       --hero-muted: rgba(247, 247, 245, 0.64);
       --hero-rule: rgba(255, 255, 255, 0.14);
 
-      --bg: #f8f8f7;
-      --bg-paper: rgba(255, 255, 255, 0.94);
-      --bg-hover: #ffffff;
-      --bg-deep: #f2f2f0;
+      --bg: #ffffff;
+      --bg-paper: #ffffff;
+      --bg-hover: #fafafa;
+      --bg-deep: #f5f5f4;
       --ink: #111113;
       --ink-pure: #09090b;
       --muted: #5a5a62;
@@ -48,8 +48,6 @@
     html { scroll-behavior: smooth; }
     body {
       background-color: var(--bg);
-      background-image: radial-gradient(rgba(17, 17, 19, 0.14) 1px, transparent 1px);
-      background-size: 14px 14px;
       color: var(--ink);
       font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
@@ -255,14 +253,14 @@
       color: #ffffff;
     }
 
-    /* True Scalloped Sinusoidal Wavy Edge Transition (Dark Hero -> Light Canvas) */
+    /* Exact Arc-style tight continuous scalloped sinusoidal wave edge (Dark Hero -> Pure White) */
     .hero-wave-edge {
       position: absolute;
       left: 0;
       right: 0;
       bottom: -1px;
-      height: 12px;
-      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='12' viewBox='0 0 32 12'%3E%3Cpath d='M0 12 L0 6 C5.33 3.2 10.67 3.2 16 6 C21.33 8.8 26.67 8.8 32 6 L32 12 Z' fill='%23f8f8f7'/%3E%3C/svg%3E") repeat-x left bottom;
+      height: 11px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='11' viewBox='0 0 22 11'%3E%3Cpath d='M0 11 L0 5.5 C3.67 1.2 7.33 1.2 11 5.5 C14.67 9.8 18.33 9.8 22 5.5 L22 11 Z' fill='%23ffffff'/%3E%3C/svg%3E") repeat-x left bottom;
       z-index: 4;
       pointer-events: none;
     }
@@ -944,7 +942,7 @@
   <!-- Original Laurel Wreath SVG Symbol -->
   <svg width="0" height="0" style="position:absolute;width:0;height:0;pointer-events:none;" aria-hidden="true">
     <defs>
-      <symbol id="laurel-orig" viewBox="0 0 64 131">
+      <symbol id="laurel-orig" viewBox="-2 0 68 137">
         <path d="M57.0696 99.3889C60.5711 101.731 62.9515 105.649 63.1539 110.18C63.3564 114.711 61.3341 118.826 58.0551 121.47C54.5542 119.128 52.1742 115.211 51.9718 110.68C51.7694 106.149 53.7905 102.034 57.0696 99.3889Z" fill="currentColor"></path>
         <path d="M45.6912 88.0324C48.3416 91.3072 49.4535 95.7553 48.3035 100.143C47.1535 104.531 44.0029 107.861 40.0875 109.415C37.4375 106.14 36.3261 101.692 37.4761 97.3042C38.626 92.9163 41.7759 89.5867 45.6912 88.0324Z" fill="currentColor"></path>
         <path d="M35.5349 74.0609C37.4192 77.8342 37.5547 82.4046 35.4876 86.4472C33.4205 90.4899 29.6223 93.0772 25.4488 93.7586C23.5648 89.9854 23.4296 85.4153 25.4966 81.3727C27.5637 77.3301 31.3616 74.7425 35.5349 74.0609Z" fill="currentColor"></path>
@@ -967,7 +965,7 @@
     <div class="arc-hero-inner">
       <div class="hero-eyebrow">
         <span class="hero-dot"></span>
-        <span>CURIOUS KID :) · DESIGN @ GOOGLE</span>
+        <span>CURIOUS KID :)</span>
       </div>
 
       <div class="hero-name-shell">
@@ -975,32 +973,9 @@
         <h1 class="hero-name" id="heroName">SidDhaRth KumAr</h1>
       </div>
 
-      <p class="hero-sub">
-        Senior Product Designer crafting <em>calm, scalable systems</em> &amp; living-room experiences.
+      <p class="hero-sub" style="margin-bottom: 0; max-width: 34ch;">
+        UX Designer crafting <em>calm, scalable systems</em> &amp; living-room experiences, currently reimagining Gaming on TV at Google.
       </p>
-      <p class="hero-lead">
-        6+ years building consumer and enterprise products across Google, Atlassian, Rippling, OLX, and Trident. Currently reimagining Gaming on TV at Google.
-      </p>
-
-      <button class="story-toggle" id="storyToggle" type="button" aria-expanded="false" aria-controls="heroLetter">
-        <span>Read my story</span>
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg>
-      </button>
-
-      <div class="hero-letter" id="heroLetter">
-        <div class="hero-letter-inner">
-          <img class="hero-portrait" src="/assets/framerusercontent.com/images/GWsJsnoQWO0oz5vXawWdMVy5pQU.jpg" alt="Siddharth Kumar">
-          <div class="hero-letter-copy">
-            <p>
-              I think of my work as <strong>curiosity as a service</strong>: whether I'm simplifying enterprise migrations for 8 million users at Atlassian, reimagining Gaming on TV at Google, or writing a 230 KB native Swift macOS app on a weekend because my eyes were tired.
-            </p>
-            <p>
-              Trained in Communication Design at NIFT and Human-Computer Interaction at IIT Guwahati, I love living right at the intersection of <strong>UX systems, custom typography, and DIY software craft</strong>.
-            </p>
-            <div class="hero-letter-sig">Siddharth</div>
-          </div>
-        </div>
-      </div>
     </div>
 
     <div class="hero-wave-edge" aria-hidden="true"></div>
@@ -1042,17 +1017,17 @@
           <article class="tl-item">
             <span class="tl-dot"></span>
             <div class="tl-head">
-              <img class="tl-logo" src="/assets/logos/atlassian-desktop.svg" alt="Atlassian" style="height:20px;">
+              <img class="tl-logo" src="/assets/logos/atlassian-desktop.svg" alt="Atlassian" style="height:26px; max-width:170px;">
               <span class="tl-year">2022–2026</span>
             </div>
-            <div class="tl-role">Senior Product Designer, Jira &amp; IT Ops</div>
+            <div class="tl-role">Product Designer, Jira Service Management</div>
             <p class="tl-desc">Led Monitoring Command Center (0→1), the Opsgenie to JSM migration (8M users, $80M projected revenue), and Jira iOS Widgets (87% adoption).</p>
           </article>
 
           <article class="tl-item">
             <span class="tl-dot"></span>
             <div class="tl-head">
-              <img class="tl-logo" src="/assets/logos/olx.svg" alt="OLX Group" style="height:24px;">
+              <img class="tl-logo" src="/assets/logos/olx.svg" alt="OLX Group" style="height:30px; max-width:165px;">
               <span class="tl-year">2021</span>
             </div>
             <div class="tl-role">Product Design Intern, OLX Autos</div>
@@ -1065,7 +1040,7 @@
               <img class="tl-logo" src="/assets/logos/trident-official.svg" alt="Trident Group" style="height:26px;">
               <span class="tl-year">2019–2020</span>
             </div>
-            <div class="tl-role">Brand &amp; Communication Designer</div>
+            <div class="tl-role">UX Designer</div>
             <p class="tl-desc">Crafted brand identity systems recognized with India's Best Branding Award (2021).</p>
           </article>
         </div>
@@ -1073,29 +1048,17 @@
     </div>
   </section>
 
-  <!-- 3. EXPLORE REGION WITH FLOATING-TO-STICKY PILL MENU -->
+  <!-- 3. EXPLORE REGION WITH CENTERED FLOATING-TO-STICKY PILL MENU (ALL WORK · ALL PLAY · ABOUT) -->
   <div class="explore-region" id="explore">
-    <div class="explore-banner">
-      <div class="sec-kicker">Work · Play · Craft</div>
-      <h2 class="sec-title">Pick what you want to explore.</h2>
-      <p class="sec-sub">Jump straight to enterprise case studies, native macOS apps, custom typefaces, awards, or life outside work.</p>
-    </div>
-
     <!-- Floating Pill Menu (In-Flow -> Sticks to top: 16px on Scroll!) -->
     <div class="floating-nav-wrap" id="floatingNavWrap">
-      <nav class="floating-nav" id="floatingNav" aria-label="Section navigation">
+      <nav class="floating-nav" id="floatingNav" aria-label="Primary navigation">
         <ul class="nav-pill-list" id="navPillList">
           <span class="nav-pill-slider" id="navPillSlider" aria-hidden="true"></span>
-          <li><a href="#work" class="active" data-sec="work">Selected Work</a></li>
-          <li><a href="#play" data-sec="play">Play &amp; Apps</a></li>
-          <li><a href="#craft" data-sec="craft">Type &amp; Craft</a></li>
-          <li><a href="#recognitions" data-sec="recognitions">Recognitions</a></li>
-          <li><a href="#life" data-sec="life">Life &amp; FAQ</a></li>
+          <li><a href="/work/" class="active">All Work</a></li>
+          <li><a href="/play/">All Play</a></li>
+          <li><a href="/about/">About</a></li>
         </ul>
-        <span class="nav-divider" aria-hidden="true"></span>
-        <a class="nav-ext-link" href="/work/">All Work ↗</a>
-        <a class="nav-ext-link" href="/play/">All Play ↗</a>
-        <a class="nav-ext-link" href="/about/">About ↗</a>
       </nav>
     </div>
 
@@ -1265,79 +1228,34 @@
           <span class="figma-node bl"></span><span class="figma-node br"></span>
 
           <div class="laurel-cell">
-            <svg class="laurel-branch" viewBox="0 0 64 131" aria-hidden="true"><use href="#laurel-orig"/></svg>
+            <svg class="laurel-branch" viewBox="-2 0 68 137" aria-hidden="true"><use href="#laurel-orig"/></svg>
             <div><div class="laurel-date">Mar 2024</div><div class="laurel-title">Unplugged Award</div><div class="laurel-org">ShipIt 58 · Atlassian</div></div>
-            <svg class="laurel-branch right" viewBox="0 0 64 131" aria-hidden="true"><use href="#laurel-orig"/></svg>
+            <svg class="laurel-branch right" viewBox="-2 0 68 137" aria-hidden="true"><use href="#laurel-orig"/></svg>
           </div>
           <div class="laurel-cell">
-            <svg class="laurel-branch" viewBox="0 0 64 131" aria-hidden="true"><use href="#laurel-orig"/></svg>
+            <svg class="laurel-branch" viewBox="-2 0 68 137" aria-hidden="true"><use href="#laurel-orig"/></svg>
             <div><div class="laurel-date">Jul 2022</div><div class="laurel-title">People's Choice Award</div><div class="laurel-org">ShipIt 55 · Atlassian</div></div>
-            <svg class="laurel-branch right" viewBox="0 0 64 131" aria-hidden="true"><use href="#laurel-orig"/></svg>
+            <svg class="laurel-branch right" viewBox="-2 0 68 137" aria-hidden="true"><use href="#laurel-orig"/></svg>
           </div>
           <div class="laurel-cell">
-            <svg class="laurel-branch" viewBox="0 0 64 131" aria-hidden="true"><use href="#laurel-orig"/></svg>
+            <svg class="laurel-branch" viewBox="-2 0 68 137" aria-hidden="true"><use href="#laurel-orig"/></svg>
             <div><div class="laurel-date">Oct 2021</div><div class="laurel-title">India's Best Branding</div><div class="laurel-org">Trident Group</div></div>
-            <svg class="laurel-branch right" viewBox="0 0 64 131" aria-hidden="true"><use href="#laurel-orig"/></svg>
+            <svg class="laurel-branch right" viewBox="-2 0 68 137" aria-hidden="true"><use href="#laurel-orig"/></svg>
           </div>
           <div class="laurel-cell">
-            <svg class="laurel-branch" viewBox="0 0 64 131" aria-hidden="true"><use href="#laurel-orig"/></svg>
+            <svg class="laurel-branch" viewBox="-2 0 68 137" aria-hidden="true"><use href="#laurel-orig"/></svg>
             <div><div class="laurel-date">Sep 2018</div><div class="laurel-title">National Bronze Medal</div><div class="laurel-org">WorldSkills India</div></div>
-            <svg class="laurel-branch right" viewBox="0 0 64 131" aria-hidden="true"><use href="#laurel-orig"/></svg>
+            <svg class="laurel-branch right" viewBox="-2 0 68 137" aria-hidden="true"><use href="#laurel-orig"/></svg>
           </div>
           <div class="laurel-cell">
-            <svg class="laurel-branch" viewBox="0 0 64 131" aria-hidden="true"><use href="#laurel-orig"/></svg>
+            <svg class="laurel-branch" viewBox="-2 0 68 137" aria-hidden="true"><use href="#laurel-orig"/></svg>
             <div><div class="laurel-date">Jun 2018</div><div class="laurel-title">Regional Gold Medal</div><div class="laurel-org">WorldSkills India</div></div>
-            <svg class="laurel-branch right" viewBox="0 0 64 131" aria-hidden="true"><use href="#laurel-orig"/></svg>
+            <svg class="laurel-branch right" viewBox="-2 0 68 137" aria-hidden="true"><use href="#laurel-orig"/></svg>
           </div>
           <div class="laurel-cell">
-            <svg class="laurel-branch" viewBox="0 0 64 131" aria-hidden="true"><use href="#laurel-orig"/></svg>
+            <svg class="laurel-branch" viewBox="-2 0 68 137" aria-hidden="true"><use href="#laurel-orig"/></svg>
             <div><div class="laurel-date">Nov 2013</div><div class="laurel-title">Young Child Scientist</div><div class="laurel-org">Government of India</div></div>
-            <svg class="laurel-branch right" viewBox="0 0 64 131" aria-hidden="true"><use href="#laurel-orig"/></svg>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3E. LIFE OUTSIDE WORK + ARC-STYLE QUESTIONS ACCORDION -->
-    <section class="band" id="life">
-      <div class="wrap" style="margin-bottom: 24px;">
-        <div class="sec-kicker">Outside Work</div>
-        <h2 class="sec-title">Frames &amp; quick questions.</h2>
-      </div>
-      <div class="marquee-wrap" style="margin-bottom: clamp(48px, 6vw, 76px);">
-        <div class="mq-track" id="v2Life1"></div>
-        <div class="mq-track rev" id="v2Life2"></div>
-      </div>
-
-      <div class="wrap">
-        <div class="faq-list">
-          <div class="faq-item">
-            <button class="faq-q" type="button" aria-expanded="false">
-              <span>What are you working on right now?</span>
-              <span class="faq-plus">+</span>
-            </button>
-            <div class="faq-a">I'm a UX Designer on Google TV, reimagining Gaming on TV and next-generation living-room experiences. On weekends, I build small calm macOS utilities like LookAway and draw custom display typefaces.</div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-q" type="button" aria-expanded="false">
-              <span>Are you available for design mentorship or portfolio reviews?</span>
-              <span class="faq-plus">+</span>
-            </button>
-            <div class="faq-a">Yes! I mentor product designers on ADPList and love chatting about systems thinking, portfolio storytelling, and transitioning from visual/brand design into product UX.</div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-q" type="button" aria-expanded="false">
-              <span>Can I see your NDA case studies in detail?</span>
-              <span class="faq-plus">+</span>
-            </button>
-            <div class="faq-a">Happy to walk through Monitoring Command Center, Opsgenie Migration, and stakeholder workflows live on a call. Drop me an email at uxd.siddharth@gmail.com.</div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-q" type="button" aria-expanded="false">
-              <span>What's the difference between v1 and v2?</span>
-              <span class="faq-plus">+</span>
-            </button>
-            <div class="faq-a">v1 is a light-mode editorial broadsheet with a persistent Figma canvas top bar. v2 experiments with an Arc-inspired dark hero opening, scalloped wave transition, vertical career timeline, and a floating-to-sticky section switcher.</div>
+            <svg class="laurel-branch right" viewBox="-2 0 68 137" aria-hidden="true"><use href="#laurel-orig"/></svg>
           </div>
         </div>
       </div>
@@ -1382,17 +1300,7 @@
   </footer>
 
   <script>
-    // 1. Expandable "Read my story" inside dark hero
-    const storyToggle = document.getElementById("storyToggle");
-    const heroLetter = document.getElementById("heroLetter");
-    storyToggle.addEventListener("click", () => {
-      const open = storyToggle.getAttribute("aria-expanded") === "true";
-      storyToggle.setAttribute("aria-expanded", String(!open));
-      heroLetter.classList.toggle("open", !open);
-      storyToggle.querySelector("span").textContent = open ? "Read my story" : "Close story";
-    });
-
-    // 2. Kinetic Dirtyline Masthead + Randomized Perimeter Sparkles
+    // 1. Kinetic Dirtyline Masthead + Randomized Perimeter Sparkles
     const heroName = document.getElementById("heroName");
     const heroFx = document.getElementById("heroFx");
     const fxCtx = heroFx.getContext("2d");
@@ -1621,13 +1529,12 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHero);
     fitHero();
 
-    // 3. Arc-Style Floating-to-Sticky Pill Bar + Sliding Active Pill Scrollspy
+    // 2. Arc-Style Centered Floating-to-Sticky Pill Bar (All Work · All Play · About)
     const floatingNav = document.getElementById("floatingNav");
     const floatingNavWrap = document.getElementById("floatingNavWrap");
     const pillList = document.getElementById("navPillList");
     const pillSlider = document.getElementById("navPillSlider");
-    const pillLinks = Array.from(pillList.querySelectorAll("a[data-sec]"));
-    const sections = pillLinks.map(a => document.getElementById(a.dataset.sec)).filter(Boolean);
+    const pillLinks = Array.from(pillList.querySelectorAll("a"));
 
     function movePillTo(link) {
       if (!link) return;
@@ -1638,26 +1545,20 @@
       pillSlider.style.setProperty("--pill-w", lr.width + "px");
     }
 
-    function onScrollSpy() {
+    function onStickyCheck() {
       const wrapTop = floatingNavWrap.getBoundingClientRect().top;
       floatingNav.classList.toggle("is-stuck", wrapTop <= 20);
-
-      let current = sections[0];
-      const probe = window.innerHeight * 0.32;
-      for (const sec of sections) {
-        if (sec.getBoundingClientRect().top <= probe) current = sec;
-      }
-      if (current) {
-        const match = pillLinks.find(a => a.dataset.sec === current.id);
-        if (match && !match.classList.contains("active")) movePillTo(match);
-      }
     }
-    window.addEventListener("scroll", onScrollSpy, { passive: true });
+    window.addEventListener("scroll", onStickyCheck, { passive: true });
     window.addEventListener("resize", () => movePillTo(pillList.querySelector("a.active")));
-    pillLinks.forEach(a => a.addEventListener("click", () => movePillTo(a)));
+    pillLinks.forEach(a => {
+      a.addEventListener("mouseenter", () => movePillTo(a));
+      a.addEventListener("focus", () => movePillTo(a));
+    });
+    pillList.addEventListener("mouseleave", () => movePillTo(pillLinks[0]));
     requestAnimationFrame(() => movePillTo(pillLinks[0]));
 
-    // 4. Segmented Work Filter Switcher (All | Enterprise | Mobile)
+    // 3. Segmented Work Filter Switcher (All | Enterprise | Mobile)
     const workFilterBtns = document.querySelectorAll("[data-work-filter]");
     const workCards = document.querySelectorAll("#work .work-card");
     workFilterBtns.forEach(btn => btn.addEventListener("click", () => {
@@ -1666,44 +1567,6 @@
       const f = btn.dataset.workFilter;
       workCards.forEach(c => c.classList.toggle("hidden", f !== "all" && c.dataset.wcat !== f));
     }));
-
-    // 5. Life Outside Work 2-Row Borderless Marquee
-    const life1 = [
-      "/assets/framerusercontent.com/images/tYdmKcz5SKKoffjRummAHp150.jpeg",
-      "/assets/framerusercontent.com/images/d7WKGww0aEHJfc3amPOjIsIiQk.jpeg",
-      "/assets/framerusercontent.com/images/wP4u1Abs2Re5tJIov4XbmV2wU8.jpeg",
-      "/assets/framerusercontent.com/images/VcWAgwfX78nrtI1mTqGuvdxfx7U.jpeg",
-      "/assets/framerusercontent.com/images/QS6nVcTkxzUw1KAOoINAH3wrZw.jpeg",
-      "/assets/framerusercontent.com/images/ZH0RCnbEg1H3fje0vrQn3WdA.jpeg",
-      "/assets/framerusercontent.com/images/jdsw0kWTgLmoUfmeqqTudew9ew.jpeg"
-    ];
-    const life2 = [
-      "/assets/framerusercontent.com/images/lXbcx7DFyi6QgCOZ0Vm791sjQ.jpeg",
-      "/assets/framerusercontent.com/images/qtj60P24chXwsm2XGPBnk9UuBU.jpeg",
-      "/assets/framerusercontent.com/images/u3R5qG7j12ctmtGFvvD2D9qukS4.jpeg",
-      "/assets/framerusercontent.com/images/XoWtpRyFtIYGgC81WV8gEARoP7Q.jpeg",
-      "/assets/framerusercontent.com/images/wf0St4cjAtpxFx0AcAt5iZ11o.jpeg",
-      "/assets/framerusercontent.com/images/js4jRWb8o2EcJX57nuCw1LXlbY.jpeg",
-      "/assets/framerusercontent.com/images/Ciz3htbG4QohVntmUawh9g35sE.jpeg"
-    ];
-    [["v2Life1", life1], ["v2Life2", life2]].forEach(([id, arr]) => {
-      const t = document.getElementById(id);
-      [...arr, ...arr].forEach(src => {
-        const d = document.createElement("div");
-        d.className = "mq-photo";
-        d.innerHTML = `<img src="${src}" alt="Life outside work" loading="lazy" decoding="async">`;
-        t.appendChild(d);
-      });
-    });
-
-    // 6. Arc-Style Questions Accordion
-    document.querySelectorAll(".faq-q").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const item = btn.parentElement;
-        const open = item.classList.toggle("open");
-        btn.setAttribute("aria-expanded", String(open));
-      });
-    });
   </script>
 </body>
 </html>
