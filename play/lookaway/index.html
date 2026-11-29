@@ -598,7 +598,7 @@
       transform: scaleX(0);
     }
     .style-tab.is-active.is-timing .style-tab-progress::after {
-      animation: styleTabTimer 3s linear forwards;
+      animation: styleTabTimer 4s linear forwards;
     }
     @keyframes styleTabTimer {
       from { transform: scaleX(0); }
@@ -694,11 +694,12 @@
     .style-stage-notch { z-index: 4; }
 
     .la-hud {
-      --spring: cubic-bezier(0.22, 1.14, 0.36, 1);
       position: absolute;
       left: 50%;
       top: 17.7cqw;
-      transform: translateX(-50%);
+      transform-origin: center top;
+      transform: translateX(-50%) translateY(0) scale(1, 1);
+      opacity: 1;
       width: 40.2cqw;
       height: 7.7cqw;
       padding: 0 1.45cqw;
@@ -708,56 +709,99 @@
       align-items: center;
       justify-content: space-between;
       gap: 1.45cqw;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(248, 250, 252, 0.72) 100%);
-      backdrop-filter: blur(22px) saturate(165%);
-      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      overflow: hidden;
+      /* Authentic macOS 26 Liquid Glass: high optical clarity + saturated frosted blur + specular rim */
+      background: linear-gradient(
+        165deg,
+        rgba(255, 255, 255, 0.36) 0%,
+        rgba(255, 255, 255, 0.16) 48%,
+        rgba(255, 255, 255, 0.28) 100%
+      );
+      backdrop-filter: blur(18px) saturate(215%) brightness(1.04) contrast(1.04);
+      -webkit-backdrop-filter: blur(18px) saturate(215%) brightness(1.04) contrast(1.04);
       box-shadow:
-        0 1.3cqw 2.8cqw -0.5cqw rgba(15, 23, 42, 0.16),
-        0 0.35cqw 0.8cqw rgba(15, 23, 42, 0.08),
-        inset 0 1px 1.5px rgba(255, 255, 255, 0.96),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.65);
+        0 1.35cqw 3.1cqw -0.45cqw rgba(15, 23, 42, 0.18),
+        0 0.35cqw 0.9cqw rgba(15, 23, 42, 0.08),
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.95),
+        inset 0 -1.5px 2.5px rgba(255, 255, 255, 0.48),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.62);
       font-family: "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
       transition:
-        top 0.18s var(--spring),
-        width 0.18s var(--spring),
-        height 0.18s var(--spring),
-        padding 0.18s var(--spring),
-        border-radius 0.16s ease-out,
-        background 0.14s ease-out,
-        box-shadow 0.16s ease-out;
-      will-change: width, height, top, border-radius;
+        transform 0.44s cubic-bezier(0.22, 1.15, 0.36, 1),
+        opacity 0.28s ease-out;
+      will-change: transform, opacity;
     }
 
-    /* State 2: Large Pill */
+    /* Specular Liquid Glass top highlight sheen */
+    .la-hud::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 46% 0;
+      border-radius: inherit;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.46) 0%,
+        rgba(255, 255, 255, 0.10) 65%,
+        rgba(255, 255, 255, 0.0) 100%
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+    .la-hud > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Collapse / retract state (tucks smoothly up into the top notch) */
+    .la-hud.is-collapsing {
+      transform: translateX(-50%) translateY(-6.8cqw) scale(0.78, 0.50);
+      opacity: 0;
+      transition:
+        transform 0.26s cubic-bezier(0.5, 0, 0.75, 0),
+        opacity 0.22s ease-in;
+    }
+    .la-hud.is-hidden-instant {
+      transform: translateX(-50%) translateY(-6.8cqw) scale(0.78, 0.50);
+      opacity: 0;
+      transition: none !important;
+    }
+
+    /* State 2: Large Pill (same authentic Liquid Glass) */
     .la-hud[data-style="large"] {
       top: 17.8cqw;
       width: 50.9cqw;
       height: 10.15cqw;
       padding: 0 2.05cqw;
       border-radius: 999px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(248, 250, 252, 0.74) 100%);
       box-shadow:
-        0 1.6cqw 3.4cqw -0.6cqw rgba(15, 23, 42, 0.19),
+        0 1.6cqw 3.5cqw -0.5cqw rgba(15, 23, 42, 0.20),
         0 0.45cqw 1cqw rgba(15, 23, 42, 0.09),
-        inset 0 1px 1.5px rgba(255, 255, 255, 0.96),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.68);
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.95),
+        inset 0 -1.5px 2.5px rgba(255, 255, 255, 0.48),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.65);
     }
 
-    /* State 3: Expanded Notch (tucks seamlessly behind black MacBook notch!) */
+    /* State 3: Expanded Notch (same luminous Liquid Glass anchored flush under bezel!) */
     .la-hud[data-style="notch"] {
       top: 11.15cqw;
       width: 51.4cqw;
       height: 14.35cqw;
       padding: 4.9cqw 2.4cqw 0.3cqw;
       border-radius: 0 0 2.75cqw 2.75cqw;
-      background: linear-gradient(180deg, rgba(24, 26, 31, 0.82) 0%, rgba(44, 48, 56, 0.72) 100%);
-      backdrop-filter: blur(28px) saturate(150%);
-      -webkit-backdrop-filter: blur(28px) saturate(150%);
       box-shadow:
-        0 1.8cqw 3.6cqw -0.6cqw rgba(0, 0, 0, 0.34),
-        0 0.5cqw 1.1cqw rgba(0, 0, 0, 0.18),
-        inset 0 -1px 1px rgba(255, 255, 255, 0.22),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+        0 1.7cqw 3.6cqw -0.55cqw rgba(15, 23, 42, 0.22),
+        0 0.45cqw 1.1cqw rgba(15, 23, 42, 0.10),
+        inset 0 -1.5px 2.5px rgba(255, 255, 255, 0.58),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.65);
+    }
+    .la-hud[data-style="notch"].is-collapsing {
+      transform: translateX(-50%) translateY(-14.5cqw) scale(0.96, 0.92);
+      opacity: 0;
+    }
+    .la-hud[data-style="notch"].is-hidden-instant {
+      transform: translateX(-50%) translateY(-14.5cqw) scale(0.96, 0.92);
+      opacity: 0;
+      transition: none !important;
     }
 
     .la-hud-left {
@@ -765,7 +809,6 @@
       align-items: center;
       gap: 1.5cqw;
       min-width: 0;
-      transition: gap 0.18s var(--spring);
     }
     .la-hud[data-style="large"] .la-hud-left,
     .la-hud[data-style="notch"] .la-hud-left {
@@ -780,7 +823,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: width 0.18s var(--spring), height 0.18s var(--spring);
     }
     .la-hud[data-style="large"] .la-hud-ring {
       width: 5.95cqw;
@@ -799,12 +841,8 @@
     }
     .la-ring-track {
       fill: none;
-      stroke: rgba(15, 23, 42, 0.13);
+      stroke: rgba(15, 23, 42, 0.15);
       stroke-width: 3.1;
-      transition: stroke 0.14s ease-out;
-    }
-    .la-hud[data-style="notch"] .la-ring-track {
-      stroke: rgba(255, 255, 255, 0.22);
     }
     .la-ring-prog {
       fill: none;
@@ -813,10 +851,6 @@
       stroke-linecap: round;
       stroke-dasharray: 100.53;
       stroke-dashoffset: 72;
-      transition: stroke 0.14s ease-out;
-    }
-    .la-hud[data-style="notch"] .la-ring-prog {
-      stroke: #34c8ff;
     }
     .la-ring-num {
       position: relative;
@@ -825,10 +859,9 @@
       font-weight: 700;
       color: #0f172a;
       line-height: 1;
-      transition: font-size 0.18s var(--spring), color 0.14s ease-out;
     }
     .la-hud[data-style="large"] .la-ring-num { font-size: 1.82cqw; }
-    .la-hud[data-style="notch"] .la-ring-num { font-size: 1.62cqw; color: #ffffff; }
+    .la-hud[data-style="notch"] .la-ring-num { font-size: 1.62cqw; }
 
     .la-hud-copy {
       display: flex;
@@ -843,28 +876,25 @@
       line-height: 1.15;
       color: #0f172a;
       white-space: nowrap;
-      transition: font-size 0.18s var(--spring), color 0.14s ease-out;
     }
     .la-hud[data-style="large"] .la-hud-title { font-size: 2.18cqw; }
-    .la-hud[data-style="notch"] .la-hud-title { font-size: 1.96cqw; color: #ffffff; }
+    .la-hud[data-style="notch"] .la-hud-title { font-size: 1.96cqw; }
 
     .la-hud-sub {
       font-size: 1.38cqw;
       font-weight: 500;
       line-height: 1.2;
-      color: #525866;
+      color: #475569;
       white-space: nowrap;
-      transition: font-size 0.18s var(--spring), color 0.14s ease-out;
     }
     .la-hud[data-style="large"] .la-hud-sub { font-size: 1.62cqw; }
-    .la-hud[data-style="notch"] .la-hud-sub { font-size: 1.48cqw; color: rgba(255, 255, 255, 0.78); }
+    .la-hud[data-style="notch"] .la-hud-sub { font-size: 1.48cqw; }
 
     .la-hud-actions {
       display: flex;
       align-items: center;
       gap: 0.72cqw;
       flex-shrink: 0;
-      transition: gap 0.18s var(--spring);
     }
     .la-hud[data-style="large"] .la-hud-actions { gap: 0.9cqw; }
     .la-hud[data-style="notch"] .la-hud-actions { gap: 0.8cqw; }
@@ -873,16 +903,11 @@
       width: 3.3cqw;
       height: 3.3cqw;
       border-radius: 50%;
-      background: rgba(15, 23, 42, 0.08);
+      background: rgba(15, 23, 42, 0.09);
       color: #1e2430;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition:
-        width 0.18s var(--spring),
-        height 0.18s var(--spring),
-        background 0.14s ease-out,
-        color 0.14s ease-out;
     }
     .la-hud[data-style="large"] .la-hud-circle {
       width: 4.05cqw;
@@ -891,8 +916,6 @@
     .la-hud[data-style="notch"] .la-hud-circle {
       width: 3.55cqw;
       height: 3.55cqw;
-      background: rgba(255, 255, 255, 0.16);
-      color: rgba(255, 255, 255, 0.94);
     }
     .la-hud-circle svg {
       width: 46%;
@@ -1583,7 +1606,7 @@
             <button class="style-tab" type="button" role="tab" aria-selected="false" data-style="notch">
               <span class="style-tab-kicker">03 · Integrated</span>
               <span class="style-tab-title">Expanded Notch</span>
-              <span class="style-tab-meta">Flush dark Liquid Glass</span>
+              <span class="style-tab-meta">Flush Liquid Glass</span>
               <span class="style-tab-progress" aria-hidden="true"></span>
             </button>
           </div>
@@ -1866,7 +1889,7 @@ open LookAway.app</pre>
       syncSoundBtn();
     }
 
-    // Interactive 3-Style Live Morph Switcher (auto-cycles every 3s, click overrides & resets timer)
+    // Interactive 3-Style Switcher (4s auto-cycle: unfolds from top notch -> holds -> collapses back up -> next appears)
     const styleTabs = Array.from(document.querySelectorAll(".style-tab"));
     const hudEl = document.getElementById("lookaway-hud");
     const styleLabels = {
@@ -1874,57 +1897,91 @@ open LookAway.app</pre>
       large: "LookAway Large Pill preview",
       notch: "LookAway Expanded Notch preview"
     };
-    const CYCLE_MS = 3000;
+    const CYCLE_MS = 4000;
+    const COLLAPSE_MS = 280;
+    const HOLD_BEFORE_COLLAPSE_MS = CYCLE_MS - COLLAPSE_MS - 60;
     let activeIdx = 0;
-    let cycleTimer = null;
+    let collapseTimer = null;
+    let swapTimer = null;
+    let manualSwapTimer = null;
 
-    const activateStyle = (index, restartTimer = true) => {
-      if (!styleTabs.length) return;
-      activeIdx = ((index % styleTabs.length) + styleTabs.length) % styleTabs.length;
-      const activeTab = styleTabs[activeIdx];
-      const styleKey = activeTab.dataset.style || "compact";
+    const clearAllTimers = () => {
+      clearTimeout(collapseTimer);
+      clearTimeout(swapTimer);
+      clearTimeout(manualSwapTimer);
+    };
 
+    const syncTabsUI = (idx, startProgress) => {
       styleTabs.forEach((tab, i) => {
-        const isCurrent = i === activeIdx;
+        const isCurrent = i === idx;
         tab.classList.toggle("is-active", isCurrent);
         tab.classList.remove("is-timing");
         tab.setAttribute("aria-selected", String(isCurrent));
       });
-
-      if (hudEl) {
-        hudEl.dataset.style = styleKey;
-        hudEl.setAttribute("aria-label", styleLabels[styleKey] || "LookAway preview");
+      if (startProgress && styleTabs[idx]) {
+        void styleTabs[idx].offsetWidth;
+        styleTabs[idx].classList.add("is-timing");
       }
+    };
 
-      if (restartTimer) {
-        clearTimeout(cycleTimer);
-        // Restart the 3s tab progress bar cleanly on the next frame
-        void activeTab.offsetWidth;
-        activeTab.classList.add("is-timing");
-        cycleTimer = setTimeout(() => {
+    const presentStyleFromTop = (idx) => {
+      if (!styleTabs.length || !hudEl) return;
+      activeIdx = ((idx % styleTabs.length) + styleTabs.length) % styleTabs.length;
+      const styleKey = styleTabs[activeIdx].dataset.style || "compact";
+
+      // Snap to collapsed hidden position behind the top notch while switching style
+      hudEl.classList.remove("is-collapsing");
+      hudEl.classList.add("is-hidden-instant");
+      hudEl.dataset.style = styleKey;
+      hudEl.setAttribute("aria-label", styleLabels[styleKey] || "LookAway preview");
+      syncTabsUI(activeIdx, true);
+
+      // Force layout, then spring cleanly down from the top notch
+      void hudEl.offsetWidth;
+      hudEl.classList.remove("is-hidden-instant");
+
+      // Just before 4s finishes, smoothly collapse back up into the top notch, then present next style
+      clearAllTimers();
+      collapseTimer = setTimeout(() => {
+        if (document.hidden) return;
+        hudEl.classList.add("is-collapsing");
+        swapTimer = setTimeout(() => {
           if (!document.hidden) {
-            activateStyle(activeIdx + 1, true);
+            presentStyleFromTop(activeIdx + 1);
           }
-        }, CYCLE_MS);
-      }
+        }, COLLAPSE_MS + 50);
+      }, HOLD_BEFORE_COLLAPSE_MS);
     };
 
     styleTabs.forEach((tab, idx) => {
       tab.addEventListener("click", () => {
-        activateStyle(idx, true);
+        if (!hudEl) return;
+        clearAllTimers();
+        if (idx === activeIdx && !hudEl.classList.contains("is-collapsing")) {
+          // Clicking active tab replays cleanly from the top
+          hudEl.classList.add("is-collapsing");
+          manualSwapTimer = setTimeout(() => presentStyleFromTop(idx), COLLAPSE_MS);
+          return;
+        }
+        // Collapse current pill/notch smoothly back up, then unfold clicked style from top
+        syncTabsUI(idx, false);
+        hudEl.classList.add("is-collapsing");
+        manualSwapTimer = setTimeout(() => {
+          presentStyleFromTop(idx);
+        }, COLLAPSE_MS);
       });
     });
 
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) {
-        clearTimeout(cycleTimer);
+        clearAllTimers();
         styleTabs.forEach((t) => t.classList.remove("is-timing"));
       } else {
-        activateStyle(activeIdx, true);
+        presentStyleFromTop(activeIdx);
       }
     });
 
-    activateStyle(0, true);
+    presentStyleFromTop(0);
   </script>
 </body>
 </html>
