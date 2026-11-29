@@ -65,6 +65,7 @@
       --dim: #8a8a94;
       --rule: rgba(17, 17, 19, 0.14);
       --rule-strong: rgba(17, 17, 19, 0.28);
+      --grid-line: rgba(17, 17, 19, 0.22);
 
       /* Figma Selection Blue & Component Purple */
       --figma-blue: #2f6bff;
@@ -481,8 +482,8 @@
     }
 
     .companies-ledger {
-      border-top: 1px solid var(--rule);
-      border-left: 1px solid var(--rule);
+      border-top: 2px solid var(--grid-line);
+      border-left: 2px solid var(--grid-line);
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       background: var(--bg-paper);
@@ -494,8 +495,8 @@
       .companies-ledger {
         grid-template-columns: 1fr;
         gap: 0;
-        border-top: 1px solid var(--rule);
-        border-left: 1px solid var(--rule);
+        border-top: 2px solid var(--grid-line);
+        border-left: 2px solid var(--grid-line);
         background: var(--bg-paper);
       }
       .company-cell,
@@ -507,8 +508,8 @@
         text-align: center;
         padding: 9px 12px;
         gap: 2px;
-        border-right: 1px solid var(--rule);
-        border-bottom: 1px solid var(--rule);
+        border-right: 2px solid var(--grid-line);
+        border-bottom: 2px solid var(--grid-line);
         background: var(--bg-paper);
       }
       .company-logo-box {
@@ -529,8 +530,8 @@
     .company-cell {
       position: relative;
       padding: 32px 20px;
-      border-right: 1px solid var(--rule);
-      border-bottom: 1px solid var(--rule);
+      border-right: 2px solid var(--grid-line);
+      border-bottom: 2px solid var(--grid-line);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -640,8 +641,8 @@
     .work-grid {
       display: grid;
       grid-template-columns: repeat(12, minmax(0, 1fr));
-      border-top: 1px solid var(--rule);
-      border-left: 1px solid var(--rule);
+      border-top: 2px solid var(--grid-line);
+      border-left: 2px solid var(--grid-line);
       background: var(--bg-paper);
     }
 
@@ -652,8 +653,8 @@
       flex-direction: column;
       justify-content: space-between;
       padding: clamp(20px, 2.4vw, 32px);
-      border-right: 1px solid var(--rule);
-      border-bottom: 1px solid var(--rule);
+      border-right: 2px solid var(--grid-line);
+      border-bottom: 2px solid var(--grid-line);
       background: var(--bg-paper);
       cursor: pointer;
       transition: background 0.25s ease;
@@ -951,8 +952,8 @@
     .footer-icon-grid {
       display: grid;
       grid-template-columns: repeat(4, 52px);
-      border-top: 1px solid var(--rule);
-      border-left: 1px solid var(--rule);
+      border-top: 2px solid var(--grid-line);
+      border-left: 2px solid var(--grid-line);
       width: fit-content;
       flex-shrink: 0;
     }
@@ -964,8 +965,8 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      border-right: 1px solid var(--rule);
-      border-bottom: 1px solid var(--rule);
+      border-right: 2px solid var(--grid-line);
+      border-bottom: 2px solid var(--grid-line);
       color: var(--ink);
       background: var(--bg-paper);
       transition: background 0.2s ease, color 0.2s ease;
