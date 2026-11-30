@@ -1515,7 +1515,15 @@
     .footer-icon-grid a:first-of-type:hover::after { transform: translateX(0) translateY(0); }
     .footer-icon-grid a:last-of-type::after { left: auto; right: 0; transform: translateX(0) translateY(4px); }
     .footer-icon-grid a:last-of-type:hover::after { transform: translateX(0) translateY(0); }
+  
+    /* FX mobile metrics */
+    @media (max-width: 640px) {
+      .wc-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 12px; }
+      .wc-metrics .m-val { font-size: 27px; }
+      .showcase-header { gap: 16px; align-items: center; }
+    }
   </style>
+  <link rel="stylesheet" href="/assets/figma-fx.css" />
 </head>
 <body>
   <!-- 1. MINIMAL TOP BAR (Curiosity as a service ↔ Scroll-reveal Dirtyline Name) -->
@@ -2792,5 +2800,6 @@
     closeBtn.addEventListener("click", closeReader);
     window.addEventListener("keydown", (e) => { if (e.key === "Escape") closeReader(); });
   </script>
+  <script src="/assets/figma-fx.js" defer></script>
 </body>
 </html>

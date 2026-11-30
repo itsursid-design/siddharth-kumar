@@ -1,0 +1,152 @@
+/* ==========================================================================
+   Shared Figma FX layer (loaded on every public page)
+   - Unified 4-sided blue selection frame on hover
+   - W x H dimension pill (desktop pointer only)
+   - Option / Alt red-line spacing inspector (desktop pointer only)
+   - Copy-email toast
+   - Purple component frame on the footer social grid everywhere
+   ========================================================================== */
+:root {
+  --fx-blue: #2f6bff;
+  --fx-red: #f24822;
+  --fx-purple: #9747ff;
+}
+
+/* Consistent header wordmark size on every page */
+.top-bar .brand,
+.top-bar .nav-brand,
+.top-bar .nav-brand-scroll { font-size: 24px !important; }
+
+/* 1. Unified selection frame: drawn on an overlay so child backgrounds never clip it */
+.work-cell, .card, .stat-cell, .spec-cell, .step-cell, .laurel-cell,
+.exp-row, .continent-cell, .mini-stat, .book-cell, .watch-cell {
+  position: relative;
+}
+.work-cell::after, .card::after, .stat-cell::after, .spec-cell::after,
+.step-cell::after, .laurel-cell::after, .exp-row::after, .continent-cell::after,
+.mini-stat::after, .book-cell::after, .watch-cell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid transparent;
+  pointer-events: none;
+  z-index: 8;
+  transition: border-color 0.18s ease;
+}
+.work-cell:hover, .card:hover, .stat-cell:hover, .spec-cell:hover,
+.step-cell:hover, .laurel-cell:hover, .exp-row:hover, .continent-cell:hover,
+.mini-stat:hover, .book-cell:hover, .watch-cell:hover {
+  box-shadow: none !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  .work-cell:hover::after, .card:hover::after, .stat-cell:hover::after,
+  .spec-cell:hover::after, .step-cell:hover::after, .laurel-cell:hover::after,
+  .exp-row:hover::after, .continent-cell:hover::after, .mini-stat:hover::after,
+  .book-cell:hover::after, .watch-cell:hover::after,
+  .continent-cell.is-active::after {
+    border-color: var(--fx-blue);
+  }
+}
+.continent-cell.is-active::after { border-color: var(--fx-blue); }
+
+/* 2. W x H dimension pill */
+.fx-dim {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 95;
+  pointer-events: none;
+  padding: 4px 7px;
+  border-radius: 3px;
+  background: var(--fx-blue);
+  color: #ffffff;
+  font: 600 10.5px/1 "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate3d(var(--x, 0), var(--y, 0), 0) translateX(-50%) translateY(4px);
+  transition: opacity 0.14s ease, transform 0.14s ease;
+  will-change: transform, opacity;
+}
+.fx-dim.is-on {
+  opacity: 1;
+  transform: translate3d(var(--x, 0), var(--y, 0), 0) translateX(-50%);
+}
+
+/* 3. Red-line spacing inspector */
+.fx-measure {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 94;
+  pointer-events: none;
+  display: none;
+}
+.fx-measure.is-on { display: block; }
+.fx-measure .fx-box { fill: none; stroke: var(--fx-red); stroke-width: 1; }
+.fx-measure .fx-box-n { fill: none; stroke: var(--fx-red); stroke-width: 1; stroke-dasharray: 3 3; opacity: 0.7; }
+.fx-measure .fx-line { stroke: var(--fx-red); stroke-width: 1; }
+.fx-measure .fx-tag-bg { fill: var(--fx-red); }
+.fx-measure .fx-tag {
+  fill: #ffffff;
+  font: 600 10px "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.fx-hint kbd {
+  font: inherit;
+  padding: 1px 5px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  margin: 0 2px;
+}
+body.fx-measuring { cursor: crosshair; }
+@media (max-width: 768px), (hover: none), (pointer: coarse) {
+  .fx-hint, .fx-dim, .fx-measure { display: none !important; }
+}
+
+/* 4. Toast */
+.fx-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 96;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: #1e1e1e;
+  color: #ffffff;
+  font: 500 12.5px/1.3 "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+  opacity: 0;
+  transform: translate(-50%, 10px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+}
+.fx-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+/* 5. Footer social grid: purple component frame on every page */
+footer .footer-icon-grid {
+  position: relative;
+  outline: 2px solid rgba(151, 71, 255, 0.92) !important;
+  outline-offset: -1px;
+}
+footer .footer-icon-grid .figma-node {
+  display: block !important;
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: #ffffff;
+  border: 2px solid var(--fx-purple);
+  border-radius: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+footer .footer-icon-grid .figma-node.tl { top: -4.5px; left: -4.5px; }
+footer .footer-icon-grid .figma-node.tr { top: -4.5px; right: -4.5px; }
+footer .footer-icon-grid .figma-node.bl { bottom: -4.5px; left: -4.5px; }
+footer .footer-icon-grid .figma-node.br { bottom: -4.5px; right: -4.5px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-dim, .fx-toast { transition: none; }
+}

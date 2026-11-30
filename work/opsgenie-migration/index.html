@@ -498,9 +498,14 @@
     }
     .hero-cover img {
       width: 100%;
-      max-height: 600px;
+      aspect-ratio: 21 / 9;
+      height: auto;
       object-fit: cover;
+      object-position: center 46%;
       display: block;
+    }
+    @media (max-width: 720px) {
+      .hero-cover img { aspect-ratio: 16 / 10; }
     }
 
     .nda-banner {
@@ -625,12 +630,112 @@
       background: #ffffff;
       border-bottom: 2px solid var(--grid-line);
     }
-    .map-visual img {
+    .map-canvas {
+      position: relative;
       width: 100%;
-      max-height: 440px;
-      object-fit: contain;
+      max-width: 920px;
+      margin: 0 auto;
+      aspect-ratio: 2000 / 958;
+    }
+    .map-canvas img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       display: block;
     }
+    .map-arcs {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .map-arcs path {
+      fill: none;
+      stroke: var(--figma-blue);
+      stroke-width: 3;
+      stroke-dasharray: 10 10;
+      opacity: 0.45;
+      vector-effect: non-scaling-stroke;
+    }
+    .map-pin {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: 28px;
+      height: 28px;
+      margin: -14px 0 0 -14px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      z-index: 2;
+    }
+    .map-pin .dot {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 12px;
+      height: 12px;
+      margin: -6px 0 0 -6px;
+      background: #ffffff;
+      border: 3px solid var(--figma-blue);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .map-pin .ring {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 12px;
+      height: 12px;
+      margin: -6px 0 0 -6px;
+      border: 2px solid var(--figma-blue);
+      opacity: 0;
+    }
+    .map-pin .label {
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 4px);
+      transform: translate(-50%, 4px);
+      padding: 4px 7px;
+      border-radius: 3px;
+      background: var(--figma-blue);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .map-pin.is-active .dot { transform: scale(1.35); background: var(--figma-blue); }
+    .map-pin.is-active .label { opacity: 1; transform: translate(-50%, 0); }
+    .map-pin.is-active .ring { animation: pin-ring 1.6s ease-out infinite; }
+    .map-pin.edge-left .label { left: 0; transform: translate(-6px, 4px); }
+    .map-pin.edge-left.is-active .label { transform: translate(-6px, 0); }
+    .map-pin.edge-right .label { left: auto; right: 0; transform: translate(6px, 4px); }
+    .map-pin.edge-right.is-active .label { transform: translate(6px, 0); }
+    @keyframes pin-ring {
+      0% { transform: scale(1); opacity: 0.8; }
+      100% { transform: scale(3.2); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .map-pin.is-active .ring { animation: none; }
+    }
+    .continent-cell { cursor: pointer; }
+    .continent-cell.is-active { background: #ffffff; }
+    .continent-tz {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--dim);
+      font-variant-numeric: tabular-nums;
+    }
+    .continent-cell.is-active .continent-tz { color: var(--figma-blue); }
     .continent-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -950,6 +1055,7 @@
       .head-actions .figma-btn, .cta-row .figma-btn { flex: 1 1 100%; white-space: normal; text-align: center; }
     }
   </style>
+  <link rel="stylesheet" href="/assets/figma-fx.css" />
 </head>
 <body>
   <!-- Sticky Navigation Bar -->
@@ -1068,13 +1174,24 @@
 
         <div class="map-frame">
           <div class="map-visual">
-            <img src="/assets/framerusercontent.com/images/xJ6peMcM9pezCIER0AKsUfJo0k.png" alt="Global collaboration map across San Francisco, Turkiye, India, and Sydney" loading="lazy" />
+            <div class="map-canvas">
+              <img src="/assets/framerusercontent.com/images/xJ6peMcM9pezCIER0AKsUfJo0k.png" alt="Global collaboration map across San Francisco, Turkiye, India, and Sydney" loading="lazy" />
+              <svg class="map-arcs" viewBox="0 0 2000 958" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M138 287 Q 575 40 1012 258" />
+                <path d="M1012 258 Q 1150 300 1290 442" />
+                <path d="M1290 442 Q 1600 520 1722 777" />
+              </svg>
+              <button type="button" class="map-pin edge-left" data-hub="0" style="--x: 6.9%; --y: 30%;" aria-label="San Francisco, USA"><span class="ring"></span><span class="dot"></span><span class="label">San Francisco · UTC−8</span></button>
+              <button type="button" class="map-pin" data-hub="1" style="--x: 50.6%; --y: 26.9%;" aria-label="Turkiye"><span class="ring"></span><span class="dot"></span><span class="label">Turkiye · UTC+3</span></button>
+              <button type="button" class="map-pin" data-hub="2" style="--x: 64.5%; --y: 46.1%;" aria-label="Bangalore, India"><span class="ring"></span><span class="dot"></span><span class="label">Bangalore · UTC+5:30</span></button>
+              <button type="button" class="map-pin edge-right" data-hub="3" style="--x: 86.1%; --y: 81.1%;" aria-label="Sydney, Australia"><span class="ring"></span><span class="dot"></span><span class="label">Sydney · UTC+10</span></button>
+            </div>
           </div>
           <div class="continent-grid">
-            <div class="continent-cell"><div class="continent-hub">North America</div><h3>San Francisco, USA</h3><p>Marketing &amp; Go-to-Market</p></div>
-            <div class="continent-cell"><div class="continent-hub">Europe / Eurasia</div><h3>Turkiye</h3><p>Engineering + Core Design</p></div>
-            <div class="continent-cell"><div class="continent-hub">Asia</div><h3>India</h3><p>Product Design + Product</p></div>
-            <div class="continent-cell"><div class="continent-hub">Oceania</div><h3>Sydney, Australia</h3><p>Commerce + Legal + Business</p></div>
+            <div class="continent-cell" data-hub="0" tabindex="0"><div class="continent-hub">North America</div><h3>San Francisco, USA</h3><p>Marketing &amp; Go-to-Market</p><span class="continent-tz">UTC−8</span></div>
+            <div class="continent-cell" data-hub="1" tabindex="0"><div class="continent-hub">Europe / Eurasia</div><h3>Turkiye</h3><p>Engineering + Core Design</p><span class="continent-tz">UTC+3</span></div>
+            <div class="continent-cell" data-hub="2" tabindex="0"><div class="continent-hub">Asia</div><h3>India</h3><p>Product Design + Product</p><span class="continent-tz">UTC+5:30</span></div>
+            <div class="continent-cell" data-hub="3" tabindex="0"><div class="continent-hub">Oceania</div><h3>Sydney, Australia</h3><p>Commerce + Legal + Business</p><span class="continent-tz">UTC+10</span></div>
           </div>
         </div>
 
@@ -1195,6 +1312,7 @@
           <a class="footer-email" href="mailto:uxd.siddharth@gmail.com">uxd.siddharth@gmail.com ↗</a>
         </div>
         <div class="footer-icon-grid figma-frame" aria-label="Social links">
+          <span class="figma-node tl"></span><span class="figma-node tr"></span><span class="figma-node bl"></span><span class="figma-node br"></span>
           <a href="https://www.linkedin.com/in/itsursid/" target="_blank" rel="noopener" aria-label="LinkedIn" data-tooltip="LinkedIn">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z"/></svg>
           </a>
@@ -1220,5 +1338,31 @@
       </div>
     </div>
   </footer>
+  <script>
+    (function () {
+      var pins = document.querySelectorAll(".map-pin");
+      var cells = document.querySelectorAll(".continent-cell[data-hub]");
+      var locked = -1;
+      function setActive(i) {
+        pins.forEach(function (p) { p.classList.toggle("is-active", +p.dataset.hub === i); });
+        cells.forEach(function (c) { c.classList.toggle("is-active", +c.dataset.hub === i); });
+      }
+      function bind(nodes) {
+        nodes.forEach(function (n) {
+          var i = +n.dataset.hub;
+          n.addEventListener("mouseenter", function () { setActive(i); });
+          n.addEventListener("mouseleave", function () { setActive(locked); });
+          n.addEventListener("focus", function () { setActive(i); });
+          n.addEventListener("click", function () { locked = locked === i ? -1 : i; setActive(locked); });
+          n.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); locked = locked === i ? -1 : i; setActive(locked); }
+          });
+        });
+      }
+      bind(pins); bind(cells);
+      locked = 2; setActive(2);
+    })();
+  </script>
+  <script src="/assets/figma-fx.js" defer></script>
 </body>
 </html>

@@ -690,6 +690,7 @@
     .footer-icon-grid a:last-of-type::after { left: auto; right: 0; transform: translateX(0) translateY(4px); }
     .footer-icon-grid a:last-of-type:hover::after { transform: translateX(0) translateY(0); }
   </style>
+  <link rel="stylesheet" href="/assets/figma-fx.css" />
 </head>
 <body>
   <div class="top-bar">
@@ -838,5 +839,6 @@
       cards.forEach(c => c.classList.toggle("hidden", f !== "all" && c.dataset.cat !== f));
     }));
   </script>
+  <script src="/assets/figma-fx.js" defer></script>
 </body>
 </html>

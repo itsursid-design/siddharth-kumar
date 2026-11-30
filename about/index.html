@@ -340,9 +340,9 @@
       display: grid;
       grid-template-columns: repeat(9, minmax(0, 1fr));
       gap: clamp(28px, 4vw, 60px);
-      align-items: center;
+      align-items: start;
     }
-    .hero-copy { grid-column: span 5; }
+    .hero-copy { grid-column: span 5; padding-top: clamp(4px, 1.2vw, 18px); }
     .hero-portrait-wrap { grid-column: span 4; }
     @media (max-width: 900px) {
       .hero-grid { grid-template-columns: 1fr; }
@@ -970,6 +970,7 @@
     .footer-icon-grid a:last-of-type::after { left: auto; right: 0; transform: translateX(0) translateY(4px); }
     .footer-icon-grid a:last-of-type:hover::after { transform: translateX(0) translateY(0); }
   </style>
+  <link rel="stylesheet" href="/assets/figma-fx.css" />
 </head>
 <body>
   <!-- Original Laurel Wreath SVG Symbol from portfolio -->
@@ -1034,12 +1035,7 @@
   <!-- 2. FULL EXPERIENCE TIMELINE -->
   <section class="section">
     <div class="wrap">
-      <div class="figma-comp-tag">
-        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-          <path d="M8 0.8L10.9 3.7L8 6.6L5.1 3.7L8 0.8ZM12.3 5.1L15.2 8L12.3 10.9L9.4 8L12.3 5.1ZM8 9.4L10.9 12.3L8 15.2L5.1 12.3L8 9.4ZM3.7 5.1L6.6 8L3.7 10.9L0.8 8L3.7 5.1Z"/>
-        </svg>
-        <span>Experience</span>
-      </div>
+      <h2 class="sec-title">Experience</h2>
 
       <div class="exp-list figma-frame">
         <span class="figma-node tl"></span><span class="figma-node tr"></span>
@@ -1377,5 +1373,6 @@
       });
     });
   </script>
+  <script src="/assets/figma-fx.js" defer></script>
 </body>
 </html>
