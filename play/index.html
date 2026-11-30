@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- SEO-START -->
   <title>Play, macOS Apps & Custom Typefaces | Siddharth Kumar · Product Designer</title>
-  <meta name="description" content="Playground by Siddharth Kumar (Senior Product Designer, Bangalore): LookAway native macOS eye-rest app, original display typefaces (Deadly Sins Variable, Mura, Marth Stencil Regular), and calligraphy." />
-  <meta name="keywords" content="Siddharth Kumar Play, LookAway macOS App, Deadly Sins Typeface, Mura Typeface, Marth Stencil Regular, Type Designer India, Product Designer Side Projects" />
+  <meta name="description" content="Playground by Siddharth Kumar (Senior Product Designer, Bangalore): LookAway native macOS eye-rest app, free display typefaces (Deadly Sins Variable, Mura Bold & Petal, Paprika Variable, Marth Stencil Regular), and calligraphy." />
+  <meta name="keywords" content="Siddharth Kumar Play, LookAway macOS App, Deadly Sins Typeface, Mura Typeface, Paprika Typeface, Marth Stencil Regular, Free Display Fonts GitHub, Type Designer India" />
   <meta name="author" content="Siddharth Kumar" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="geo.region" content="IN-KA" />
@@ -159,7 +159,8 @@
         "https://www.behance.net/itsurSid",
         "https://www.instagram.com/itsursid",
         "https://adplist.org/mentors/siddharth-kumar",
-        "https://github.com/itsursid"
+        "https://github.com/itsursid",
+        "https://github.com/itsursid-design"
       ]
     },
     {
@@ -387,6 +388,32 @@
       z-index: 4;
     }
     .card.hidden { display: none; }
+    @media (min-width: 901px) {
+      .card.is-wide {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+        grid-template-rows: auto auto auto 1fr;
+        column-gap: clamp(24px, 3vw, 44px);
+        row-gap: 12px;
+        align-items: start;
+      }
+      .card.is-wide .c-media {
+        grid-column: 1;
+        grid-row: 1 / span 4;
+        height: 100%;
+        min-height: 290px;
+      }
+      .card.is-wide .c-top,
+      .card.is-wide h2,
+      .card.is-wide p,
+      .card.is-wide .c-foot {
+        grid-column: 2;
+      }
+      .card.is-wide .c-foot {
+        align-self: end;
+      }
+    }
 
     .c-top {
       display: flex;
@@ -899,7 +926,7 @@
         <span class="figma-node tl"></span><span class="figma-node tr"></span>
         <span class="figma-node bl"></span><span class="figma-node br"></span>
 
-        <a class="card" data-cat="apps" href="/play/lookaway/">
+        <a class="card is-wide" data-cat="apps" href="/play/lookaway/">
           <div class="c-top"><span>Native macOS app</span><span class="c-tag">Available for free</span></div>
           <div class="c-media lookaway-glass-cover"><div class="lookaway-glass-tile"><img src="/assets/lookaway/AppIcon.png" alt="LookAway"></div></div>
           <h2>LookAway: <em>Rest your eyes, effortlessly</em></h2>
@@ -922,12 +949,24 @@
         </a>
 
         <a class="card" data-cat="type" href="/play/mura/">
-          <div class="c-top"><span>Original Typeface</span><span class="c-tag">Behance</span></div>
+          <div class="c-top"><span>Original Typeface</span><span class="c-tag">Available for free</span></div>
           <div class="c-media"><img src="/assets/mura/mura-cover.jpg" alt="Mura Display Typeface"></div>
           <h2>Mura Display Typeface</h2>
-          <p>Custom display typeface crafted to translate heritage craft into a contemporary identity.</p>
+          <p>Breathing organic display typeface pairing Mura Bold and Mura Petal with 25 contextual alternates.</p>
           <div class="c-foot">
-            <div><div class="m-val">Aa</div><div class="m-lbl">Display Font</div></div>
+            <div><div class="m-val">Free</div><div class="m-lbl">Download</div></div>
+            <div><div class="m-val">2 Styles</div><div class="m-lbl">Bold &amp; Petal</div></div>
+          </div>
+        </a>
+
+        <a class="card" data-cat="type" href="/play/paprika/">
+          <div class="c-top"><span>Variable Typeface</span><span class="c-tag">Available for free</span></div>
+          <div class="c-media"><img src="/assets/paprika/paprika-cover.png" alt="Paprika Variable Display Typeface"></div>
+          <h2>Paprika</h2>
+          <p>Punchy variable display serif stretching from warm Regular (500) to chunky Extraheavy (1000).</p>
+          <div class="c-foot">
+            <div><div class="m-val">Free</div><div class="m-lbl">Download</div></div>
+            <div><div class="m-val">6 Weights</div><div class="m-lbl">wght 500–1000</div></div>
           </div>
         </a>
 
@@ -1046,7 +1085,14 @@
       const showGrid = f !== "calligraphy";
       playGrid.classList.toggle("hidden", !showGrid);
       if (showGrid) {
-        cards.forEach(c => c.classList.toggle("hidden", f !== "all" && c.dataset.cat !== f));
+        cards.forEach(c => {
+          c.classList.toggle("hidden", f !== "all" && c.dataset.cat !== f);
+          c.classList.remove("is-wide");
+        });
+        const visible = Array.from(cards).filter(c => !c.classList.contains("hidden"));
+        if (visible.length % 2 === 1) {
+          visible[0].classList.add("is-wide");
+        }
       }
       calligraphySection.classList.toggle("hidden", f !== "all" && f !== "calligraphy");
     }));
