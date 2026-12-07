@@ -1,18 +1,14 @@
 /* ==========================================================================
-   Shared Figma FX + Dev Mode + Mobile Touch Canvas Layer (all 13 public pages)
+   Shared Figma FX + Dev Mode + Smart Footer Layer (all 13 public pages)
+   - Pixel-locked 8x8 vector anchor boxes (.figma-node, .guide-node, .btn-node)
+     compensated for each host's exact CSS border-box / padding-box geometry
    - Unified 4-sided Figma selection frame on hover (Blue in Design, Green in Dev)
    - W x H dimension pill (desktop pointer)
-   - Universal Option / Alt red-line spacing inspector:
-       * Desktop: Hold Option / Alt (plus Option+Click 2-layer & Shift+Option card snap)
-       * Phone / Touch: On-screen virtual [⌥ Inspect] latch for 1-tap & 2-tap redlines
-   - Authentic Figma Layout Grids & Top Frame Ruler ([⊞ Guides] / Shift + G):
-       * Phone (<= 640px): 4-column iOS/Android layout grid (16px margin, 12px gutter)
-       * Tablet (641-1059px): 8-column layout grid (16px gutter)
-       * Desktop (>= 1060px): 12-column layout grid (24px gutter)
-   - Full Figma UI3 Dev Mode (Footer Switch or Shift + D):
-       * Desktop (>= 1060px): Docked full-height split-workspace Right Inspect Sidebar
-       * Mobile (<= 860px): Unified flush iOS/Android bottom sheet with drag handle,
-         3-state peek/half/expand, auto-scroll clearance, and zero duplicate bars
+   - Universal Option / Alt red-line spacing inspector + Mobile virtual [⌥] latch
+   - Authentic Figma Layout Grids & Top Frame Ruler ([⊞] / Shift + G)
+   - Icon-only Figma UI3 Mode Switch ([ ▽ | </> ]) + concise [<kbd>⌥</kbd> Inspect]
+   - Interactive Email Smart Card + 2x2 Social Smart Link Cards across all footers
+   - Refined .footer-base optical tracking (0.02em)
    ========================================================================== */
 :root {
   --fx-blue: #2f6bff;
@@ -39,13 +35,143 @@
 .tester-chip[data-case] { text-transform: none !important; }
 
 /* ==========================================================================
+   0. Pixel-Locked 8x8 Corner Anchor Boxes Across Every Frame, Guide & Button
+      Math: 2px frame stroke occupies [0..2px] inward from outer border-box
+      (centerline = +1px). An 8x8 square centered at +1px spans [-3px..+5px]
+      from outer border-box. Since CSS absolute offsets are relative to the
+      padding-box (inset by borderWidth), exact offset = -(3 + borderWidth)px.
+   ========================================================================== */
+
+/* Purple component outline sits flush over the 2px outer border ([0..2px]), never sticking 1px out */
+.work-grid.figma-frame,
+.play-grid.figma-frame,
+.portrait-card.figma-frame,
+.exp-list.figma-frame,
+.laurel-grid.figma-frame,
+.edu-grid.figma-frame,
+.books-grid.figma-frame,
+.watch-grid.figma-frame,
+footer .footer-icon-grid.figma-frame {
+  position: relative;
+  outline: 2px solid rgba(151, 71, 255, 0.92) !important;
+  outline-offset: -2px !important;
+}
+
+/* Prevent overflow:hidden frames from slicing half of their corner anchor boxes */
+.flush-media-frame.figma-frame {
+  overflow: visible !important;
+}
+
+/* Uniform 8x8 Figma vector corner handles (4x4 pure white core, 2px crisp border) */
+.figma-node,
+.guide-node,
+.btn-node {
+  box-sizing: border-box !important;
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 0 !important;
+  background: #ffffff !important;
+  pointer-events: none !important;
+  z-index: 10 !important;
+}
+.figma-node {
+  border: 2px solid var(--fx-purple) !important;
+}
+.guide-node,
+.btn-node {
+  border: 2px solid var(--fx-blue) !important;
+}
+
+/* A) Top+Left 2px-bordered grids (bt=2, bl=2, br=0, bb=0 -> -5px top/left, -3px right/bottom) */
+.work-grid > .figma-node.tl,
+.play-grid > .figma-node.tl,
+.footer-icon-grid > .figma-node.tl,
+.exp-list > .figma-node.tl,
+.laurel-grid > .figma-node.tl,
+.edu-grid > .figma-node.tl,
+.books-grid > .figma-node.tl,
+.watch-grid > .figma-node.tl,
+.steps-grid > .figma-node.tl,
+.specs-grid > .figma-node.tl,
+.install-grid > .figma-node.tl,
+.outcomes-grid > .figma-node.tl { top: -5px !important; left: -5px !important; }
+
+.work-grid > .figma-node.tr,
+.play-grid > .figma-node.tr,
+.footer-icon-grid > .figma-node.tr,
+.exp-list > .figma-node.tr,
+.laurel-grid > .figma-node.tr,
+.edu-grid > .figma-node.tr,
+.books-grid > .figma-node.tr,
+.watch-grid > .figma-node.tr,
+.steps-grid > .figma-node.tr,
+.specs-grid > .figma-node.tr,
+.install-grid > .figma-node.tr,
+.outcomes-grid > .figma-node.tr { top: -5px !important; right: -3px !important; }
+
+.work-grid > .figma-node.bl,
+.play-grid > .figma-node.bl,
+.footer-icon-grid > .figma-node.bl,
+.exp-list > .figma-node.bl,
+.laurel-grid > .figma-node.bl,
+.edu-grid > .figma-node.bl,
+.books-grid > .figma-node.bl,
+.watch-grid > .figma-node.bl,
+.steps-grid > .figma-node.bl,
+.specs-grid > .figma-node.bl,
+.install-grid > .figma-node.bl,
+.outcomes-grid > .figma-node.bl { bottom: -3px !important; left: -5px !important; }
+
+.work-grid > .figma-node.br,
+.play-grid > .figma-node.br,
+.footer-icon-grid > .figma-node.br,
+.exp-list > .figma-node.br,
+.laurel-grid > .figma-node.br,
+.edu-grid > .figma-node.br,
+.books-grid > .figma-node.br,
+.watch-grid > .figma-node.br,
+.steps-grid > .figma-node.br,
+.specs-grid > .figma-node.br,
+.install-grid > .figma-node.br,
+.outcomes-grid > .figma-node.br { bottom: -3px !important; right: -3px !important; }
+
+/* B) 1px-bordered 4-sided frames (.portrait-card: bt=bl=br=bb=1 -> -4px all around) */
+.portrait-card > .figma-node.tl { top: -4px !important; left: -4px !important; }
+.portrait-card > .figma-node.tr { top: -4px !important; right: -4px !important; }
+.portrait-card > .figma-node.bl { bottom: -4px !important; left: -4px !important; }
+.portrait-card > .figma-node.br { bottom: -4px !important; right: -4px !important; }
+
+/* C) 2px-bordered 4-sided buttons & CTAs (bt=bl=br=bb=2 -> -5px all around) */
+.figma-btn > .btn-node.tl,
+.section-more-link > .btn-node.tl { top: -5px !important; left: -5px !important; }
+.figma-btn > .btn-node.tr,
+.section-more-link > .btn-node.tr { top: -5px !important; right: -5px !important; }
+.figma-btn > .btn-node.bl,
+.section-more-link > .btn-node.bl { bottom: -5px !important; left: -5px !important; }
+.figma-btn > .btn-node.br,
+.section-more-link > .btn-node.br { bottom: -5px !important; right: -5px !important; }
+
+/* D) Top+Bottom 2px-bordered masthead guide subbar (bt=2, bb=2, bl=0, br=0 -> -5px Y, -3px X plumb-aligned) */
+.masthead-subbar > .guide-node.tl { top: -5px !important; left: -3px !important; }
+.masthead-subbar > .guide-node.tr { top: -5px !important; right: -3px !important; }
+.masthead-subbar > .guide-node.bl { bottom: -5px !important; left: -3px !important; }
+.masthead-subbar > .guide-node.br { bottom: -5px !important; right: -3px !important; }
+
+/* E) Borderless frames (.cover-borderless: bt=bl=br=bb=0 -> -3px all around) */
+.cover-borderless > .figma-node.tl { top: -3px !important; left: -3px !important; }
+.cover-borderless > .figma-node.tr { top: -3px !important; right: -3px !important; }
+.cover-borderless > .figma-node.bl { bottom: -3px !important; left: -3px !important; }
+.cover-borderless > .figma-node.br { bottom: -3px !important; right: -3px !important; }
+
+/* ==========================================================================
    1. Unified Card / Cell Selection Frame (Design Mode = Blue, Dev Mode = Green)
    ========================================================================== */
 .work-cell, .card, .stat-cell, .spec-cell, .step-cell, .laurel-cell,
 .exp-row, .continent-cell, .mini-stat, .book-cell, .watch-cell,
 .media-plate, .poster-card, .glyph-tile, .ds-plate, .explore-tile,
 .quote-cell, .impact-cell, .showcase-cell, .persona-pane, .install-pane,
-.schematic-card, .sh-cell, .email-card, .story-quote-box, .portrait-card {
+.schematic-card, .sh-cell, .email-card, .story-quote-box, .portrait-card,
+.fx-email-card, .fx-link-card {
   position: relative;
 }
 
@@ -55,7 +181,8 @@
 .media-plate::after, .poster-card::after, .glyph-tile::after, .ds-plate::after,
 .explore-tile::after, .quote-cell::after, .impact-cell::after, .showcase-cell::after,
 .persona-pane::after, .install-pane::after, .schematic-card::after, .sh-cell::after,
-.email-card::after, .story-quote-box::after, .portrait-card::after {
+.email-card::after, .story-quote-box::after, .portrait-card::after,
+.fx-email-card::after, .fx-link-card::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -99,6 +226,8 @@
   body:not(.fx-dev-mode):not(.fx-measuring) .email-card:hover::after,
   body:not(.fx-dev-mode):not(.fx-measuring) .story-quote-box:hover::after,
   body:not(.fx-dev-mode):not(.fx-measuring) .portrait-card:hover::after,
+  body:not(.fx-dev-mode):not(.fx-measuring) .fx-email-card:hover::after,
+  body:not(.fx-dev-mode):not(.fx-measuring) .fx-link-card:hover::after,
   body:not(.fx-dev-mode) .continent-cell.is-active::after {
     border-color: var(--fx-blue);
   }
@@ -108,7 +237,230 @@ body.fx-dev-mode .continent-cell.is-active::after {
 }
 
 /* ==========================================================================
-   2. W x H Dimension Pill (Design Mode Hover)
+   2. Footer Smart Contact Card + 2x2 Social Smart Link Cards + Tracking Fix
+   ========================================================================== */
+.footer-grid {
+  align-items: flex-end !important;
+}
+.footer-cta-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+.footer-cta-col .footer-h2 {
+  margin-bottom: 0 !important;
+}
+
+/* Email Smart Card */
+.fx-email-card {
+  display: inline-flex;
+  align-items: stretch;
+  height: 46px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 2px solid var(--grid-line, rgba(17, 17, 19, 0.22));
+  transition: background 0.18s ease;
+  max-width: 100%;
+}
+.fx-email-card:hover {
+  background: #ffffff;
+}
+.fx-email-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 14px;
+  color: var(--fx-ink);
+  font: 500 13.5px/1 "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  min-width: 0;
+}
+.fx-email-addr {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fx-email-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--fx-green);
+  box-shadow: 0 0 0 3px var(--fx-green-soft);
+  flex-shrink: 0;
+}
+.fx-email-copy {
+  appearance: none;
+  border: none;
+  border-left: 1.5px solid var(--fx-border);
+  background: transparent;
+  color: var(--fx-muted);
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font: 600 11px/1 "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.fx-email-copy svg {
+  width: 13px;
+  height: 13px;
+  display: block;
+  flex-shrink: 0;
+}
+.fx-email-copy:hover {
+  background: var(--fx-surface-sub);
+  color: var(--fx-ink);
+}
+.fx-email-copy.is-copied {
+  color: var(--fx-green-dark);
+  background: var(--fx-green-soft);
+}
+.fx-email-send {
+  border-left: 1.5px solid var(--fx-border);
+  width: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--fx-muted);
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.fx-email-send svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+  transition: transform 0.16s ease;
+}
+.fx-email-send:hover {
+  background: var(--fx-surface-sub);
+  color: var(--fx-blue);
+}
+.fx-email-send:hover svg {
+  transform: translate(1.5px, -1.5px);
+}
+
+/* 2x2 Social Smart Link Cards inside .footer-icon-grid.fx-smart-links */
+footer .footer-icon-grid.fx-smart-links {
+  display: grid !important;
+  grid-template-columns: repeat(2, 184px) !important;
+  border-top: 2px solid var(--grid-line, rgba(17, 17, 19, 0.22)) !important;
+  border-left: 2px solid var(--grid-line, rgba(17, 17, 19, 0.22)) !important;
+  width: fit-content !important;
+  flex-shrink: 0;
+}
+footer .footer-icon-grid.fx-smart-links a.fx-link-card {
+  width: 184px !important;
+  height: 52px !important;
+  padding: 0 13px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+  border-right: 2px solid var(--grid-line, rgba(17, 17, 19, 0.22)) !important;
+  border-bottom: 2px solid var(--grid-line, rgba(17, 17, 19, 0.22)) !important;
+  background: rgba(255, 255, 255, 0.90) !important;
+  color: var(--fx-ink) !important;
+  text-decoration: none !important;
+  transition: background 0.18s ease !important;
+}
+footer .footer-icon-grid.fx-smart-links a.fx-link-card:hover {
+  background: #ffffff !important;
+  color: var(--fx-ink) !important;
+}
+/* Suppress legacy ::after tooltip pseudo-element on upgraded smart link cards; keep ::after for selection frame */
+footer .footer-icon-grid.fx-smart-links a.fx-link-card::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  top: 0 !important;
+  transform: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  opacity: 1 !important;
+  z-index: 8 !important;
+}
+.fx-lc-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 5px;
+  background: var(--fx-surface-sub);
+  border: 1px solid rgba(17, 17, 19, 0.09);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--fx-ink);
+  flex-shrink: 0;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+footer .footer-icon-grid.fx-smart-links .fx-lc-icon svg {
+  width: 15px !important;
+  height: 15px !important;
+  display: block;
+}
+footer .footer-icon-grid.fx-smart-links a.fx-link-card:hover .fx-lc-icon {
+  background: var(--fx-blue-soft);
+  border-color: rgba(47, 107, 255, 0.28);
+  color: var(--fx-blue);
+}
+.fx-lc-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.fx-lc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+.fx-lc-name {
+  font: 600 12.5px/1.15 "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -0.01em;
+  color: var(--fx-ink);
+}
+.fx-lc-arr {
+  font: 500 11.5px/1 "Inter", sans-serif;
+  color: var(--fx-dim-ink);
+  transition: transform 0.16s ease, color 0.16s ease;
+}
+footer .footer-icon-grid.fx-smart-links a.fx-link-card:hover .fx-lc-arr {
+  color: var(--fx-blue);
+  transform: translate(1.5px, -1.5px);
+}
+.fx-lc-sub {
+  font: 400 11px/1.15 "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: 0;
+  color: var(--fx-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Fix overly wide 0.08em tracking on .footer-base strings across all 13 pages */
+.footer-base {
+  align-items: center !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.02em !important;
+}
+.footer-base > span {
+  letter-spacing: 0.02em !important;
+}
+
+/* ==========================================================================
+   3. W x H Dimension Pill (Design Mode Hover)
    ========================================================================== */
 .fx-dim {
   position: fixed;
@@ -135,7 +487,7 @@ body.fx-dev-mode .continent-cell.is-active::after {
 }
 
 /* ==========================================================================
-   3. Authentic Figma Layout Grid & Top Frame Ruler (Shift + G / Guides Button)
+   4. Authentic Figma Layout Grid & Top Frame Ruler (Shift + G / Guides Icon)
    ========================================================================== */
 .fx-guides-layer {
   position: fixed;
@@ -228,7 +580,7 @@ body.fx-guides-on .fx-guides-layer {
 }
 
 /* ==========================================================================
-   4. SVG Canvas Inspector Overlay (Option/Alt Redlines + Dev Mode Overlays)
+   5. SVG Canvas Inspector Overlay (Option/Alt Redlines + Dev Mode Overlays)
    ========================================================================== */
 .fx-measure {
   position: fixed;
@@ -274,13 +626,13 @@ body.fx-guides-on .fx-guides-layer {
 .fx-measure .fx-handle-blue {
   fill: #ffffff;
   stroke: var(--fx-blue);
-  stroke-width: 1.75;
+  stroke-width: 2;
   shape-rendering: crispEdges;
 }
 .fx-measure .fx-handle-green {
   fill: #ffffff;
   stroke: var(--fx-green);
-  stroke-width: 1.75;
+  stroke-width: 2;
   shape-rendering: crispEdges;
 }
 
@@ -358,12 +710,8 @@ body.fx-dev-mode .fx-measure .fx-box-parent {
 body.fx-measuring { cursor: crosshair; }
 
 /* ==========================================================================
-   5. Figma UI3 Footer Toolbar Switch, Guides & Virtual Touch Option Pill
+   6. Compact Icon-Only Figma UI3 Footer Controls & Shortened Option Hint
    ========================================================================== */
-.footer-base {
-  align-items: center !important;
-}
-
 .fx-footer-tools {
   display: inline-flex;
   align-items: center;
@@ -377,32 +725,64 @@ body.fx-measuring { cursor: crosshair; }
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font: 500 11px/1 "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--fx-dim-ink);
+  font: 500 11.5px/1 "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: 0 !important;
+  text-transform: none;
+  color: var(--fx-muted);
   margin-right: 2px;
 }
 .fx-hint kbd {
   display: inline-flex;
   align-items: center;
-  font: 600 10px/1 "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-  padding: 2px 5px;
+  justify-content: center;
+  min-width: 19px;
+  height: 18px;
+  font: 600 10.5px/1 "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  padding: 0 5px;
   border: 1px solid rgba(17, 17, 19, 0.22);
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.85);
   color: var(--fx-ink);
-  border-radius: 3px;
-  margin: 0 2px;
-  letter-spacing: 0.02em;
+  border-radius: 4px;
+  letter-spacing: 0;
   text-transform: none;
   box-shadow: 0 1px 0 rgba(17, 17, 19, 0.08);
 }
 
-/* Standalone Figma UI3 Tool Chip Buttons (Guides & Mobile Virtual Option) */
+/* Shared crisp hover tooltip on icon-only footer buttons */
+[data-fx-tip] {
+  position: relative;
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-fx-tip]::before {
+    content: attr(data-fx-tip);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) translateY(3px);
+    padding: 4px 7px;
+    border-radius: 4px;
+    background: #18181b;
+    color: #ffffff;
+    font: 500 10.5px/1.1 "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.14s ease, transform 0.14s ease;
+    z-index: 30;
+  }
+  [data-fx-tip]:hover::before {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* Icon-Only Figma UI3 Tool Chip Buttons (Guides & Mobile Virtual Option) */
 .fx-tool-pill {
   appearance: none;
-  height: 30px;
-  padding: 0 10px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
   border-radius: 7px;
   border: 1.5px solid var(--fx-border-strong);
   background: #ffffff;
@@ -410,17 +790,14 @@ body.fx-measuring { cursor: crosshair; }
   box-shadow: 0 1px 2px rgba(17, 17, 19, 0.05);
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font: 500 11.5px/1 "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-  letter-spacing: 0.01em;
+  justify-content: center;
   cursor: pointer;
-  white-space: nowrap;
   user-select: none;
   transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 .fx-tool-pill svg {
-  width: 13px;
-  height: 13px;
+  width: 14px;
+  height: 14px;
   display: block;
   flex-shrink: 0;
 }
@@ -429,7 +806,7 @@ body.fx-measuring { cursor: crosshair; }
   background: #f9f9f8;
 }
 .fx-tool-pill.is-guides.is-active {
-  background: rgba(242, 72, 34, 0.10);
+  background: rgba(242, 72, 34, 0.11);
   border-color: var(--fx-red);
   color: #c93312;
 }
@@ -441,20 +818,12 @@ body.fx-measuring { cursor: crosshair; }
   border-color: var(--fx-red);
   color: #ffffff;
 }
-.fx-tool-pill .fx-kbd-mini {
-  font: 600 9.5px/1 "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-  padding: 2px 4px;
-  border-radius: 3px;
-  background: rgba(17, 17, 19, 0.07);
-  color: inherit;
-  opacity: 0.85;
-  margin-left: 1px;
-}
 
-/* Authentic Figma UI3 Segmented Mode Switch (Design | </> Dev Mode) */
+/* Icon-Only Figma UI3 Segmented Mode Switch ([ ▽ | </> ]) */
 .fx-seg {
   display: inline-flex;
   align-items: center;
+  height: 32px;
   padding: 2px;
   gap: 2px;
   border-radius: 7px;
@@ -468,21 +837,19 @@ body.fx-measuring { cursor: crosshair; }
   border: none;
   background: transparent;
   color: var(--fx-muted);
-  height: 26px;
-  padding: 0 9px;
-  border-radius: 5px;
+  width: 28px;
+  height: 25px;
+  padding: 0;
+  border-radius: 4.5px;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font: 500 11.5px/1 "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-  letter-spacing: 0.01em;
+  justify-content: center;
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
-  white-space: nowrap;
 }
 .fx-seg-btn svg {
-  width: 13px;
-  height: 13px;
+  width: 14px;
+  height: 14px;
   display: block;
   flex-shrink: 0;
 }
@@ -500,22 +867,8 @@ body.fx-measuring { cursor: crosshair; }
   color: #ffffff;
   box-shadow: 0 1px 2px rgba(20, 174, 92, 0.30);
 }
-.fx-seg-btn .fx-kbd-mini {
-  font: 600 9.5px/1 "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-  padding: 2px 4px;
-  border-radius: 3px;
-  background: rgba(17, 17, 19, 0.07);
-  color: inherit;
-  opacity: 0.85;
-  margin-left: 2px;
-}
-.fx-seg-btn.is-active .fx-kbd-mini {
-  background: rgba(255, 255, 255, 0.22);
-  color: #ffffff;
-  opacity: 1;
-}
 
-/* Desktop Floating Bottom Toolbar (ONLY on > 860px when Dev Mode is ON & footer off-screen) */
+/* Desktop Floating Bottom Toolbar (shown ONLY on > 1059px when Dev Mode is ON & footer off-screen) */
 .fx-float-dock {
   position: fixed;
   left: 50%;
@@ -523,8 +876,8 @@ body.fx-measuring { cursor: crosshair; }
   z-index: 97;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 5px 6px 5px 12px;
+  gap: 6px;
+  padding: 5px 6px 5px 11px;
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(12px);
@@ -550,6 +903,7 @@ body.fx-dev-mode .fx-float-dock.is-visible {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  margin-right: 2px;
   font: 500 11.5px/1 "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   color: var(--fx-ink);
   white-space: nowrap;
@@ -562,7 +916,7 @@ body.fx-dev-mode .fx-float-dock.is-visible {
   box-shadow: 0 0 0 3px var(--fx-green-soft);
 }
 
-/* Mobile / Touch Floating Modifier Pill (shown ONLY while virtual Option or Guides is latched & footer off-screen) */
+/* Mobile / Touch Floating Modifier Pill */
 .fx-touch-pill {
   position: fixed;
   left: 50%;
@@ -619,7 +973,7 @@ body.fx-dev-mode .fx-float-dock.is-visible {
 }
 
 /* ==========================================================================
-   6. Dev Mode Workspace Split + Top-Right Ready-for-Dev Component Badges
+   7. Dev Mode Workspace Split + Top-Right Ready-for-Dev Component Badges
    ========================================================================== */
 @media (min-width: 1060px) {
   body.fx-dev-mode:not(.fx-ins-collapsed) {
@@ -633,10 +987,12 @@ body.fx-dev-mode .top-bar {
 
 body.fx-dev-mode .figma-frame,
 body.fx-dev-mode footer .footer-icon-grid {
-  outline-color: rgba(20, 174, 92, 0.88) !important;
+  outline: 2px solid rgba(20, 174, 92, 0.88) !important;
+  outline-offset: -2px !important;
 }
-body.fx-dev-mode .figma-node,
+body.fx-dev-mode .figma-frame > .figma-node,
 body.fx-dev-mode footer .footer-icon-grid .figma-node {
+  display: block !important;
   border-color: var(--fx-green) !important;
 }
 body.fx-dev-mode .masthead-subbar {
@@ -647,7 +1003,6 @@ body.fx-dev-mode .guide-node {
   border-color: var(--fx-green) !important;
 }
 
-/* Top-right placement so Ready-for-dev never competes with top-left layer tags */
 .fx-ready-badge {
   position: absolute;
   top: -22px;
@@ -678,7 +1033,7 @@ body.fx-dev-mode .fx-ready-badge {
 }
 
 /* ==========================================================================
-   7. Figma UI3 Inspect Sidebar (Desktop Right Dock / Mobile Native Bottom Sheet)
+   8. Figma UI3 Inspect Sidebar (Desktop Right Dock / Mobile Native Bottom Sheet)
    ========================================================================== */
 .fx-inspect {
   position: fixed;
@@ -702,7 +1057,6 @@ body.fx-dev-mode .fx-inspect {
   display: flex;
 }
 
-/* Mobile sheet grabber pill (hidden on desktop) */
 .fx-sheet-handle {
   display: none;
   width: 100%;
@@ -735,7 +1089,6 @@ body.fx-dev-mode .fx-inspect {
   display: none;
 }
 
-/* Inspect Top Header */
 .fx-ins-topbar {
   display: flex;
   align-items: center;
@@ -842,7 +1195,6 @@ body.fx-dev-mode .fx-inspect {
   height: 13px;
 }
 
-/* Scrollable Body */
 .fx-ins-body {
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -866,7 +1218,6 @@ body.fx-dev-mode .fx-inspect {
   color: var(--fx-muted);
 }
 
-/* Layer Header Section */
 .fx-layer-row {
   display: flex;
   align-items: center;
@@ -948,7 +1299,6 @@ body.fx-dev-mode .fx-inspect {
   flex-shrink: 0;
 }
 
-/* Interactive CSS Box Model Diagram */
 .fx-boxmodel {
   position: relative;
   padding: 18px 24px;
@@ -1008,7 +1358,6 @@ body.fx-dev-mode .fx-inspect {
 .fx-bm-v.l { left: 5px; top: 50%; transform: translateY(-50%); }
 .fx-bm-v.r { right: 5px; top: 50%; transform: translateY(-50%); }
 
-/* Key-Value Property Rows */
 .fx-prop-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -1042,7 +1391,6 @@ body.fx-dev-mode .fx-inspect {
   white-space: nowrap;
 }
 
-/* Color & Design Token Swatch Rows */
 .fx-color-row {
   display: flex;
   align-items: center;
@@ -1088,7 +1436,6 @@ body.fx-dev-mode .fx-inspect {
   flex-shrink: 0;
 }
 
-/* Generated Code Block (CSS / Tailwind) */
 .fx-code-tabs {
   display: inline-flex;
   gap: 2px;
@@ -1165,7 +1512,7 @@ body.fx-dev-mode .fx-inspect {
 }
 
 /* ==========================================================================
-   8. Toast & Footer Social Frame
+   9. Toast
    ========================================================================== */
 .fx-toast {
   position: fixed;
@@ -1192,37 +1539,14 @@ body.fx-dev-mode .fx-inspect {
 }
 .fx-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
 
-footer .footer-icon-grid {
-  position: relative;
-  outline: 2px solid rgba(151, 71, 255, 0.92) !important;
-  outline-offset: -1px;
-}
-footer .footer-icon-grid .figma-node {
-  display: block !important;
-  position: absolute;
-  width: 9px;
-  height: 9px;
-  background: #ffffff;
-  border: 2px solid var(--fx-purple);
-  border-radius: 0;
-  z-index: 5;
-  pointer-events: none;
-}
-footer .footer-icon-grid .figma-node.tl { top: -4.5px; left: -4.5px; }
-footer .footer-icon-grid .figma-node.tr { top: -4.5px; right: -4.5px; }
-footer .footer-icon-grid .figma-node.bl { bottom: -4.5px; left: -4.5px; }
-footer .footer-icon-grid .figma-node.br { bottom: -4.5px; right: -4.5px; }
-
 /* ==========================================================================
-   9. Native Figma Mobile / Phone Bottom Sheet & Touch Ergonomics (<= 1059px)
+   10. Native Figma Mobile / Phone Bottom Sheet & Smart Card Responsive Rules
    ========================================================================== */
 @media (max-width: 1059px) {
-  /* Hide duplicate floating dock on tablet/mobile: the bottom sheet IS the unified bar */
   .fx-float-dock {
     display: none !important;
   }
 
-  /* Flush anchored bottom sheet with iOS/Android drag handle */
   .fx-inspect {
     top: auto;
     left: 0;
@@ -1263,7 +1587,6 @@ footer .footer-icon-grid .figma-node.br { bottom: -4.5px; right: -4.5px; }
     padding: 0 10px 0 14px;
   }
 
-  /* Give page bottom scroll clearance so bottom sheet never traps footer content */
   body.fx-dev-mode:not(.fx-ins-collapsed) {
     padding-bottom: 42vh !important;
   }
@@ -1271,7 +1594,6 @@ footer .footer-icon-grid .figma-node.br { bottom: -4.5px; right: -4.5px; }
     padding-bottom: 54px !important;
   }
 
-  /* Keep toast near top below wavy header on mobile so it never covers bottom sheet */
   body.fx-dev-mode .fx-toast,
   body.fx-touch-alt .fx-toast,
   body.fx-guides-on .fx-toast {
@@ -1294,9 +1616,31 @@ footer .footer-icon-grid .figma-node.br { bottom: -4.5px; right: -4.5px; }
   }
 }
 
-/* Show virtual touch Option button & hide desktop keyboard hints on phone / touch */
+@media (max-width: 768px) {
+  .footer-grid {
+    align-items: stretch !important;
+  }
+  .footer-cta-col {
+    width: 100%;
+  }
+  footer .footer-icon-grid.fx-smart-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    width: 100% !important;
+  }
+  footer .footer-icon-grid.fx-smart-links a.fx-link-card {
+    width: 100% !important;
+    height: 56px !important;
+  }
+  .fx-email-card {
+    width: 100%;
+  }
+  .fx-email-main {
+    flex: 1 1 auto;
+  }
+}
+
 @media (max-width: 768px), (hover: none), (pointer: coarse) {
-  .fx-hint, .fx-dim, .fx-kbd-mini { display: none !important; }
+  .fx-hint, .fx-dim { display: none !important; }
   .fx-tool-pill.is-alt-touch { display: inline-flex; }
 }
 

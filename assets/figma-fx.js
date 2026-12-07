@@ -28,7 +28,7 @@
     ".glyph-tile", ".ds-plate", ".explore-tile", ".quote-cell",
     ".impact-cell", ".showcase-cell", ".persona-pane", ".install-pane",
     ".schematic-card", ".sh-cell", ".email-card", ".story-quote-box",
-    ".portrait-card"
+    ".portrait-card", ".fx-email-card", ".fx-link-card"
   ].join(", ");
 
   var ATOMIC_SELECTOR = [
@@ -63,7 +63,8 @@
     ".nav-brand", ".brand", ".nav-brand-scroll", ".nav-tagline-top",
     ".top-nav a", ".masthead-name", ".masthead-subbar",
     ".design-at-google", ".subbar-craft",
-    ".footer-h2", ".footer-email", ".footer-icon-grid a", ".footer-icon-grid",
+    ".footer-h2", ".footer-email", ".fx-email-card", ".fx-email-copy", ".fx-email-send",
+    ".fx-link-card", ".footer-icon-grid a", ".footer-icon-grid",
     ".meta-item", ".meta-strip", ".tab-bar"
   ].join(", ");
 
@@ -139,13 +140,79 @@
     }).catch(function () {});
   }
 
+  function flashEmailCopied(card, email) {
+    copyText(email, email + " to clipboard");
+    if (!card) return;
+    var btn = card.querySelector(".fx-email-copy");
+    if (!btn) return;
+    var lbl = btn.querySelector("span");
+    btn.classList.add("is-copied");
+    if (lbl) lbl.textContent = "Copied";
+    clearTimeout(btn._copyTimer);
+    btn._copyTimer = setTimeout(function () {
+      btn.classList.remove("is-copied");
+      if (lbl) lbl.textContent = "Copy";
+    }, 2000);
+  }
+
   document.addEventListener("click", function (e) {
-    if (devMode || touchAltLatched) return;
+    if (devMode || touchAltLatched || altHeld) return;
+    var copyBtn = e.target && e.target.closest && e.target.closest(".fx-email-copy");
+    if (copyBtn) {
+      e.preventDefault();
+      var em = copyBtn.getAttribute("data-copy-email") || "uxd.siddharth@gmail.com";
+      flashEmailCopied(copyBtn.closest(".fx-email-card"), em);
+      return;
+    }
+    var mainLink = e.target && e.target.closest && e.target.closest(".fx-email-main");
+    if (mainLink) {
+      e.preventDefault();
+      var em2 = (mainLink.getAttribute("href") || "").replace(/^mailto:/, "").split("?")[0];
+      if (em2) flashEmailCopied(mainLink.closest(".fx-email-card"), em2);
+      return;
+    }
     var a = e.target && e.target.closest && e.target.closest(".footer-email");
     if (!a) return;
     var email = (a.getAttribute("href") || "").replace(/^mailto:/, "").split("?")[0];
     if (email) copyText(email, email + " to clipboard");
   });
+
+  /* ---------- Pixel-Exact Anchor Box Calibration Across Every Box ---------- */
+  function alignAllAnchorNodes() {
+    var nodes = document.querySelectorAll(".figma-node, .guide-node, .btn-node");
+    var cache = new Map();
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i];
+      var host = n.parentElement;
+      if (!host) continue;
+      var b = cache.get(host);
+      if (!b) {
+        var cs = window.getComputedStyle(host);
+        b = {
+          t: Math.round(parseFloat(cs.borderTopWidth) || 0),
+          r: Math.round(parseFloat(cs.borderRightWidth) || 0),
+          b: Math.round(parseFloat(cs.borderBottomWidth) || 0),
+          l: Math.round(parseFloat(cs.borderLeftWidth) || 0)
+        };
+        cache.set(host, b);
+      }
+      var cl = n.classList;
+      if (cl.contains("tl")) {
+        n.style.setProperty("top", -(3 + b.t) + "px", "important");
+        n.style.setProperty("left", -(3 + b.l) + "px", "important");
+      } else if (cl.contains("tr")) {
+        n.style.setProperty("top", -(3 + b.t) + "px", "important");
+        n.style.setProperty("right", -(3 + b.r) + "px", "important");
+      } else if (cl.contains("bl")) {
+        n.style.setProperty("bottom", -(3 + b.b) + "px", "important");
+        n.style.setProperty("left", -(3 + b.l) + "px", "important");
+      } else if (cl.contains("br")) {
+        n.style.setProperty("bottom", -(3 + b.b) + "px", "important");
+        n.style.setProperty("right", -(3 + b.r) + "px", "important");
+      }
+    }
+  }
+  alignAllAnchorNodes();
 
   function isEditable(el) {
     if (!el || !el.tagName) return false;
@@ -609,16 +676,20 @@
 
   function drawSelectionHandles(r, isGreen) {
     var cls = isGreen ? "fx-handle-green" : "fx-handle-blue";
+    var l = Math.round(r.left);
+    var t = Math.round(r.top);
+    var rr = Math.round(r.right);
+    var bb = Math.round(r.bottom);
     var pts = [
-      [r.left, r.top], [r.right, r.top],
-      [r.left, r.bottom], [r.right, r.bottom]
+      [l - 3, t - 3], [rr - 5, t - 3],
+      [l - 3, bb - 5], [rr - 5, bb - 5]
     ];
     for (var i = 0; i < pts.length; i++) {
       sEl("rect", {
-        x: Math.round(pts[i][0] - 3.5),
-        y: Math.round(pts[i][1] - 3.5),
-        width: 7,
-        height: 7,
+        x: pts[i][0],
+        y: pts[i][1],
+        width: 8,
+        height: 8,
         class: cls
       });
     }
@@ -1586,8 +1657,9 @@
     btn.type = "button";
     btn.className = "fx-tool-pill is-guides";
     btn.setAttribute("aria-pressed", "false");
-    btn.title = "Toggle Figma Layout Grid & Ruler (Shift + G)";
-    btn.innerHTML = GRID_SVG + '<span>Guides</span><span class="fx-kbd-mini">\u21e7G</span>';
+    btn.setAttribute("aria-label", "Toggle Layout Grid (Shift + G)");
+    btn.setAttribute("data-fx-tip", "Guides \u00b7 \u21e7G");
+    btn.innerHTML = GRID_SVG;
     btn.addEventListener("click", function () { setGuides(!guidesOn); });
     guideButtons.push(btn);
     return btn;
@@ -1598,8 +1670,9 @@
     btn.type = "button";
     btn.className = "fx-tool-pill is-alt-touch";
     btn.setAttribute("aria-pressed", "false");
-    btn.title = "Tap elements to measure spacing (Virtual Option key)";
-    btn.innerHTML = OPT_SVG + "<span>Inspect</span>";
+    btn.setAttribute("aria-label", "Inspect Spacing");
+    btn.setAttribute("data-fx-tip", "Inspect Spacing");
+    btn.innerHTML = OPT_SVG;
     btn.addEventListener("click", function () { setTouchAlt(!touchAltLatched); });
     touchAltButtons.push(btn);
     return btn;
@@ -1615,15 +1688,17 @@
     btnDesign.type = "button";
     btnDesign.className = "fx-seg-btn is-design is-active";
     btnDesign.setAttribute("aria-pressed", "true");
-    btnDesign.title = "Design Mode";
-    btnDesign.innerHTML = DESIGN_SVG + "<span>Design</span>";
+    btnDesign.setAttribute("aria-label", "Design Mode");
+    btnDesign.setAttribute("data-fx-tip", "Design");
+    btnDesign.innerHTML = DESIGN_SVG;
 
     var btnDev = document.createElement("button");
     btnDev.type = "button";
     btnDev.className = "fx-seg-btn is-dev";
     btnDev.setAttribute("aria-pressed", "false");
-    btnDev.title = "Toggle Figma Dev Mode (Shift + D)";
-    btnDev.innerHTML = DEV_SVG + '<span>Dev Mode</span><span class="fx-kbd-mini">\u21e7D</span>';
+    btnDev.setAttribute("aria-label", "Dev Mode (Shift + D)");
+    btnDev.setAttribute("data-fx-tip", "Dev Mode \u00b7 \u21e7D");
+    btnDev.innerHTML = DEV_SVG;
 
     btnDesign.addEventListener("click", function () {
       if (touchAltLatched) setTouchAlt(false, true);
@@ -1694,9 +1769,9 @@
     }
     if (hintEl) {
       if (devMode) {
-        hintEl.innerHTML = "Click layer to pin \u00b7 <kbd>Esc</kbd> exit";
+        hintEl.innerHTML = "<kbd>Esc</kbd> Exit";
       } else {
-        hintEl.innerHTML = "Hold <kbd>" + (isMac ? "\u2325 Option" : "Alt") + "</kbd> to inspect";
+        hintEl.innerHTML = "<kbd>" + (isMac ? "\u2325" : "Alt") + "</kbd> Inspect";
       }
     }
     checkFooterVisibility();
@@ -1739,6 +1814,7 @@
 
     if (devMode) {
       ensureReadyBadges();
+      alignAllAnchorNodes();
       ensureInspectPanel();
       ensureFloatDock();
       document.body.classList.add("fx-dev-mode");
