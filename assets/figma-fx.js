@@ -177,10 +177,27 @@
     if (email) copyText(email, email + " to clipboard");
   });
 
-  /* ---------- Pixel-Exact Anchor Box Calibration Across Every Box ---------- */
+  /* ---------- Pixel-Exact Anchor Box & ::before Frame Calibration ---------- */
   function alignAllAnchorNodes() {
-    var nodes = document.querySelectorAll(".figma-node, .guide-node, .btn-node");
+    var frames = document.querySelectorAll(".figma-frame");
     var cache = new Map();
+    for (var f = 0; f < frames.length; f++) {
+      var fr = frames[f];
+      var fcs = window.getComputedStyle(fr);
+      var fb = {
+        t: Math.round(parseFloat(fcs.borderTopWidth) || 0),
+        r: Math.round(parseFloat(fcs.borderRightWidth) || 0),
+        b: Math.round(parseFloat(fcs.borderBottomWidth) || 0),
+        l: Math.round(parseFloat(fcs.borderLeftWidth) || 0)
+      };
+      cache.set(fr, fb);
+      fr.style.setProperty("--fx-bt", fb.t + "px");
+      fr.style.setProperty("--fx-br", fb.r + "px");
+      fr.style.setProperty("--fx-bb", fb.b + "px");
+      fr.style.setProperty("--fx-bl", fb.l + "px");
+    }
+
+    var nodes = document.querySelectorAll(".figma-node, .guide-node, .btn-node");
     for (var i = 0; i < nodes.length; i++) {
       var n = nodes[i];
       var host = n.parentElement;

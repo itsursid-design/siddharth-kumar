@@ -35,26 +35,75 @@
 .tester-chip[data-case] { text-transform: none !important; }
 
 /* ==========================================================================
-   0. Pixel-Locked 8x8 Corner Anchor Boxes Across Every Frame, Guide & Button
-      Math: 2px frame stroke occupies [0..2px] inward from outer border-box
-      (centerline = +1px). An 8x8 square centered at +1px spans [-3px..+5px]
-      from outer border-box. Since CSS absolute offsets are relative to the
-      padding-box (inset by borderWidth), exact offset = -(3 + borderWidth)px.
+   0. Pixel-Locked 4-Sided Purple Component Frames (::before) + 8x8 Anchor Boxes
+      Why ::before instead of CSS outline:
+      In Chromium/Blink and WebKit, negative-offset CSS `outline` paints behind
+      `position: relative` child cards or blends with parent borders, hiding
+      strokes on 2 sides. Drawing the 2px purple/green stroke via `::before`
+      at z-index: 9 (compensated by --fx-bt/br/bb/bl to the exact outer
+      border-box) guarantees all 4 sides (Top, Right, Bottom, Left) render
+      solid #9747FF in every browser engine, with 8x8 .figma-node handles
+      sitting at z-index: 11 with 0.0px center error.
    ========================================================================== */
 
-/* Purple component outline sits flush over the 2px outer border ([0..2px]), never sticking 1px out */
+.figma-frame,
+footer .footer-icon-grid {
+  position: relative;
+  outline: none !important;
+}
+
+/* Default border-width variables per frame family (refined dynamically by JS too) */
 .work-grid.figma-frame,
 .play-grid.figma-frame,
-.portrait-card.figma-frame,
 .exp-list.figma-frame,
 .laurel-grid.figma-frame,
 .edu-grid.figma-frame,
 .books-grid.figma-frame,
 .watch-grid.figma-frame,
+.steps-grid.figma-frame,
+.specs-grid.figma-frame,
+.install-grid.figma-frame,
+.outcomes-grid.figma-frame,
 footer .footer-icon-grid.figma-frame {
-  position: relative;
-  outline: 2px solid rgba(151, 71, 255, 0.92) !important;
-  outline-offset: -2px !important;
+  --fx-bt: 2px;
+  --fx-br: 0px;
+  --fx-bb: 0px;
+  --fx-bl: 2px;
+}
+.portrait-card.figma-frame {
+  --fx-bt: 1px;
+  --fx-br: 1px;
+  --fx-bb: 1px;
+  --fx-bl: 1px;
+}
+.cover-borderless.figma-frame {
+  --fx-bt: 0px;
+  --fx-br: 0px;
+  --fx-bb: 0px;
+  --fx-bl: 0px;
+}
+
+/* 4-sided solid 2px purple component stroke on all component frames */
+.work-grid.figma-frame::before,
+.play-grid.figma-frame::before,
+.portrait-card.figma-frame::before,
+.exp-list.figma-frame::before,
+.laurel-grid.figma-frame::before,
+.edu-grid.figma-frame::before,
+.books-grid.figma-frame::before,
+.watch-grid.figma-frame::before,
+footer .footer-icon-grid.figma-frame::before,
+body.fx-dev-mode .figma-frame::before {
+  content: "";
+  position: absolute;
+  top: calc(-1 * var(--fx-bt, 2px));
+  right: calc(-1 * var(--fx-br, 2px));
+  bottom: calc(-1 * var(--fx-bb, 2px));
+  left: calc(-1 * var(--fx-bl, 2px));
+  border: 2px solid var(--fx-purple);
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 9;
 }
 
 /* Prevent overflow:hidden frames from slicing half of their corner anchor boxes */
@@ -72,7 +121,7 @@ footer .footer-icon-grid.figma-frame {
   border-radius: 0 !important;
   background: #ffffff !important;
   pointer-events: none !important;
-  z-index: 10 !important;
+  z-index: 11 !important;
 }
 .figma-node {
   border: 2px solid var(--fx-purple) !important;
@@ -189,7 +238,7 @@ footer .footer-icon-grid.figma-frame {
   border-radius: inherit;
   border: 2px solid transparent;
   pointer-events: none;
-  z-index: 8;
+  z-index: 10;
   transition: border-color 0.16s ease;
 }
 
@@ -197,6 +246,7 @@ footer .footer-icon-grid.figma-frame {
 .step-cell:hover, .laurel-cell:hover, .exp-row:hover, .continent-cell:hover,
 .mini-stat:hover, .book-cell:hover, .watch-cell:hover {
   box-shadow: none !important;
+  z-index: auto !important;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -387,7 +437,7 @@ footer .footer-icon-grid.fx-smart-links a.fx-link-card::after {
   border-radius: 0 !important;
   background: transparent !important;
   opacity: 1 !important;
-  z-index: 8 !important;
+  z-index: 10 !important;
 }
 .fx-lc-icon {
   width: 28px;
@@ -987,8 +1037,11 @@ body.fx-dev-mode .top-bar {
 
 body.fx-dev-mode .figma-frame,
 body.fx-dev-mode footer .footer-icon-grid {
-  outline: 2px solid rgba(20, 174, 92, 0.88) !important;
-  outline-offset: -2px !important;
+  outline: none !important;
+}
+body.fx-dev-mode .figma-frame::before,
+body.fx-dev-mode footer .footer-icon-grid::before {
+  border-color: var(--fx-green) !important;
 }
 body.fx-dev-mode .figma-frame > .figma-node,
 body.fx-dev-mode footer .footer-icon-grid .figma-node {
