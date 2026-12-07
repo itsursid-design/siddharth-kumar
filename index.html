@@ -1516,10 +1516,47 @@
     .footer-icon-grid a:last-of-type::after { left: auto; right: 0; transform: translateX(0) translateY(4px); }
     .footer-icon-grid a:last-of-type:hover::after { transform: translateX(0) translateY(0); }
   
-    /* FX mobile metrics */
+    /* FX mobile subbar & single-line metrics */
     @media (max-width: 640px) {
-      .wc-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 12px; }
-      .wc-metrics .m-val { font-size: 27px; }
+      .masthead-subbar {
+        padding: 15px 4px;
+        flex-wrap: nowrap;
+        gap: 10px;
+      }
+      .design-at-google {
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        gap: 8px;
+        white-space: nowrap;
+      }
+      .design-at-google img {
+        height: 22px;
+      }
+      .subbar-craft {
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        white-space: nowrap;
+      }
+      .wc-metrics {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: flex-end;
+        gap: clamp(16px, 5vw, 28px);
+        width: 100%;
+      }
+      .wc-metrics > div {
+        flex: 0 1 auto;
+        min-width: 0;
+      }
+      .wc-metrics .m-val {
+        font-size: clamp(24px, 6.8vw, 28px);
+        white-space: nowrap;
+      }
+      .wc-metrics .m-lbl {
+        font-size: 9.5px;
+        letter-spacing: 0.045em;
+        white-space: nowrap;
+      }
       .showcase-header { gap: 16px; align-items: center; }
     }
   </style>
@@ -1736,7 +1773,6 @@
           <h2 class="footer-h2">Don't be shy, come say hi!</h2>
           <div class="fx-email-card">
             <a class="fx-email-main" href="mailto:uxd.siddharth@gmail.com">
-              <span class="fx-email-dot" aria-hidden="true"></span>
               <span class="fx-email-addr">uxd.siddharth@gmail.com</span>
             </a>
             <button class="fx-email-copy" type="button" data-copy-email="uxd.siddharth@gmail.com" data-fx-tip="Copy email" aria-label="Copy email address">
@@ -1984,16 +2020,31 @@
       return GOOGLE_CHAR_ACCENTS[idx];
     }
 
-    const PHYSICS_IDLE_HOLD_SEC = 5.0;   // Stay settled for 5s after last activity
-    const PHYSICS_FADE_SEC = 1.4;        // Smooth irreversible dissolve duration
-    const PHYSICS_BUCKET_PX = 5;
-    const PHYSICS_MAX_PARTICLES = 320;
+    const CONFETTI_MIN_LIFE_SEC = 5.0;   // Every confetti piece has its own 5.0s - 6.8s lifespan
+    const CONFETTI_MAX_LIFE_SEC = 6.8;
+    const CONFETTI_FADE_SEC = 0.65;      // Lightweight smooth tail dissolve
+    const PHYSICS_BUCKET_PX = 6;
+    const PHYSICS_MAX_PARTICLES = 220;
     const GOOGLE_CONFETTI_COLORS = [
       ["#4285F4", "#669DF6"], // Google Blue
       ["#EA4335", "#EE675C"], // Google Red
       ["#F9AB00", "#FBBC05"], // Google Yellow
       ["#34A853", "#5BB974"]  // Google Green
     ];
+
+    // Precomputed 8-vertex unit 4-point star (eliminates 8 cos/sin calls per star per frame)
+    const UNIT_STAR_PTS = (() => {
+      const pts = new Float32Array(16);
+      const outer = 1.32;
+      const inner = 0.34;
+      for (let k = 0; k < 8; k++) {
+        const rad = (k & 1) === 0 ? outer : inner;
+        const ang = (k * Math.PI) * 0.25;
+        pts[k * 2] = Math.cos(ang) * rad;
+        pts[k * 2 + 1] = Math.sin(ang) * rad;
+      }
+      return pts;
+    })();
 
     function pickGoogleConfettiColor() {
       const group = GOOGLE_CONFETTI_COLORS[Math.floor(Math.random() * GOOGLE_CONFETTI_COLORS.length)];
@@ -2006,6 +2057,7 @@
       const ledges = [];
 
       const addLedge = (x1, x2, y, isThin, baseHold, maxPile) => {
+        if (ledges.length >= 30) return;
         const span = Math.max(10, x2 - x1);
         if (span < 16) return;
         const count = Math.max(1, Math.ceil(span / PHYSICS_BUCKET_PX));
@@ -2070,71 +2122,56 @@
         }
       };
 
-      // 1. Blue guiding lines on the masthead sub-bar (light hold so plenty cascades down to headings & work boxes)
+      // 1. Blue guiding line on the masthead sub-bar (light hold so plenty cascades down)
       const subbar = document.querySelector(".masthead-subbar");
       if (subbar) {
         const r = subbar.getBoundingClientRect();
         if (r.width > 0) {
-          addLedge(r.left + sx, r.right + sx, r.top + sy + 1, true, 0.22, 6);
-          addLedge(r.left + sx, r.right + sx, r.bottom + sy - 1, true, 0.16, 5);
+          addLedge(r.left + sx, r.right + sx, r.top + sy + 1, true, 0.20, 5);
         }
       }
 
       // 2. Section Headings ("Selected Work", "Playground") + action buttons ("View all work", "View all play")
       document.querySelectorAll(".showcase-title").forEach((h2) => {
-        addHeadingLedges(h2, 0.23, 0.64, 9);
+        addHeadingLedges(h2, 0.23, 0.62, 8);
       });
       document.querySelectorAll(".showcase-section .section-more-link").forEach((btn) => {
         const r = btn.getBoundingClientRect();
         if (r.width > 0) {
-          addLedge(r.left + sx, r.right + sx, r.top + sy + 1, true, 0.58, 7);
+          addLedge(r.left + sx, r.right + sx, r.top + sy + 1, true, 0.52, 6);
         }
       });
 
-      // 3. Selected Work & Playground Boxes (.work-cell), inner media frames (.wc-media), badges (.wc-tag), and card headings (.wc-title)
+      // 3. Selected Work & Playground outer box top edges (.work-cell) and card headings (.wc-title)
       document.querySelectorAll("#work .work-cell, #play .work-cell").forEach((cell) => {
         if (cell.classList.contains("hidden")) return;
         const r = cell.getBoundingClientRect();
         if (r.width > 0) {
-          addLedge(r.left + sx, r.right + sx, r.top + sy + 1, false, 0.48, 10);
-        }
-        const media = cell.querySelector(".wc-media");
-        if (media) {
-          const mr = media.getBoundingClientRect();
-          if (mr.width > 0) {
-            addLedge(mr.left + sx + 2, mr.right + sx - 2, mr.top + sy + 1, false, 0.34, 8);
-          }
-        }
-        const tag = cell.querySelector(".wc-tag");
-        if (tag) {
-          const tr = tag.getBoundingClientRect();
-          if (tr.width > 0) {
-            addLedge(tr.left + sx, tr.right + sx, tr.top + sy + 1, true, 0.45, 5);
-          }
+          addLedge(r.left + sx, r.right + sx, r.top + sy + 1, false, 0.52, 9);
         }
         const title = cell.querySelector(".wc-title");
         if (title) {
-          addHeadingLedges(title, 0.24, 0.62, 8);
+          addHeadingLedges(title, 0.24, 0.54, 7);
         }
       });
 
-      // 4. Footer heading ("Don't be shy, come say hi!"), social component box, and wavy footer snow floor
+      // 4. Footer heading ("Don't be shy, come say hi!"), social component box, and wavy footer floor
       const footerH2 = document.querySelector(".footer-h2");
       if (footerH2) {
-        addHeadingLedges(footerH2, 0.19, 0.68, 9);
+        addHeadingLedges(footerH2, 0.19, 0.66, 8);
       }
       const socialGrid = document.querySelector(".footer-icon-grid");
       if (socialGrid) {
         const sr = socialGrid.getBoundingClientRect();
         if (sr.width > 0) {
-          addLedge(sr.left + sx, sr.right + sx, sr.top + sy + 1, false, 0.68, 8);
+          addLedge(sr.left + sx, sr.right + sx, sr.top + sy + 1, false, 0.64, 8);
         }
       }
       const footerEl = document.querySelector("footer");
       if (footerEl) {
         const r = footerEl.getBoundingClientRect();
         if (r.width > 0) {
-          addLedge(r.left + sx, r.right + sx, r.top + sy - 2, false, 1.0, 14);
+          addLedge(r.left + sx, r.right + sx, r.top + sy - 2, false, 0.95, 12);
         }
       }
 
@@ -2165,75 +2202,21 @@
         }
       }
       p.settled = false;
-      p.settledAge = 0;
       p.settledLedge = -1;
       p.settledBucket = -1;
       p.pileContrib = 0;
     }
 
     const scrollPhysics = {
-      lastY: window.scrollY || 0,
-      lastTime: performance.now(),
-      lastVel: 0,
-      lastBounceTime: 0
+      frameY: window.scrollY || window.pageYOffset || 0,
+      smoothVel: 0,
+      lastReleaseTime: 0
     };
-
-    function applyScrollInertiaBounce() {
-      const now = performance.now();
-      const curY = window.scrollY || window.pageYOffset || 0;
-      const dt = Math.max(0.008, Math.min(0.12, (now - scrollPhysics.lastTime) / 1000));
-      const vel = (curY - scrollPhysics.lastY) / dt; // + = scrolling down (shelves move UP), - = scrolling up
-      const accel = (vel - scrollPhysics.lastVel) / dt;
-
-      const reversedDown = scrollPhysics.lastVel < -140 && vel > 140;
-      const strongScroll = Math.abs(vel) > 680 || Math.abs(accel) > 4800 || reversedDown;
-
-      scrollPhysics.lastY = curY;
-      scrollPhysics.lastVel = vel;
-      scrollPhysics.lastTime = now;
-
-      if (!mState.particles.length) return;
-      wakeMastheadLoop();
-
-      if (!strongScroll || (now - scrollPhysics.lastBounceTime) < 85) return;
-      scrollPhysics.lastBounceTime = now;
-
-      // Convert scroll speed/jerk into a natural upward hop impulse (stronger when reversing or flicking!)
-      const rawEnergy = Math.min(1, (Math.abs(vel) / 950) + (reversedDown ? 0.45 : 0) + (Math.abs(accel) / 9000));
-      const baseHop = 52 + rawEnergy * 175;
-      let anyBounced = false;
-
-      for (const p of mState.particles) {
-        if (!p.settled || p.isFading) continue;
-        const prevLedgeIdx = p.settledLedge;
-        const prevLedge = prevLedgeIdx >= 0 ? mState.ledges[prevLedgeIdx] : null;
-        releaseParticleFromLedge(p);
-
-        // Lighter pieces hop slightly higher; heavier pieces get a tactile thud and may tumble off thin ledges
-        const lightness = Math.max(0.55, 1.35 - p.mass * 0.42);
-        const jitter = 0.72 + Math.random() * 0.56;
-        p.vy = -(baseHop * lightness * jitter);
-        p.vx += (Math.random() - 0.5) * (36 + rawEnergy * 68);
-        p.vrot = (Math.random() - 0.5) * (5 + rawEnergy * 7);
-        p.bounces = 0;
-
-        // On a sharp bounce off a thin line, some pieces can lose footing and cascade to lower elements
-        if (prevLedge && prevLedge.isThin && Math.random() < (0.14 + rawEnergy * 0.24)) {
-          p.ignoredLedges.add(prevLedgeIdx);
-        }
-        anyBounced = true;
-      }
-
-      if (anyBounced) {
-        // Keep non-fading particles alive while bouncing; already-fading particles keep dissolving
-        mState.lastActivityTime = now;
-      }
-    }
 
     function spawnCharBurst(c) {
       if (!fxCtx || prefersReducedMotion.matches) return;
       const curDocH = document.documentElement.scrollHeight;
-      if (!mState.ledges.length || (!mState.particles.length && curDocH !== mState.lastDocH)) {
+      if (!mState.ledges.length || curDocH !== mState.lastDocH) {
         measurePhysicsLedges();
       }
 
@@ -2245,19 +2228,16 @@
       const rx = Math.max(24, Math.max(c.liveW, c.wAlt) * 0.56);
       const ry = Math.max(28, mState.lineHeight * 0.44);
 
-      mState.lastActivityTime = performance.now();
-
       // Keep array bounded for rock-solid 120fps during rapid scrubbing
-      if (mState.particles.length > PHYSICS_MAX_PARTICLES - 14) {
-        const removeCount = mState.particles.length - (PHYSICS_MAX_PARTICLES - 14);
+      if (mState.particles.length > PHYSICS_MAX_PARTICLES - 12) {
+        const removeCount = mState.particles.length - (PHYSICS_MAX_PARTICLES - 12);
         for (let r = 0; r < removeCount; r++) {
           releaseParticleFromLedge(mState.particles[r]);
         }
         mState.particles.splice(0, removeCount);
       }
 
-      // Randomized across 1/3 (4), 2/3 (8), or 3/3 (12) per hover
-      const tiers = [4, 8, 12];
+      const tiers = [4, 7, 10];
       const count = tiers[Math.floor(Math.random() * tiers.length)];
       const baseAngle = Math.random() * Math.PI * 2;
       for (let i = 0; i < count; i++) {
@@ -2265,20 +2245,18 @@
         const rim = 0.84 + Math.random() * 0.28;
         const speed = 105 + Math.random() * 145;
         const roll = Math.random();
-        const kind = roll < 0.44 ? "star" : (roll < 0.74 ? "dot" : "square");
+        const kind = roll < 0.44 ? 0 : (roll < 0.74 ? 1 : 2); // 0: star, 1: dot, 2: square
         const color = pickGoogleConfettiColor();
 
-        // Distinct size & physical mass distribution (larger pieces carry more momentum)
-        const size = kind === "star"
-          ? (3.0 + Math.random() * 3.6)
-          : (2.2 + Math.random() * 3.0);
-        const normSize = Math.max(0, Math.min(1, (size - 2.2) / 4.4));
-        const mass = 0.45 + normSize * normSize * 1.25; // 0.45 (light) -> 1.70 (heavy)
-        const radius = kind === "star" ? size * 0.95 : size * 0.72;
+        const size = kind === 0
+          ? (3.0 + Math.random() * 3.5)
+          : (2.2 + Math.random() * 2.9);
+        const normSize = Math.max(0, Math.min(1, (size - 2.2) / 4.3));
+        const mass = 0.45 + normSize * normSize * 1.25;
+        const radius = kind === 0 ? size * 0.95 : size * 0.72;
 
-        // Bias initial pop slightly upward so particles arc naturally before snowfall descent
         const vx = Math.cos(angle) * speed;
-        const vy = Math.sin(angle) * speed - (28 + Math.random() * 36);
+        const vy = Math.sin(angle) * speed - (26 + Math.random() * 34);
 
         mState.particles.push({
           kind,
@@ -2294,18 +2272,15 @@
           swayPhase: Math.random() * Math.PI * 2,
           swayFreq: 1.5 + Math.random() * 1.4,
           swayAmp: (14 + Math.random() * 18) * (1.25 - normSize * 0.55),
-          restitution: 0.24 + Math.random() * 0.22,
+          restitution: 0.22 + Math.random() * 0.20,
           age: 0,
+          maxLife: CONFETTI_MIN_LIFE_SEC + Math.random() * (CONFETTI_MAX_LIFE_SEC - CONFETTI_MIN_LIFE_SEC),
           settled: false,
-          settledAge: 0,
           settledLedge: -1,
           settledBucket: -1,
           pileContrib: 0,
-          ignoredLedges: new Set(),
+          ignoreMask: 0,
           bounces: 0,
-          fadeDelay: Math.random() * 0.45,
-          isFading: false,
-          fadeElapsed: 0,
           color
         });
       }
@@ -2315,54 +2290,74 @@
       if (!fxCtx) return false;
       const list = mState.particles;
       const ledges = mState.ledges;
+      const dpr = mState.dpr || 1;
       const vw = mState.viewWidth || window.innerWidth;
       const vh = mState.viewHeight || window.innerHeight;
       const sx = window.scrollX || window.pageXOffset || 0;
       const sy = window.scrollY || window.pageYOffset || 0;
 
+      fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       fxCtx.clearRect(0, 0, vw, vh);
-      if (!list.length) return false;
 
-      const idleSec = mState.lastActivityTime ? Math.max(0, (now - mState.lastActivityTime) / 1000) : 0;
+      // Frame-synchronized scroll velocity (zero event-quantization spikes)
+      const scrollDelta = sy - scrollPhysics.frameY;
+      scrollPhysics.frameY = sy;
+      const instVel = dt > 0.001 ? (scrollDelta / dt) : 0;
+      scrollPhysics.smoothVel += (instVel - scrollPhysics.smoothVel) * Math.min(1, 14 * dt);
+      const absScrollVel = Math.abs(scrollPhysics.smoothVel);
+      const activelyScrolling = absScrollVel > 130 || Math.abs(scrollDelta) > 2.0;
+
+      if (!list.length) {
+        if (absScrollVel < 2) scrollPhysics.smoothVel = 0;
+        return false;
+      }
+
+      // On a genuine brisk scroll flick, release settled pieces ONCE and mark that ledge ignored so they cascade down instead of looping
+      if (absScrollVel > 820 && (now - scrollPhysics.lastReleaseTime) > 380) {
+        scrollPhysics.lastReleaseTime = now;
+        const energy = Math.min(1, absScrollVel / 1800);
+        for (let j = 0; j < list.length; j++) {
+          const sp = list[j];
+          if (!sp.settled) continue;
+          const prevIdx = sp.settledLedge;
+          releaseParticleFromLedge(sp);
+          if (prevIdx >= 0 && prevIdx < 31) sp.ignoreMask |= (1 << prevIdx);
+          sp.vy = 24 + energy * 65;
+          sp.vx = (Math.random() - 0.5) * (28 + energy * 42);
+          sp.vrot = (Math.random() - 0.5) * 5;
+          sp.bounces = 0;
+        }
+      }
+
       const docMaxY = (ledges.length ? ledges[ledges.length - 1].y + 260 : document.documentElement.scrollHeight + 120);
       const burstDrag = Math.exp(-4.6 * dt);
       const airDragX = Math.exp(-1.9 * dt);
       const spinDrag = Math.exp(-2.6 * dt);
 
-      let anyAlive = false;
-
       for (let i = list.length - 1; i >= 0; i--) {
         const p = list[i];
         p.age += dt;
-        if (p.settled) p.settledAge += dt;
 
-        // Hold settled particles for 5s on their box/heading (and allow lower-page travelers to finish descending)
-        if (!p.isFading && ((p.settled && p.settledAge >= PHYSICS_IDLE_HOLD_SEC && idleSec >= PHYSICS_IDLE_HOLD_SEC) || p.age >= 16.0)) {
-          p.isFading = true;
-          p.fadeElapsed = -p.fadeDelay;
+        // Hard 5.0s - 6.8s individual lifespan regardless of falling, expanding, or settled state
+        if (p.age >= p.maxLife) {
+          releaseParticleFromLedge(p);
+          list[i] = list[list.length - 1];
+          list.pop();
+          continue;
         }
 
-        let alpha = p.age < 0.08 ? (p.age / 0.08) : 1;
+        let alpha = p.age < 0.07 ? (p.age / 0.07) : 1;
         let drawScale = 1;
-        if (p.isFading) {
-          p.fadeElapsed += dt;
-          if (p.fadeElapsed > 0) {
-            const fadeT = p.fadeElapsed / PHYSICS_FADE_SEC;
-            if (fadeT >= 1) {
-              releaseParticleFromLedge(p);
-              list.splice(i, 1);
-              continue;
-            }
-            const inv = 1 - fadeT;
-            alpha *= inv * inv;
-            drawScale = 0.78 + 0.22 * inv;
-          }
+        const remLife = p.maxLife - p.age;
+        if (remLife < CONFETTI_FADE_SEC) {
+          const t = remLife / CONFETTI_FADE_SEC;
+          alpha *= t * t;
+          drawScale = 0.76 + 0.24 * t;
         }
 
         if (!p.settled) {
           const prevY = p.y;
 
-          // Phase 1: bleed initial radial burst momentum; Phase 2: snowfall gravity + flutter
           if (p.age < 0.24) {
             p.vx *= burstDrag;
             p.vy *= burstDrag;
@@ -2370,28 +2365,32 @@
             p.vx *= airDragX;
           }
 
-          // Real mass-weighted gravity + lively snowfall velocity so pieces reach Selected Work & headings cleanly
-          const gravity = 315 + p.mass * 215;
-          const terminalVy = 112 + p.mass * 118;
+          const gravity = 330 + p.mass * 225;
+          const terminalVy = 135 + p.mass * 125;
           p.vy += gravity * dt;
           if (p.vy > terminalVy) {
-            p.vy += (terminalVy - p.vy) * Math.min(1, 5.2 * dt);
+            p.vy += (terminalVy - p.vy) * Math.min(1, 5.4 * dt);
           }
 
-          // Gentle snowfall air-current drift once descending
           const flutterVx = p.vy > 10
             ? Math.sin(p.age * p.swayFreq + p.swayPhase) * p.swayAmp
             : 0;
 
           p.x += (p.vx + flutterVx) * dt;
-          p.y += p.vy * dt;
+          let dy = p.vy * dt;
+
+          // Prevent viewport-relative hover stall when downward scroll speed matches fall speed
+          if (scrollDelta > 0.5 && p.age > 0.18 && Math.abs(dy - scrollDelta) < Math.max(2.2, scrollDelta * 0.55)) {
+            dy *= 0.35;
+          }
+          p.y += dy;
           p.vrot *= spinDrag;
           p.rot += p.vrot * dt;
 
-          // Swept collision check against all measured full-page DOM ledges
-          if (p.vy > 0 && ledges.length) {
+          // Only settle onto boxes & headings when scroll is calm (never snag onto sweeping mid-scroll DOM ledges)
+          if (!activelyScrolling && p.vy > 0 && ledges.length) {
             for (let li = 0; li < ledges.length; li++) {
-              if (p.ignoredLedges.has(li)) continue;
+              if (p.ignoreMask & (1 << li)) continue;
               const ledge = ledges[li];
               if (p.x < ledge.x1 - p.radius * 0.4 || p.x > ledge.x2 + p.radius * 0.4) continue;
 
@@ -2406,18 +2405,16 @@
                 const catchProb = isLastLedge ? 1.0 : Math.max(0.10, ledge.baseHold - massPenalty - pilePenalty);
 
                 if (!isLastLedge && p.bounces === 0 && (pileH >= ledge.maxPile || Math.random() > catchProb)) {
-                  // Glances off and cascades naturally toward elements lower on the page
-                  p.ignoredLedges.add(li);
-                  p.vy = Math.max(28, p.vy * 0.48);
-                  p.vx += (Math.random() < 0.5 ? -1 : 1) * (12 + Math.random() * 24);
+                  p.ignoreMask |= (1 << li);
+                  p.vy = Math.max(30, p.vy * 0.52);
+                  p.vx += (Math.random() < 0.5 ? -1 : 1) * (12 + Math.random() * 22);
                   p.vrot += (Math.random() - 0.5) * 5;
                   continue;
                 }
 
-                // Landed on ledge: bounce softly and come to rest at natural orientation (no angle snapping!)
                 p.y = surfaceY - p.radius;
                 p.bounces++;
-                if (Math.abs(p.vy) < 36 || p.bounces >= 2) {
+                if (Math.abs(p.vy) < 38 || p.bounces >= 2) {
                   p.vy = 0;
                   p.vx = 0;
                   p.vrot = 0;
@@ -2439,58 +2436,54 @@
             }
           }
 
-          // Cull particles that fall well past the bottom-most tracked ledge
           if (p.y > docMaxY) {
-            list.splice(i, 1);
+            list[i] = list[list.length - 1];
+            list.pop();
             continue;
           }
         }
 
-        anyAlive = true;
-
-        // Draw only when visible within the viewport
         const screenX = p.x - sx;
         const screenY = p.y - sy;
-        if (screenX < -20 || screenX > vw + 20 || screenY < -20 || screenY > vh + 20) continue;
+        if (screenX < -18 || screenX > vw + 18 || screenY < -18 || screenY > vh + 18) continue;
 
         const s = p.size * drawScale;
-        fxCtx.save();
-        fxCtx.globalAlpha = Math.max(0, Math.min(1, alpha));
+        fxCtx.globalAlpha = alpha > 1 ? 1 : (alpha < 0 ? 0 : alpha);
         fxCtx.fillStyle = p.color;
-        fxCtx.translate(screenX, screenY);
-        fxCtx.rotate(p.rot);
 
-        if (p.kind === "dot") {
+        if (p.kind === 1) {
+          fxCtx.setTransform(dpr, 0, 0, dpr, screenX * dpr, screenY * dpr);
           fxCtx.beginPath();
           fxCtx.arc(0, 0, s * 0.72, 0, Math.PI * 2);
           fxCtx.fill();
-        } else if (p.kind === "square") {
-          fxCtx.fillRect(-s * 0.65, -s * 0.65, s * 1.3, s * 1.3);
         } else {
-          // 4-point crisp magic sparkle star
-          const outer = s * 1.32;
-          const inner = s * 0.34;
-          fxCtx.beginPath();
-          for (let k = 0; k < 8; k++) {
-            const rad = k % 2 === 0 ? outer : inner;
-            const ang = (k * Math.PI) / 4;
-            const px = Math.cos(ang) * rad;
-            const py = Math.sin(ang) * rad;
-            if (k === 0) fxCtx.moveTo(px, py);
-            else fxCtx.lineTo(px, py);
+          const cos = Math.cos(p.rot) * dpr;
+          const sin = Math.sin(p.rot) * dpr;
+          fxCtx.setTransform(cos, sin, -sin, cos, screenX * dpr, screenY * dpr);
+          if (p.kind === 2) {
+            const half = s * 0.65;
+            fxCtx.fillRect(-half, -half, half * 2, half * 2);
+          } else {
+            fxCtx.beginPath();
+            fxCtx.moveTo(UNIT_STAR_PTS[0] * s, UNIT_STAR_PTS[1] * s);
+            for (let k = 2; k < 16; k += 2) {
+              fxCtx.lineTo(UNIT_STAR_PTS[k] * s, UNIT_STAR_PTS[k + 1] * s);
+            }
+            fxCtx.closePath();
+            fxCtx.fill();
           }
-          fxCtx.closePath();
-          fxCtx.fill();
         }
-        fxCtx.restore();
       }
 
-      // Reset ledge heightmaps cleanly once all particles have dissolved
+      fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      fxCtx.globalAlpha = 1;
+
       if (!list.length) {
-        for (const l of ledges) l.buckets.fill(0);
+        for (let l = 0; l < ledges.length; l++) ledges[l].buckets.fill(0);
+        return false;
       }
 
-      return anyAlive;
+      return true;
     }
 
     function stepMasthead(now) {
@@ -2636,14 +2629,21 @@
       return -1;
     }
 
-    mastheadName.addEventListener("pointerenter", () => {
+    let lastPtrX = -999, lastPtrY = -999;
+
+    mastheadName.addEventListener("pointerenter", (e) => {
       mState.boxRect = mastheadName.getBoundingClientRect();
+      lastPtrX = e.clientX;
+      lastPtrY = e.clientY;
     });
 
     mastheadName.addEventListener("pointermove", (e) => {
       if (e.pointerType === "touch") return;
+      // Ignore synthetic stationary-cursor pointermove fired during scroll
+      if (Math.abs(e.clientX - lastPtrX) < 1.2 && Math.abs(e.clientY - lastPtrY) < 1.2) return;
+      lastPtrX = e.clientX;
+      lastPtrY = e.clientY;
       if (!mState.boxRect) mState.boxRect = mastheadName.getBoundingClientRect();
-      mState.lastActivityTime = performance.now();
       setActiveMastheadIdx(hitTestMasthead(e.clientX, e.clientY, true));
     });
 
@@ -2654,7 +2654,8 @@
 
     window.addEventListener("scroll", () => {
       mState.boxRect = null;
-      applyScrollInertiaBounce();
+      if (mState.activeIdx >= 0) setActiveMastheadIdx(-1);
+      if (mState.particles.length) wakeMastheadLoop();
     }, { passive: true });
 
     // Touch support: tap any character to flip its case smoothly
@@ -2673,7 +2674,15 @@
       wakeMastheadLoop();
     });
 
-    window.addEventListener("resize", fitMasthead);
+    window.addEventListener("resize", () => {
+      // Mobile browser URL-bar hide/show only changes innerHeight; avoid resetting particles mid-scroll
+      if (mState.viewWidth && Math.abs(window.innerWidth - mState.viewWidth) < 2) {
+        sizePhysicsCanvas();
+        if (mState.particles.length) wakeMastheadLoop();
+        return;
+      }
+      fitMasthead();
+    });
     window.addEventListener("load", () => {
       if (!mState.particles.length) measurePhysicsLedges();
     });

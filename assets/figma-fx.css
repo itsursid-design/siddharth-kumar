@@ -83,17 +83,10 @@ footer .footer-icon-grid.figma-frame {
   --fx-bl: 0px;
 }
 
-/* 4-sided solid 2px purple component stroke on all component frames */
-.work-grid.figma-frame::before,
-.play-grid.figma-frame::before,
-.portrait-card.figma-frame::before,
-.exp-list.figma-frame::before,
-.laurel-grid.figma-frame::before,
-.edu-grid.figma-frame::before,
-.books-grid.figma-frame::before,
-.watch-grid.figma-frame::before,
+/* 4-sided solid 2px purple component stroke on all node-anchored component frames */
+.figma-frame:has(> .figma-node)::before,
 footer .footer-icon-grid.figma-frame::before,
-body.fx-dev-mode .figma-frame::before {
+body.fx-dev-mode .figma-frame:not(.cover-borderless)::before {
   content: "";
   position: absolute;
   top: calc(-1 * var(--fx-bt, 2px));
@@ -111,10 +104,13 @@ body.fx-dev-mode .figma-frame::before {
   overflow: visible !important;
 }
 
-/* Uniform 8x8 Figma vector corner handles (4x4 pure white core, 2px crisp border) */
+/* Uniform 8x8 Figma vector corner handles (4x4 pure white core, 2px crisp border)
+   position: absolute !important prevents spans from ever falling into CSS Grid rows */
 .figma-node,
 .guide-node,
 .btn-node {
+  position: absolute !important;
+  display: block !important;
   box-sizing: border-box !important;
   width: 8px !important;
   height: 8px !important;
@@ -287,22 +283,35 @@ body.fx-dev-mode .continent-cell.is-active::after {
 }
 
 /* ==========================================================================
-   2. Footer Smart Contact Card + 2x2 Social Smart Link Cards + Tracking Fix
+   2. Centrally Aligned Footer + Smart Contact Card + Social Smart Link Cards
    ========================================================================== */
 .footer-grid {
-  align-items: flex-end !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  gap: 24px !important;
+  padding-bottom: 36px !important;
 }
 .footer-cta-col {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 14px;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  gap: 16px !important;
+  width: 100%;
 }
-.footer-cta-col .footer-h2 {
-  margin-bottom: 0 !important;
+.footer-cta-col .footer-h2,
+footer .footer-h2 {
+  font-size: clamp(36px, 4.5vw, 58px) !important;
+  line-height: 1.06 !important;
+  text-align: center !important;
+  margin: 0 auto !important;
 }
 
-/* Email Smart Card */
+/* Email Smart Card (centered, no green dot, zero descender clipping on 'g') */
 .fx-email-card {
   display: inline-flex;
   align-items: stretch;
@@ -310,7 +319,9 @@ body.fx-dev-mode .continent-cell.is-active::after {
   background: rgba(255, 255, 255, 0.92);
   border: 2px solid var(--grid-line, rgba(17, 17, 19, 0.22));
   transition: background 0.18s ease;
+  width: fit-content;
   max-width: 100%;
+  margin: 0 auto;
 }
 .fx-email-card:hover {
   background: #ffffff;
@@ -318,26 +329,21 @@ body.fx-dev-mode .continent-cell.is-active::after {
 .fx-email-main {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  padding: 0 14px;
+  padding: 0 16px;
   color: var(--fx-ink);
-  font: 500 13.5px/1 "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  font: 500 14px/1.45 "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   letter-spacing: -0.005em;
   text-decoration: none;
   min-width: 0;
 }
 .fx-email-addr {
-  overflow: hidden;
-  text-overflow: ellipsis;
+  display: block;
+  line-height: 1.45;
+  padding-bottom: 1px;
   white-space: nowrap;
-}
-.fx-email-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--fx-green);
-  box-shadow: 0 0 0 3px var(--fx-green-soft);
-  flex-shrink: 0;
+  overflow-x: hidden;
+  overflow-y: visible;
+  text-overflow: ellipsis;
 }
 .fx-email-copy {
   appearance: none;
@@ -369,22 +375,25 @@ body.fx-dev-mode .continent-cell.is-active::after {
   background: var(--fx-green-soft);
 }
 
-/* 2x2 Social Smart Link Cards inside .footer-icon-grid.fx-smart-links */
+/* Centered Social Smart Link Cards (4-across on desktop, 2x2 centered grid on mobile) */
 footer .footer-icon-grid.fx-smart-links {
   display: grid !important;
-  grid-template-columns: repeat(2, 184px) !important;
+  grid-template-columns: repeat(4, 176px) !important;
   border-top: 2px solid var(--grid-line, rgba(17, 17, 19, 0.22)) !important;
   border-left: 2px solid var(--grid-line, rgba(17, 17, 19, 0.22)) !important;
   width: fit-content !important;
+  max-width: 100%;
+  margin: 0 auto !important;
   flex-shrink: 0;
 }
 footer .footer-icon-grid.fx-smart-links a.fx-link-card {
-  width: 184px !important;
-  height: 52px !important;
+  width: 176px !important;
+  height: 54px !important;
   padding: 0 13px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: flex-start !important;
+  text-align: left !important;
   gap: 10px !important;
   border-right: 2px solid var(--grid-line, rgba(17, 17, 19, 0.22)) !important;
   border-bottom: 2px solid var(--grid-line, rgba(17, 17, 19, 0.22)) !important;
@@ -463,15 +472,22 @@ footer .footer-icon-grid.fx-smart-links a.fx-link-card:hover .fx-lc-icon {
   text-overflow: ellipsis;
 }
 
-/* Fix overly wide 0.08em tracking on .footer-base strings across all 13 pages */
+/* Centrally aligned .footer-base + optical tracking across all 13 pages */
 .footer-base {
+  display: flex !important;
+  flex-direction: column !important;
   align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  gap: 14px !important;
+  padding-top: 24px !important;
   font-size: 11px !important;
   font-weight: 500 !important;
   letter-spacing: 0.02em !important;
 }
 .footer-base > span {
   letter-spacing: 0.02em !important;
+  text-align: center !important;
 }
 
 /* ==========================================================================
@@ -730,6 +746,7 @@ body.fx-measuring { cursor: crosshair; }
 .fx-footer-tools {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   flex-wrap: wrap;
   text-transform: none;
@@ -809,10 +826,6 @@ body.fx-measuring { cursor: crosshair; }
 .fx-seg-btn[data-fx-tip]::after {
   bottom: calc(100% + 7.5px);
 }
-.fx-tool-pill.is-alt-touch[data-fx-tip]::before {
-  left: 0;
-  transform: translateX(0) translateY(3px);
-}
 [data-fx-tip]:hover::before,
 [data-fx-tip]:focus-visible::before,
 [data-fx-tip]:hover::after,
@@ -820,10 +833,6 @@ body.fx-measuring { cursor: crosshair; }
   opacity: 1;
   visibility: visible;
   transform: translateX(-50%) translateY(0);
-}
-.fx-tool-pill.is-alt-touch[data-fx-tip]:hover::before,
-.fx-tool-pill.is-alt-touch[data-fx-tip]:focus-visible::before {
-  transform: translateX(0) translateY(0);
 }
 @media (hover: none) and (pointer: coarse) {
   [data-fx-tip]::before,
@@ -1666,34 +1675,61 @@ body.fx-dev-mode .fx-inspect {
   }
 }
 
-@media (max-width: 860px) {
-  .footer-base {
-    flex-direction: column;
-    align-items: flex-start !important;
-    gap: 14px !important;
-  }
-}
-
-@media (max-width: 768px) {
-  .footer-grid {
-    align-items: stretch !important;
-  }
-  .footer-cta-col {
-    width: 100%;
-  }
+@media (max-width: 820px) {
   footer .footer-icon-grid.fx-smart-links {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     width: 100% !important;
+    max-width: 400px !important;
+    margin: 0 auto !important;
   }
   footer .footer-icon-grid.fx-smart-links a.fx-link-card {
     width: 100% !important;
     height: 56px !important;
+    padding: 0 12px !important;
+    gap: 9px !important;
   }
-  .fx-email-card {
+}
+
+/* Mobile single-line metrics, tags & crisp 2x2 meta-strip items across all pages */
+@media (max-width: 640px) {
+  .wc-metrics,
+  .c-metrics,
+  .play-grid .c-foot {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: flex-end !important;
+    gap: clamp(14px, 4.5vw, 26px) !important;
     width: 100%;
   }
-  .fx-email-main {
-    flex: 1 1 auto;
+  .wc-metrics > div,
+  .c-metrics > div,
+  .play-grid .c-foot > div {
+    min-width: 0;
+    flex: 0 1 auto;
+  }
+  .m-val {
+    font-size: clamp(24px, 6.6vw, 28px) !important;
+    white-space: nowrap !important;
+  }
+  .m-lbl {
+    font-size: 9.5px !important;
+    letter-spacing: 0.045em !important;
+    white-space: nowrap !important;
+  }
+  .wc-tag,
+  .c-tag,
+  .badge-free,
+  .badge-nda {
+    white-space: nowrap !important;
+    flex-shrink: 0;
+  }
+  .meta-strip .meta-item {
+    font-size: 10.5px !important;
+    letter-spacing: 0.02em !important;
+    padding: 8px 6px !important;
+    white-space: nowrap !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }
 
