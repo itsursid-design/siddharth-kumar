@@ -63,7 +63,7 @@
     ".nav-brand", ".brand", ".nav-brand-scroll", ".nav-tagline-top",
     ".top-nav a", ".masthead-name", ".masthead-subbar",
     ".design-at-google", ".subbar-craft",
-    ".footer-h2", ".footer-email", ".fx-email-card", ".fx-email-copy", ".fx-email-send",
+    ".footer-h2", ".footer-email", ".fx-email-card", ".fx-email-copy",
     ".fx-link-card", ".footer-icon-grid a", ".footer-icon-grid",
     ".meta-item", ".meta-strip", ".tab-bar"
   ].join(", ");
@@ -140,18 +140,22 @@
     }).catch(function () {});
   }
 
+  var COPY_EMAIL_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5V3.8A1.3 1.3 0 0 0 9.2 2.5H3.8A1.3 1.3 0 0 0 2.5 3.8v5.4a1.3 1.3 0 0 0 1.3 1.3h1.7"/></svg>';
+  var CHECK_EMAIL_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg>';
+
   function flashEmailCopied(card, email) {
     copyText(email, email + " to clipboard");
     if (!card) return;
     var btn = card.querySelector(".fx-email-copy");
     if (!btn) return;
-    var lbl = btn.querySelector("span");
     btn.classList.add("is-copied");
-    if (lbl) lbl.textContent = "Copied";
+    btn.innerHTML = CHECK_EMAIL_SVG;
+    btn.setAttribute("data-fx-tip", "Copied!");
     clearTimeout(btn._copyTimer);
     btn._copyTimer = setTimeout(function () {
       btn.classList.remove("is-copied");
-      if (lbl) lbl.textContent = "Copy";
+      btn.innerHTML = COPY_EMAIL_SVG;
+      btn.setAttribute("data-fx-tip", "Copy email");
     }, 2000);
   }
 
@@ -162,13 +166,6 @@
       e.preventDefault();
       var em = copyBtn.getAttribute("data-copy-email") || "uxd.siddharth@gmail.com";
       flashEmailCopied(copyBtn.closest(".fx-email-card"), em);
-      return;
-    }
-    var mainLink = e.target && e.target.closest && e.target.closest(".fx-email-main");
-    if (mainLink) {
-      e.preventDefault();
-      var em2 = (mainLink.getAttribute("href") || "").replace(/^mailto:/, "").split("?")[0];
-      if (em2) flashEmailCopied(mainLink.closest(".fx-email-card"), em2);
       return;
     }
     var a = e.target && e.target.closest && e.target.closest(".footer-email");
@@ -1674,8 +1671,8 @@
     btn.type = "button";
     btn.className = "fx-tool-pill is-guides";
     btn.setAttribute("aria-pressed", "false");
-    btn.setAttribute("aria-label", "Toggle Layout Grid (Shift + G)");
-    btn.setAttribute("data-fx-tip", "Guides \u00b7 \u21e7G");
+    btn.setAttribute("aria-label", "Layout guides (Shift + G)");
+    btn.setAttribute("data-fx-tip", "Layout guides \u00b7 \u21e7G");
     btn.innerHTML = GRID_SVG;
     btn.addEventListener("click", function () { setGuides(!guidesOn); });
     guideButtons.push(btn);
@@ -1687,8 +1684,8 @@
     btn.type = "button";
     btn.className = "fx-tool-pill is-alt-touch";
     btn.setAttribute("aria-pressed", "false");
-    btn.setAttribute("aria-label", "Inspect Spacing");
-    btn.setAttribute("data-fx-tip", "Inspect Spacing");
+    btn.setAttribute("aria-label", "Inspect spacing");
+    btn.setAttribute("data-fx-tip", "Inspect spacing");
     btn.innerHTML = OPT_SVG;
     btn.addEventListener("click", function () { setTouchAlt(!touchAltLatched); });
     touchAltButtons.push(btn);
@@ -1705,8 +1702,8 @@
     btnDesign.type = "button";
     btnDesign.className = "fx-seg-btn is-design is-active";
     btnDesign.setAttribute("aria-pressed", "true");
-    btnDesign.setAttribute("aria-label", "Design Mode");
-    btnDesign.setAttribute("data-fx-tip", "Design");
+    btnDesign.setAttribute("aria-label", "Design mode");
+    btnDesign.setAttribute("data-fx-tip", "Design mode");
     btnDesign.innerHTML = DESIGN_SVG;
 
     var btnDev = document.createElement("button");
@@ -1802,8 +1799,8 @@
     status.className = "fx-dock-status";
     status.innerHTML = '<span class="fx-dock-dot"></span><span>Dev Mode</span>';
     floatDock.appendChild(status);
-    floatDock.appendChild(createGuidesButton());
     floatDock.appendChild(createSegmentedControl());
+    floatDock.appendChild(createGuidesButton());
     document.body.appendChild(floatDock);
   }
 
@@ -1865,7 +1862,8 @@
     syncModeUI();
   }
 
-  /* Mount Footer Controls inside .footer-base across all 13 pages */
+  /* Mount Footer Controls inside .footer-base across all 13 pages
+     Sequence: 1. Inspect -> 2. Toggles (Design / Dev Mode) -> 3. Guides */
   if (footerBase) {
     var toolsWrap = document.createElement("div");
     toolsWrap.className = "fx-footer-tools";
@@ -1874,8 +1872,8 @@
     hintEl.className = "fx-hint";
     toolsWrap.appendChild(hintEl);
     toolsWrap.appendChild(createTouchAltButton());
-    toolsWrap.appendChild(createGuidesButton());
     toolsWrap.appendChild(createSegmentedControl());
+    toolsWrap.appendChild(createGuidesButton());
 
     footerBase.insertBefore(toolsWrap, footerBase.lastElementChild);
 

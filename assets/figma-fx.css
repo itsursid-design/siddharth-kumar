@@ -345,20 +345,18 @@ body.fx-dev-mode .continent-cell.is-active::after {
   border-left: 1.5px solid var(--fx-border);
   background: transparent;
   color: var(--fx-muted);
-  padding: 0 12px;
+  width: 44px;
+  padding: 0;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  font: 600 11px/1 "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+  justify-content: center;
+  flex-shrink: 0;
   cursor: pointer;
-  white-space: nowrap;
   transition: background 0.15s ease, color 0.15s ease;
 }
 .fx-email-copy svg {
-  width: 13px;
-  height: 13px;
+  width: 14px;
+  height: 14px;
   display: block;
   flex-shrink: 0;
 }
@@ -369,30 +367,6 @@ body.fx-dev-mode .continent-cell.is-active::after {
 .fx-email-copy.is-copied {
   color: var(--fx-green-dark);
   background: var(--fx-green-soft);
-}
-.fx-email-send {
-  border-left: 1.5px solid var(--fx-border);
-  width: 40px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--fx-muted);
-  text-decoration: none;
-  flex-shrink: 0;
-  transition: background 0.15s ease, color 0.15s ease;
-}
-.fx-email-send svg {
-  width: 14px;
-  height: 14px;
-  display: block;
-  transition: transform 0.16s ease;
-}
-.fx-email-send:hover {
-  background: var(--fx-surface-sub);
-  color: var(--fx-blue);
-}
-.fx-email-send:hover svg {
-  transform: translate(1.5px, -1.5px);
 }
 
 /* 2x2 Social Smart Link Cards inside .footer-icon-grid.fx-smart-links */
@@ -479,15 +453,6 @@ footer .footer-icon-grid.fx-smart-links a.fx-link-card:hover .fx-lc-icon {
   font: 600 12.5px/1.15 "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   letter-spacing: -0.01em;
   color: var(--fx-ink);
-}
-.fx-lc-arr {
-  font: 500 11.5px/1 "Inter", sans-serif;
-  color: var(--fx-dim-ink);
-  transition: transform 0.16s ease, color 0.16s ease;
-}
-footer .footer-icon-grid.fx-smart-links a.fx-link-card:hover .fx-lc-arr {
-  color: var(--fx-blue);
-  transform: translate(1.5px, -1.5px);
 }
 .fx-lc-sub {
   font: 400 11px/1.15 "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -798,32 +763,72 @@ body.fx-measuring { cursor: crosshair; }
   box-shadow: 0 1px 0 rgba(17, 17, 19, 0.08);
 }
 
-/* Shared crisp hover tooltip on icon-only footer buttons */
+/* Shared crisp Figma UI3 hover tooltip + pointer caret on icon-only controls */
 [data-fx-tip] {
   position: relative;
 }
-@media (hover: hover) and (pointer: fine) {
-  [data-fx-tip]::before {
-    content: attr(data-fx-tip);
-    position: absolute;
-    bottom: calc(100% + 8px);
-    left: 50%;
-    transform: translateX(-50%) translateY(3px);
-    padding: 4px 7px;
-    border-radius: 4px;
-    background: #18181b;
-    color: #ffffff;
-    font: 500 10.5px/1.1 "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-    letter-spacing: 0.01em;
-    white-space: nowrap;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.14s ease, transform 0.14s ease;
-    z-index: 30;
-  }
-  [data-fx-tip]:hover::before {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
+[data-fx-tip]::before {
+  content: attr(data-fx-tip);
+  position: absolute;
+  bottom: calc(100% + 9px);
+  left: 50%;
+  transform: translateX(-50%) translateY(3px);
+  padding: 5.5px 8.5px;
+  border-radius: 5px;
+  background: #1e1e20;
+  color: #ffffff;
+  font: 500 11px/1.15 "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: 0.01em;
+  text-transform: none !important;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22), 0 1px 3px rgba(0, 0, 0, 0.12);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.12s ease, transform 0.12s ease, visibility 0.12s ease;
+  z-index: 130;
+}
+[data-fx-tip]::after {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%) translateY(3px);
+  border-width: 5px 4.5px 0 4.5px;
+  border-style: solid;
+  border-color: #1e1e20 transparent transparent transparent;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.12s ease, transform 0.12s ease, visibility 0.12s ease;
+  z-index: 130;
+}
+.fx-seg-btn[data-fx-tip]::before {
+  bottom: calc(100% + 12.5px);
+}
+.fx-seg-btn[data-fx-tip]::after {
+  bottom: calc(100% + 7.5px);
+}
+.fx-tool-pill.is-alt-touch[data-fx-tip]::before {
+  left: 0;
+  transform: translateX(0) translateY(3px);
+}
+[data-fx-tip]:hover::before,
+[data-fx-tip]:focus-visible::before,
+[data-fx-tip]:hover::after,
+[data-fx-tip]:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+.fx-tool-pill.is-alt-touch[data-fx-tip]:hover::before,
+.fx-tool-pill.is-alt-touch[data-fx-tip]:focus-visible::before {
+  transform: translateX(0) translateY(0);
+}
+@media (hover: none) and (pointer: coarse) {
+  [data-fx-tip]::before,
+  [data-fx-tip]::after {
+    display: none !important;
   }
 }
 
