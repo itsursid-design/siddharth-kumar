@@ -1,15 +1,32 @@
 /* ==========================================================================
-   Shared Figma FX layer (loaded on every public page)
-   - Unified 4-sided blue selection frame on hover
-   - W x H dimension pill (desktop pointer only)
-   - Option / Alt red-line spacing inspector (desktop pointer only)
-   - Copy-email toast
-   - Purple component frame on the footer social grid everywhere
+   Shared Figma FX + Dev Mode Layer (loaded on all 13 public pages)
+   - Unified 4-sided Figma selection frame on hover (Blue in Design, Green in Dev)
+   - W x H dimension pill (desktop pointer)
+   - Universal Option / Alt red-line spacing inspector (siblings, padding, 2-object)
+   - Full Figma UI3 Dev Mode (Shift + D / Footer Toolbar Switch):
+       * Docked full-height Figma UI3 Right Inspect Sidebar on desktop (>= 1060px)
+       * Ready-for-dev component badges & green canvas outlines
+       * Auto-layout padding & margin overlays on canvas
+       * Interactive Box Model, Layout, Typography, Tokens, and CSS/Tailwind output
+       * Scroll-aware bottom toolbar dock when footer is scrolled out of view
+   - Copy-email & property copy toast
    ========================================================================== */
 :root {
   --fx-blue: #2f6bff;
+  --fx-blue-soft: rgba(47, 107, 255, 0.10);
   --fx-red: #f24822;
   --fx-purple: #9747ff;
+  --fx-green: #14ae5c;
+  --fx-green-dark: #009951;
+  --fx-green-soft: rgba(20, 174, 92, 0.11);
+  --fx-surface: #ffffff;
+  --fx-surface-sub: #f5f5f4;
+  --fx-border: rgba(17, 17, 19, 0.14);
+  --fx-border-strong: rgba(17, 17, 19, 0.22);
+  --fx-ink: #111113;
+  --fx-muted: #5a5a62;
+  --fx-dim-ink: #8a8a94;
+  --fx-sidebar-w: 312px;
 }
 
 /* Consistent header wordmark size on every page */
@@ -17,39 +34,78 @@
 .top-bar .nav-brand,
 .top-bar .nav-brand-scroll { font-size: 24px !important; }
 
-/* 1. Unified selection frame: drawn on an overlay so child backgrounds never clip it */
+/* ==========================================================================
+   1. Unified Card / Cell Selection Frame (Design Mode = Blue, Dev Mode = Green)
+   ========================================================================== */
 .work-cell, .card, .stat-cell, .spec-cell, .step-cell, .laurel-cell,
-.exp-row, .continent-cell, .mini-stat, .book-cell, .watch-cell {
+.exp-row, .continent-cell, .mini-stat, .book-cell, .watch-cell,
+.media-plate, .poster-card, .glyph-tile, .ds-plate, .explore-tile,
+.quote-cell, .impact-cell, .showcase-cell, .persona-pane, .install-pane,
+.schematic-card, .sh-cell, .email-card, .story-quote-box, .portrait-card {
   position: relative;
 }
+
 .work-cell::after, .card::after, .stat-cell::after, .spec-cell::after,
 .step-cell::after, .laurel-cell::after, .exp-row::after, .continent-cell::after,
-.mini-stat::after, .book-cell::after, .watch-cell::after {
+.mini-stat::after, .book-cell::after, .watch-cell::after,
+.media-plate::after, .poster-card::after, .glyph-tile::after, .ds-plate::after,
+.explore-tile::after, .quote-cell::after, .impact-cell::after, .showcase-cell::after,
+.persona-pane::after, .install-pane::after, .schematic-card::after, .sh-cell::after,
+.email-card::after, .story-quote-box::after, .portrait-card::after {
   content: "";
   position: absolute;
   inset: 0;
+  border-radius: inherit;
   border: 2px solid transparent;
   pointer-events: none;
   z-index: 8;
-  transition: border-color 0.18s ease;
+  transition: border-color 0.16s ease;
 }
+
 .work-cell:hover, .card:hover, .stat-cell:hover, .spec-cell:hover,
 .step-cell:hover, .laurel-cell:hover, .exp-row:hover, .continent-cell:hover,
 .mini-stat:hover, .book-cell:hover, .watch-cell:hover {
   box-shadow: none !important;
 }
+
 @media (hover: hover) and (pointer: fine) {
-  .work-cell:hover::after, .card:hover::after, .stat-cell:hover::after,
-  .spec-cell:hover::after, .step-cell:hover::after, .laurel-cell:hover::after,
-  .exp-row:hover::after, .continent-cell:hover::after, .mini-stat:hover::after,
-  .book-cell:hover::after, .watch-cell:hover::after,
-  .continent-cell.is-active::after {
+  body:not(.fx-dev-mode):not(.fx-measuring) .work-cell:hover::after,
+  body:not(.fx-dev-mode):not(.fx-measuring) .card:hover::after,
+  body:not(.fx-dev-mode):not(.fx-measuring) .stat-cell:hover::after,
+  body:not(.fx-dev-mode):not(.fx-measuring) .spec-cell:hover::after,
+  body:not(.fx-dev-mode):not(.fx-measuring) .step-cell:hover::after,
+  body:not(.fx-dev-mode):not(.fx-measuring) .laurel-cell:hover::after,
+  body:not(.fx-dev-mode):not(.fx-measuring) .exp-row:hover::after,
+  body:not(.fx-dev-mode):not(.fx-measuring) .continent-cell:hover::after,
+  body:not(.fx-dev-mode):not(.fx-measuring) .mini-stat:hover::after,
+  body:not(.fx-dev-mode):not(.fx-measuring) .book-cell:hover::after,
+  body:not(.fx-dev-mode):not(.fx-measuring) .watch-cell:hover::after,
+  body:not(.fx-dev-mode):not(.fx-measuring) .media-plate:hover::after,
+  body:not(.fx-dev-mode):not(.fx-measuring) .poster-card:hover::after,
+  body:not(.fx-dev-mode):not(.fx-measuring) .glyph-tile:hover::after,
+  body:not(.fx-dev-mode):not(.fx-measuring) .ds-plate:hover::after,
+  body:not(.fx-dev-mode):not(.fx-measuring) .explore-tile:hover::after,
+  body:not(.fx-dev-mode):not(.fx-measuring) .quote-cell:hover::after,
+  body:not(.fx-dev-mode):not(.fx-measuring) .impact-cell:hover::after,
+  body:not(.fx-dev-mode):not(.fx-measuring) .showcase-cell:hover::after,
+  body:not(.fx-dev-mode):not(.fx-measuring) .persona-pane:hover::after,
+  body:not(.fx-dev-mode):not(.fx-measuring) .install-pane:hover::after,
+  body:not(.fx-dev-mode):not(.fx-measuring) .schematic-card:hover::after,
+  body:not(.fx-dev-mode):not(.fx-measuring) .sh-cell:hover::after,
+  body:not(.fx-dev-mode):not(.fx-measuring) .email-card:hover::after,
+  body:not(.fx-dev-mode):not(.fx-measuring) .story-quote-box:hover::after,
+  body:not(.fx-dev-mode):not(.fx-measuring) .portrait-card:hover::after,
+  body:not(.fx-dev-mode) .continent-cell.is-active::after {
     border-color: var(--fx-blue);
   }
 }
-.continent-cell.is-active::after { border-color: var(--fx-blue); }
+body.fx-dev-mode .continent-cell.is-active::after {
+  border-color: var(--fx-green);
+}
 
-/* 2. W x H dimension pill */
+/* ==========================================================================
+   2. W x H Dimension Pill (Design Mode Hover)
+   ========================================================================== */
 .fx-dim {
   position: fixed;
   left: 0;
@@ -74,7 +130,9 @@
   transform: translate3d(var(--x, 0), var(--y, 0), 0) translateX(-50%);
 }
 
-/* 3. Red-line spacing inspector */
+/* ==========================================================================
+   3. SVG Canvas Inspector Overlay (Option/Alt Redlines + Dev Mode Overlays)
+   ========================================================================== */
 .fx-measure {
   position: fixed;
   inset: 0;
@@ -83,49 +141,830 @@
   z-index: 94;
   pointer-events: none;
   display: none;
+  overflow: visible;
+}
+@media (min-width: 1060px) {
+  body.fx-dev-mode:not(.fx-ins-collapsed) .fx-measure {
+    width: calc(100vw - var(--fx-sidebar-w));
+  }
 }
 .fx-measure.is-on { display: block; }
-.fx-measure .fx-box { fill: none; stroke: var(--fx-red); stroke-width: 1; }
-.fx-measure .fx-box-n { fill: none; stroke: var(--fx-red); stroke-width: 1; stroke-dasharray: 3 3; opacity: 0.7; }
-.fx-measure .fx-line { stroke: var(--fx-red); stroke-width: 1; }
-.fx-measure .fx-tag-bg { fill: var(--fx-red); }
-.fx-measure .fx-tag {
+
+/* Hovered & Selected Layer Boxes */
+.fx-measure .fx-box {
+  fill: none;
+  stroke: var(--fx-red);
+  stroke-width: 1.5;
+  shape-rendering: crispEdges;
+}
+.fx-measure .fx-box-dev {
+  fill: rgba(20, 174, 92, 0.03);
+  stroke: var(--fx-green);
+  stroke-width: 1.5;
+  shape-rendering: crispEdges;
+}
+.fx-measure .fx-box-sel-blue {
+  fill: rgba(47, 107, 255, 0.04);
+  stroke: var(--fx-blue);
+  stroke-width: 2;
+  shape-rendering: crispEdges;
+}
+.fx-measure .fx-box-sel-green {
+  fill: rgba(20, 174, 92, 0.045);
+  stroke: var(--fx-green);
+  stroke-width: 2;
+  shape-rendering: crispEdges;
+}
+.fx-measure .fx-handle-blue {
   fill: #ffffff;
-  font: 600 10px "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-  font-variant-numeric: tabular-nums;
+  stroke: var(--fx-blue);
+  stroke-width: 1.75;
+  shape-rendering: crispEdges;
 }
-.fx-hint kbd {
-  font: inherit;
-  padding: 1px 5px;
-  border: 1px solid currentColor;
-  border-radius: 3px;
-  margin: 0 2px;
-}
-body.fx-measuring { cursor: crosshair; }
-@media (max-width: 768px), (hover: none), (pointer: coarse) {
-  .fx-hint, .fx-dim, .fx-measure { display: none !important; }
+.fx-measure .fx-handle-green {
+  fill: #ffffff;
+  stroke: var(--fx-green);
+  stroke-width: 1.75;
+  shape-rendering: crispEdges;
 }
 
-/* 4. Toast */
+/* Neighbor & Parent Reference Outlines */
+.fx-measure .fx-box-n {
+  fill: none;
+  stroke: var(--fx-red);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  opacity: 0.72;
+  shape-rendering: crispEdges;
+}
+.fx-measure .fx-box-parent {
+  fill: none;
+  stroke: var(--fx-red);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+  opacity: 0.52;
+  shape-rendering: crispEdges;
+}
+body.fx-dev-mode .fx-measure .fx-box-parent {
+  stroke: var(--fx-green);
+  opacity: 0.62;
+}
+
+/* Distance Redlines, T-Caps, Projection Guides, and Numeric Pills */
+.fx-measure .fx-line {
+  stroke: var(--fx-red);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+.fx-measure .fx-cap {
+  stroke: var(--fx-red);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+.fx-measure .fx-proj {
+  stroke: var(--fx-red);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  opacity: 0.78;
+  shape-rendering: crispEdges;
+}
+.fx-measure .fx-tag-bg { fill: var(--fx-red); }
+.fx-measure .fx-tag-bg-blue { fill: var(--fx-blue); }
+.fx-measure .fx-tag-bg-green { fill: var(--fx-green); }
+.fx-measure .fx-tag-bg-dark { fill: #1e1e22; }
+.fx-measure .fx-tag {
+  fill: #ffffff;
+  font: 600 10px/1 "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+.fx-measure .fx-layer-pill-text {
+  fill: #ffffff;
+  font: 500 10px/1 "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.01em;
+}
+
+/* Auto-Layout Padding & Margin Visualization Zones on Canvas */
+.fx-measure .fx-pad-zone {
+  fill: url(#fxPadHatch);
+}
+.fx-measure .fx-pad-zone-hi {
+  fill: rgba(20, 174, 92, 0.18);
+  stroke: rgba(20, 174, 92, 0.52);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+.fx-measure .fx-margin-zone-hi {
+  fill: rgba(242, 72, 34, 0.14);
+  stroke: rgba(242, 72, 34, 0.48);
+  stroke-width: 1;
+  stroke-dasharray: 3 2;
+  shape-rendering: crispEdges;
+}
+
+body.fx-measuring { cursor: crosshair; }
+
+/* ==========================================================================
+   4. Figma UI3 Footer Toolbar Switch & Hint + Floating Dev Mode Dock
+   ========================================================================== */
+.footer-base {
+  align-items: center !important;
+}
+
+.fx-footer-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.fx-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: 500 11px/1 "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--fx-dim-ink);
+}
+.fx-hint kbd {
+  display: inline-flex;
+  align-items: center;
+  font: 600 10px/1 "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  padding: 2px 5px;
+  border: 1px solid rgba(17, 17, 19, 0.22);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--fx-ink);
+  border-radius: 3px;
+  margin: 0 2px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  box-shadow: 0 1px 0 rgba(17, 17, 19, 0.08);
+}
+
+/* Authentic Figma UI3 Segmented Mode Switch (Design | </> Dev Mode) */
+.fx-seg {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  gap: 2px;
+  border-radius: 7px;
+  background: #ffffff;
+  border: 1.5px solid var(--fx-border-strong);
+  box-shadow: 0 1px 2px rgba(17, 17, 19, 0.05);
+  user-select: none;
+}
+
+.fx-seg-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--fx-muted);
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font: 500 11.5px/1 "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  white-space: nowrap;
+}
+.fx-seg-btn svg {
+  width: 13px;
+  height: 13px;
+  display: block;
+  flex-shrink: 0;
+}
+.fx-seg-btn:hover {
+  color: var(--fx-ink);
+  background: rgba(17, 17, 19, 0.05);
+}
+.fx-seg-btn.is-design.is-active {
+  background: var(--fx-blue);
+  color: #ffffff;
+  box-shadow: 0 1px 2px rgba(47, 107, 255, 0.28);
+}
+.fx-seg-btn.is-dev.is-active {
+  background: var(--fx-green);
+  color: #ffffff;
+  box-shadow: 0 1px 2px rgba(20, 174, 92, 0.30);
+}
+.fx-seg-btn .fx-kbd-mini {
+  font: 600 9.5px/1 "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  padding: 2px 4px;
+  border-radius: 3px;
+  background: rgba(17, 17, 19, 0.07);
+  color: inherit;
+  opacity: 0.85;
+  margin-left: 2px;
+}
+.fx-seg-btn.is-active .fx-kbd-mini {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  opacity: 1;
+}
+
+/* Floating Figma UI3 Bottom Toolbar (only shown in Dev Mode when footer is off-screen) */
+.fx-float-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  z-index: 97;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 6px 5px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid var(--fx-border-strong);
+  box-shadow: 0 10px 28px rgba(17, 17, 19, 0.14), 0 2px 6px rgba(17, 17, 19, 0.06);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(-50%, 14px, 0);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+@media (min-width: 1060px) {
+  body.fx-dev-mode:not(.fx-ins-collapsed) .fx-float-dock {
+    left: calc((100vw - var(--fx-sidebar-w)) / 2);
+  }
+}
+body.fx-dev-mode .fx-float-dock.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(-50%, 0, 0);
+}
+.fx-dock-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 500 11.5px/1 "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--fx-ink);
+  white-space: nowrap;
+}
+.fx-dock-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--fx-green);
+  box-shadow: 0 0 0 3px var(--fx-green-soft);
+}
+
+/* ==========================================================================
+   5. Dev Mode Workspace Split + Ready-for-Dev Component Frames
+   ========================================================================== */
+@media (min-width: 1060px) {
+  body.fx-dev-mode:not(.fx-ins-collapsed) {
+    padding-right: var(--fx-sidebar-w) !important;
+  }
+}
+
+body.fx-dev-mode .top-bar {
+  box-shadow: inset 0 2.5px 0 0 var(--fx-green) !important;
+}
+
+/* Component Frames shift from Design Purple to Dev Mode "Ready for dev" Green */
+body.fx-dev-mode .figma-frame,
+body.fx-dev-mode footer .footer-icon-grid {
+  outline-color: rgba(20, 174, 92, 0.88) !important;
+}
+body.fx-dev-mode .figma-node,
+body.fx-dev-mode footer .footer-icon-grid .figma-node {
+  border-color: var(--fx-green) !important;
+}
+body.fx-dev-mode .masthead-subbar {
+  border-top-color: var(--fx-green) !important;
+  border-bottom-color: var(--fx-green) !important;
+}
+body.fx-dev-mode .guide-node {
+  border-color: var(--fx-green) !important;
+}
+
+/* Ready-for-dev pill badge attached to major component frames in Dev Mode */
+.fx-ready-badge {
+  position: absolute;
+  top: -22px;
+  left: -1px;
+  z-index: 12;
+  display: none;
+  align-items: center;
+  gap: 4px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 3px;
+  background: var(--fx-green);
+  color: #ffffff;
+  font: 600 9.5px/1 "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.10);
+}
+.fx-ready-badge svg {
+  width: 10px;
+  height: 10px;
+  display: block;
+}
+body.fx-dev-mode .fx-ready-badge {
+  display: inline-flex;
+}
+
+/* ==========================================================================
+   6. Figma UI3 Docked Right Inspect Sidebar (.fx-inspect)
+   ========================================================================== */
+.fx-inspect {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--fx-sidebar-w);
+  height: 100vh;
+  z-index: 96;
+  display: none;
+  flex-direction: column;
+  background: #ffffff;
+  border-left: 1.5px solid var(--fx-border-strong);
+  box-shadow: -8px 0 24px rgba(17, 17, 19, 0.05);
+  color: var(--fx-ink);
+  font: 400 11.5px/1.4 "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow: hidden;
+  user-select: none;
+}
+body.fx-dev-mode .fx-inspect {
+  display: flex;
+}
+.fx-inspect.is-collapsed {
+  top: 60px;
+  right: 12px;
+  bottom: auto;
+  height: auto;
+  width: auto;
+  min-width: 218px;
+  border: 1.5px solid var(--fx-border-strong);
+  border-radius: 9px;
+  box-shadow: 0 10px 28px rgba(17, 17, 19, 0.12);
+}
+.fx-inspect.is-collapsed .fx-ins-body {
+  display: none;
+}
+
+/* Inspect Top Header */
+.fx-ins-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 50px;
+  padding: 0 10px 0 14px;
+  border-bottom: 1.5px solid var(--fx-border);
+  background: #ffffff;
+  flex-shrink: 0;
+  gap: 8px;
+}
+.fx-inspect.is-collapsed .fx-ins-topbar {
+  height: 38px;
+  border-bottom: none;
+}
+.fx-ins-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+}
+.fx-ins-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 100%;
+  font: 600 12px/1 "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--fx-ink);
+}
+.fx-ins-tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1.5px;
+  height: 2px;
+  background: var(--fx-green);
+}
+.fx-inspect.is-collapsed .fx-ins-tab::after {
+  display: none;
+}
+.fx-ins-dev-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 5px;
+  border-radius: 3px;
+  background: var(--fx-green-soft);
+  color: var(--fx-green-dark);
+  font: 600 9.5px/1 "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.fx-ins-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.fx-unit-toggle {
+  display: inline-flex;
+  padding: 1.5px;
+  border-radius: 5px;
+  background: var(--fx-surface-sub);
+  border: 1px solid var(--fx-border);
+}
+.fx-unit-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 2.5px 6px;
+  border-radius: 3.5px;
+  font: 600 10px/1 "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  color: var(--fx-muted);
+  cursor: pointer;
+}
+.fx-unit-btn.is-active {
+  background: #ffffff;
+  color: var(--fx-ink);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+.fx-icon-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--fx-muted);
+  cursor: pointer;
+}
+.fx-icon-btn:hover {
+  background: var(--fx-surface-sub);
+  color: var(--fx-ink);
+}
+.fx-icon-btn svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* Scrollable Body */
+.fx-ins-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  flex: 1 1 auto;
+}
+.fx-ins-sec {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--fx-border);
+}
+.fx-ins-sec:last-child {
+  border-bottom: none;
+}
+.fx-ins-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font: 600 10.5px/1 "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--fx-muted);
+}
+
+/* Layer Header Section */
+.fx-layer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.fx-layer-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font: 600 12.5px/1.25 "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--fx-ink);
+}
+.fx-layer-title span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fx-layer-ico {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--fx-green-soft);
+  color: var(--fx-green-dark);
+  font: 700 10px/1 "Inter", sans-serif;
+  flex-shrink: 0;
+}
+.fx-layer-ico.is-comp {
+  background: rgba(151, 71, 255, 0.12);
+  color: var(--fx-purple);
+}
+.fx-layer-sel {
+  margin-top: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.fx-sel-code {
+  font: 500 10.5px/1.2 "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  color: var(--fx-muted);
+  background: var(--fx-surface-sub);
+  padding: 2px 6px;
+  border-radius: 3px;
+  border: 1px solid rgba(17, 17, 19, 0.08);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fx-proto-link {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 5px;
+  background: var(--fx-blue-soft);
+  color: var(--fx-blue);
+  font: 600 11px/1.2 "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+.fx-proto-link:hover {
+  background: rgba(47, 107, 255, 0.16);
+}
+.fx-proto-link span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.fx-proto-link strong {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Interactive CSS Box Model Diagram */
+.fx-boxmodel {
+  position: relative;
+  padding: 18px 24px;
+  border: 1px dashed rgba(242, 72, 34, 0.45);
+  border-radius: 6px;
+  background: rgba(242, 72, 34, 0.04);
+  font: 500 9.5px/1 "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  color: var(--fx-muted);
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+.fx-boxmodel:hover {
+  background: rgba(242, 72, 34, 0.09);
+  border-color: rgba(242, 72, 34, 0.75);
+}
+.fx-bm-lbl {
+  position: absolute;
+  top: 4px;
+  left: 6px;
+  font: 600 8.5px/1 "Inter", sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(242, 72, 34, 0.85);
+}
+.fx-bm-pad {
+  position: relative;
+  padding: 18px 24px;
+  border: 1px solid rgba(20, 174, 92, 0.50);
+  border-radius: 4px;
+  background: rgba(20, 174, 92, 0.06);
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+.fx-bm-pad:hover {
+  background: rgba(20, 174, 92, 0.14);
+  border-color: var(--fx-green);
+}
+.fx-bm-pad .fx-bm-lbl {
+  color: var(--fx-green-dark);
+}
+.fx-bm-core {
+  height: 30px;
+  border-radius: 3px;
+  background: #ffffff;
+  border: 1px solid var(--fx-border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 600 10.5px/1 "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  color: var(--fx-ink);
+}
+.fx-bm-v {
+  position: absolute;
+  font-variant-numeric: tabular-nums;
+  color: var(--fx-ink);
+}
+.fx-bm-v.t { top: 4px; left: 50%; transform: translateX(-50%); }
+.fx-bm-v.b { bottom: 4px; left: 50%; transform: translateX(-50%); }
+.fx-bm-v.l { left: 5px; top: 50%; transform: translateY(-50%); }
+.fx-bm-v.r { right: 5px; top: 50%; transform: translateY(-50%); }
+
+/* Key-Value Property Rows */
+.fx-prop-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+}
+.fx-prop-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3.5px 5px;
+  margin: 0 -5px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+.fx-prop-row:hover {
+  background: var(--fx-surface-sub);
+}
+.fx-prop-k {
+  color: var(--fx-muted);
+  font-size: 11px;
+  flex-shrink: 0;
+}
+.fx-prop-v {
+  font: 500 11px/1.25 "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  color: var(--fx-ink);
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Color & Design Token Swatch Rows */
+.fx-color-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 5px;
+  margin: 0 -5px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.fx-color-row:hover {
+  background: var(--fx-surface-sub);
+}
+.fx-color-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.fx-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid rgba(17, 17, 19, 0.18);
+  flex-shrink: 0;
+}
+.fx-token-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--fx-surface-sub);
+  border: 1px solid rgba(17, 17, 19, 0.12);
+  font: 500 10px/1.1 "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  color: var(--fx-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fx-hex {
+  font: 500 10.5px/1 "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  color: var(--fx-muted);
+  flex-shrink: 0;
+}
+
+/* Generated Code Block (CSS / Tailwind) */
+.fx-code-tabs {
+  display: inline-flex;
+  gap: 2px;
+  padding: 1.5px;
+  border-radius: 5px;
+  background: var(--fx-surface-sub);
+  border: 1px solid var(--fx-border);
+}
+.fx-code-tab {
+  appearance: none;
+  border: none;
+  background: transparent;
+  padding: 2px 6px;
+  border-radius: 3.5px;
+  font: 600 9.5px/1 "Inter", sans-serif;
+  color: var(--fx-muted);
+  cursor: pointer;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.fx-code-tab.is-active {
+  background: #ffffff;
+  color: var(--fx-ink);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+.fx-copy-code-btn {
+  appearance: none;
+  border: 1px solid var(--fx-border-strong);
+  background: #ffffff;
+  color: var(--fx-ink);
+  padding: 3px 8px;
+  border-radius: 4px;
+  font: 600 10px/1 "Inter", sans-serif;
+  cursor: pointer;
+  text-transform: none;
+  letter-spacing: 0;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+.fx-copy-code-btn:hover {
+  background: var(--fx-green);
+  border-color: var(--fx-green);
+  color: #ffffff;
+}
+.fx-code-pre {
+  margin: 0;
+  padding: 9px 10px;
+  border-radius: 6px;
+  background: #f5f5f4;
+  border: 1px solid rgba(17, 17, 19, 0.10);
+  font: 400 10.5px/1.55 "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: #18181b;
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: text;
+  max-height: 196px;
+  overflow-y: auto;
+}
+.fx-code-pre .ck { color: #0550ae; }
+.fx-code-pre .cv { color: #116329; }
+.fx-code-pre .ct { color: #8250df; }
+
+.fx-empty-state {
+  padding: 18px 12px;
+  text-align: center;
+  color: var(--fx-muted);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+.fx-empty-state strong {
+  display: block;
+  color: var(--fx-ink);
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+/* ==========================================================================
+   7. Toast & Footer Social Frame
+   ========================================================================== */
 .fx-toast {
   position: fixed;
   left: 50%;
-  bottom: 24px;
-  z-index: 96;
-  padding: 10px 14px;
+  bottom: 66px;
+  z-index: 99;
+  padding: 9px 14px;
   border-radius: 6px;
   background: #1e1e1e;
   color: #ffffff;
-  font: 500 12.5px/1.3 "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  font: 500 12px/1.3 "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
   opacity: 0;
   transform: translate(-50%, 10px);
   transition: opacity 0.2s ease, transform 0.2s ease;
   pointer-events: none;
 }
+@media (min-width: 1060px) {
+  body.fx-dev-mode:not(.fx-ins-collapsed) .fx-toast {
+    left: calc((100vw - var(--fx-sidebar-w)) / 2);
+  }
+}
 .fx-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
 
-/* 5. Footer social grid: purple component frame on every page */
 footer .footer-icon-grid {
   position: relative;
   outline: 2px solid rgba(151, 71, 255, 0.92) !important;
@@ -147,6 +986,39 @@ footer .footer-icon-grid .figma-node.tr { top: -4.5px; right: -4.5px; }
 footer .footer-icon-grid .figma-node.bl { bottom: -4.5px; left: -4.5px; }
 footer .footer-icon-grid .figma-node.br { bottom: -4.5px; right: -4.5px; }
 
+/* ==========================================================================
+   8. Responsive Tablet / Mobile & Coarse Pointer Handling
+   ========================================================================== */
+@media (max-width: 1059px) {
+  .fx-inspect {
+    top: auto;
+    left: 10px;
+    right: 10px;
+    bottom: 64px;
+    width: auto;
+    height: auto;
+    max-height: 44vh;
+    border: 1.5px solid var(--fx-border-strong);
+    border-radius: 10px;
+    box-shadow: 0 18px 44px rgba(17, 17, 19, 0.16);
+  }
+  .fx-ins-topbar {
+    height: 40px;
+  }
+}
+
+@media (max-width: 860px) {
+  .footer-base {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 14px !important;
+  }
+}
+
+@media (max-width: 768px), (hover: none), (pointer: coarse) {
+  .fx-hint, .fx-dim, .fx-kbd-mini { display: none !important; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .fx-dim, .fx-toast { transition: none; }
+  .fx-dim, .fx-toast, .fx-float-dock { transition: none; }
 }
