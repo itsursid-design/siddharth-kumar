@@ -1989,57 +1989,116 @@
         });
       };
 
-      // 1. Blue guiding lines on the masthead sub-bar
+      // Measure tight ink bounds of a heading's exposed top line (and any wider wrapped shoulder)
+      const addHeadingLedges = (el, capRatio, baseHold, maxPile) => {
+        if (!el) return;
+        const box = el.getBoundingClientRect();
+        if (box.width <= 0 || box.height <= 0) return;
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const rawRects = range.getClientRects();
+        if (!rawRects || !rawRects.length) {
+          addLedge(box.left + sx, box.right + sx, box.top + sy + box.height * capRatio, false, baseHold, maxPile);
+          return;
+        }
+        const lines = [];
+        for (let i = 0; i < rawRects.length; i++) {
+          const cr = rawRects[i];
+          if (cr.width < 4 || cr.height < 4) continue;
+          let line = null;
+          for (let j = 0; j < lines.length; j++) {
+            if (Math.abs(cr.top - lines[j].top) < cr.height * 0.45) {
+              line = lines[j];
+              break;
+            }
+          }
+          if (!line) {
+            lines.push({ left: cr.left, right: cr.right, top: cr.top, height: cr.height });
+          } else {
+            line.left = Math.min(line.left, cr.left);
+            line.right = Math.max(line.right, cr.right);
+            line.top = Math.min(line.top, cr.top);
+            line.height = Math.max(line.height, cr.height);
+          }
+        }
+        if (!lines.length) return;
+        lines.sort((a, b) => a.top - b.top);
+
+        // First line capline shelf
+        const l0 = lines[0];
+        addLedge(l0.left + sx + 2, l0.right + sx - 2, l0.top + sy + l0.height * capRatio, false, baseHold, maxPile);
+
+        // If a second wrapped line extends wider to the right, expose that shoulder too
+        let maxR = l0.right;
+        for (let k = 1; k < lines.length; k++) {
+          const lk = lines[k];
+          if (lk.right - maxR > 18) {
+            addLedge(maxR + sx + 3, lk.right + sx - 2, lk.top + sy + lk.height * capRatio, true, baseHold * 0.85, Math.max(5, maxPile - 2));
+            maxR = lk.right;
+          }
+        }
+      };
+
+      // 1. Blue guiding lines on the masthead sub-bar (light hold so plenty cascades down to headings & work boxes)
       const subbar = document.querySelector(".masthead-subbar");
       if (subbar) {
         const r = subbar.getBoundingClientRect();
         if (r.width > 0) {
-          addLedge(r.left + sx, r.right + sx, r.top + sy + 1, true, 0.56, 9);
-          addLedge(r.left + sx, r.right + sx, r.bottom + sy - 1, true, 0.44, 8);
+          addLedge(r.left + sx, r.right + sx, r.top + sy + 1, true, 0.22, 6);
+          addLedge(r.left + sx, r.right + sx, r.bottom + sy - 1, true, 0.16, 5);
         }
       }
 
-      // 2. Experience Figma frame top & bottom borders
-      const expLedger = document.querySelector(".companies-ledger");
-      if (expLedger) {
-        const r = expLedger.getBoundingClientRect();
+      // 2. Section Headings ("Selected Work", "Playground") + action buttons ("View all work", "View all play")
+      document.querySelectorAll(".showcase-title").forEach((h2) => {
+        addHeadingLedges(h2, 0.23, 0.64, 9);
+      });
+      document.querySelectorAll(".showcase-section .section-more-link").forEach((btn) => {
+        const r = btn.getBoundingClientRect();
         if (r.width > 0) {
-          addLedge(r.left + sx, r.right + sx, r.top + sy + 1, false, 0.54, 11);
-          addLedge(r.left + sx, r.right + sx, r.bottom + sy - 1, true, 0.42, 8);
-        }
-      }
-
-      // 3. Selected Work cards + View all work button
-      document.querySelectorAll("#work .work-card").forEach((card) => {
-        const r = card.getBoundingClientRect();
-        if (r.width > 0) {
-          addLedge(r.left + sx, r.right + sx, r.top + sy + 1, false, 0.52, 10);
+          addLedge(r.left + sx, r.right + sx, r.top + sy + 1, true, 0.58, 7);
         }
       });
-      const workMore = document.querySelector("#work .section-more-link");
-      if (workMore) {
-        const r = workMore.getBoundingClientRect();
-        if (r.width > 0) {
-          addLedge(r.left + sx, r.right + sx, r.top + sy + 1, true, 0.65, 7);
-        }
-      }
 
-      // 4. Play cards + View all play button
-      document.querySelectorAll("#play .play-card").forEach((card) => {
-        const r = card.getBoundingClientRect();
+      // 3. Selected Work & Playground Boxes (.work-cell), inner media frames (.wc-media), badges (.wc-tag), and card headings (.wc-title)
+      document.querySelectorAll("#work .work-cell, #play .work-cell").forEach((cell) => {
+        if (cell.classList.contains("hidden")) return;
+        const r = cell.getBoundingClientRect();
         if (r.width > 0) {
-          addLedge(r.left + sx, r.right + sx, r.top + sy + 1, false, 0.64, 10);
+          addLedge(r.left + sx, r.right + sx, r.top + sy + 1, false, 0.48, 10);
+        }
+        const media = cell.querySelector(".wc-media");
+        if (media) {
+          const mr = media.getBoundingClientRect();
+          if (mr.width > 0) {
+            addLedge(mr.left + sx + 2, mr.right + sx - 2, mr.top + sy + 1, false, 0.34, 8);
+          }
+        }
+        const tag = cell.querySelector(".wc-tag");
+        if (tag) {
+          const tr = tag.getBoundingClientRect();
+          if (tr.width > 0) {
+            addLedge(tr.left + sx, tr.right + sx, tr.top + sy + 1, true, 0.45, 5);
+          }
+        }
+        const title = cell.querySelector(".wc-title");
+        if (title) {
+          addHeadingLedges(title, 0.24, 0.62, 8);
         }
       });
-      const playMore = document.querySelector("#play .section-more-link");
-      if (playMore) {
-        const r = playMore.getBoundingClientRect();
-        if (r.width > 0) {
-          addLedge(r.left + sx, r.right + sx, r.top + sy + 1, true, 0.72, 7);
+
+      // 4. Footer heading ("Don't be shy, come say hi!"), social component box, and wavy footer snow floor
+      const footerH2 = document.querySelector(".footer-h2");
+      if (footerH2) {
+        addHeadingLedges(footerH2, 0.19, 0.68, 9);
+      }
+      const socialGrid = document.querySelector(".footer-icon-grid");
+      if (socialGrid) {
+        const sr = socialGrid.getBoundingClientRect();
+        if (sr.width > 0) {
+          addLedge(sr.left + sx, sr.right + sx, sr.top + sy + 1, false, 0.68, 8);
         }
       }
-
-      // 5. Final snow floor at the wavy footer horizon so travelers can settle all the way down
       const footerEl = document.querySelector("footer");
       if (footerEl) {
         const r = footerEl.getBoundingClientRect();
@@ -2050,6 +2109,7 @@
 
       ledges.sort((a, b) => a.y - b.y);
       mState.ledges = ledges;
+      mState.lastDocH = document.documentElement.scrollHeight;
     }
 
     function sizePhysicsCanvas() {
@@ -2074,6 +2134,7 @@
         }
       }
       p.settled = false;
+      p.settledAge = 0;
       p.settledLedge = -1;
       p.settledBucket = -1;
       p.pileContrib = 0;
@@ -2093,8 +2154,8 @@
       const vel = (curY - scrollPhysics.lastY) / dt; // + = scrolling down (shelves move UP), - = scrolling up
       const accel = (vel - scrollPhysics.lastVel) / dt;
 
-      const reversedDown = scrollPhysics.lastVel < -60 && vel > 60;
-      const strongScroll = Math.abs(vel) > 150 || Math.abs(accel) > 1400 || reversedDown;
+      const reversedDown = scrollPhysics.lastVel < -140 && vel > 140;
+      const strongScroll = Math.abs(vel) > 680 || Math.abs(accel) > 4800 || reversedDown;
 
       scrollPhysics.lastY = curY;
       scrollPhysics.lastVel = vel;
@@ -2140,7 +2201,10 @@
 
     function spawnCharBurst(c) {
       if (!fxCtx || prefersReducedMotion.matches) return;
-      if (!mState.ledges.length) measurePhysicsLedges();
+      const curDocH = document.documentElement.scrollHeight;
+      if (!mState.ledges.length || (!mState.particles.length && curDocH !== mState.lastDocH)) {
+        measurePhysicsLedges();
+      }
 
       const sy = window.scrollY || window.pageYOffset || 0;
       const sx = window.scrollX || window.pageXOffset || 0;
@@ -2202,6 +2266,7 @@
           restitution: 0.24 + Math.random() * 0.22,
           age: 0,
           settled: false,
+          settledAge: 0,
           settledLedge: -1,
           settledBucket: -1,
           pileContrib: 0,
@@ -2238,9 +2303,10 @@
       for (let i = list.length - 1; i >= 0; i--) {
         const p = list[i];
         p.age += dt;
+        if (p.settled) p.settledAge += dt;
 
-        // Once 5s idle is reached, commit the entire wave irreversibly to dissolving
-        if (!p.isFading && idleSec >= PHYSICS_IDLE_HOLD_SEC) {
+        // Hold settled particles for 5s on their box/heading (and allow lower-page travelers to finish descending)
+        if (!p.isFading && ((p.settled && p.settledAge >= PHYSICS_IDLE_HOLD_SEC && idleSec >= PHYSICS_IDLE_HOLD_SEC) || p.age >= 16.0)) {
           p.isFading = true;
           p.fadeElapsed = -p.fadeDelay;
         }
@@ -2273,9 +2339,9 @@
             p.vx *= airDragX;
           }
 
-          // Real mass-weighted gravity + terminal snowfall velocity
-          const gravity = 260 + p.mass * 185;
-          const terminalVy = 70 + p.mass * 88;
+          // Real mass-weighted gravity + lively snowfall velocity so pieces reach Selected Work & headings cleanly
+          const gravity = 315 + p.mass * 215;
+          const terminalVy = 112 + p.mass * 118;
           p.vy += gravity * dt;
           if (p.vy > terminalVy) {
             p.vy += (terminalVy - p.vy) * Math.min(1, 5.2 * dt);
@@ -2577,6 +2643,9 @@
     });
 
     window.addEventListener("resize", fitMasthead);
+    window.addEventListener("load", () => {
+      if (!mState.particles.length) measurePhysicsLedges();
+    });
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(fitMasthead);
     }
