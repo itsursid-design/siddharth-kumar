@@ -1,19 +1,18 @@
 /* ==========================================================================
-   Shared Figma FX + UI3 Dev Mode Engine
+   Shared Figma FX + UI3 Dev Mode + Mobile Touch Canvas Engine
    Zero dependencies, deferred, lazy-initialized DOM overlays, 60fps rAF loop.
    - Design Mode:
-       * 4-sided Figma Blue (#2F6BFF) hover frame + W x H pill on cards/cells
-       * Universal Hold Option / Alt (#F24822) red-line spacing inspector across
-         every element, card, typography block, badge, media stage, and control
-       * Option + Click pins any anchor layer for two-object & diagonal redlines
-       * Shift + Option snaps directly to enclosing Card / Component frames
-   - Dev Mode (Footer UI3 Segmented Switch or Shift + D):
-       * True docked Figma UI3 Right Inspect Sidebar on desktop (>= 1060px)
-       * Live zero-key canvas inspection (#14AE5C outlines + #F24822 redlines)
-       * Auto-layout hatched padding overlays + Ready-for-dev frame badges
-       * Click-to-select layer lock with Prototype link handoff
-       * Interactive Box Model, Layout, Typography, CSS Variables, CSS / Tailwind
-       * px / rem live unit toggle + scroll-aware floating bottom dock
+       * Desktop: 4-sided Figma Blue (#2F6BFF) hover frame + W x H pill,
+         Hold Option / Alt (#F24822) redlines, Option+Click 2-layer pinning
+       * Phone / Touch: Virtual [⌥ Inspect] touch-latch button for 1-tap &
+         2-tap redline distance inspection without a physical keyboard
+   - Figma Layout Grids & Rulers ([⊞ Guides] or Shift + G):
+       * Authentic 4-col mobile / 8-col tablet / 12-col desktop coral column
+         grid aligned to .wrap + top pixel ruler with active frame spec badge
+   - Figma UI3 Dev Mode ([</> Dev Mode] or Shift + D):
+       * Desktop (>= 1060px): Split-workspace docked Right Inspect Sidebar
+       * Mobile (<= 1059px): Unified flush native bottom sheet with drag handle
+         (peek / half / expanded), auto-scroll into upper canvas, zero overlap
    ========================================================================== */
 (function () {
   "use strict";
@@ -22,7 +21,6 @@
   var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   var isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 
-  /* Card / Component frames that get the Design Mode blue hover pill */
   var CARD_SELECTOR = [
     ".work-cell", ".card", ".stat-cell", ".spec-cell", ".step-cell",
     ".laurel-cell", ".exp-row", ".continent-cell", ".mini-stat",
@@ -33,7 +31,6 @@
     ".portrait-card"
   ].join(", ");
 
-  /* Comprehensive semantic & component layers across all 13 pages */
   var ATOMIC_SELECTOR = [
     "h1", "h2", "h3", "h4", "p", "blockquote", "figcaption", "li",
     "button", "input", "a.figma-btn", ".figma-btn", ".section-more-link",
@@ -88,9 +85,37 @@
   };
 
   var DECORATIVE_SKIP = ".figma-node, .btn-node, .guide-node, .masthead-fx, .m-char, .m-glyph, .fx-ready-badge";
-  var FX_UI_SKIP = ".fx-inspect, .fx-float-dock, .fx-footer-tools, .fx-toast, .fx-measure, .fx-dim";
+  var FX_UI_SKIP = ".fx-inspect, .fx-float-dock, .fx-touch-pill, .fx-footer-tools, .fx-toast, .fx-measure, .fx-dim, .fx-guides-layer";
 
-  /* ---------- Toast + Copy Helper (all devices) ---------- */
+  /* ---------- State ---------- */
+  var devMode = false;
+  var altHeld = false;
+  var touchAltLatched = false; /* Virtual Option latch for mobile/touch */
+  var guidesOn = false;        /* Figma Layout Grid + Top Ruler (Shift + G) */
+  var shiftHeld = false;
+  var px = -1, py = -1;
+  var dimTarget = null;
+  var dimRaf = 0;
+  var mRaf = 0;
+
+  var anchorEl = null;
+  var secondEl = null;         /* 2nd tapped target in touch 2-layer measure */
+  var hoverEl = null;
+  var highlightZone = "";
+  var codeUnit = "px";
+  var codeLang = "css";
+  var panelCollapsed = false;
+  var sheetExpanded = false;   /* Mobile bottom sheet half (40vh) vs expanded (66vh) */
+
+  function isMobileSheetMode() {
+    return window.innerWidth <= 1059;
+  }
+
+  function isMeasureActive() {
+    return altHeld || touchAltLatched || devMode;
+  }
+
+  /* ---------- Toast + Copy Helper ---------- */
   var toastEl = null;
   var toastTimer = 0;
   function toast(msg) {
@@ -115,7 +140,7 @@
   }
 
   document.addEventListener("click", function (e) {
-    if (devMode) return;
+    if (devMode || touchAltLatched) return;
     var a = e.target && e.target.closest && e.target.closest(".footer-email");
     if (!a) return;
     var email = (a.getAttribute("href") || "").replace(/^mailto:/, "").split("?")[0];
@@ -135,23 +160,17 @@
     return window.innerWidth;
   }
 
-  /* ---------- State ---------- */
-  var devMode = false;
-  var altHeld = false;
-  var shiftHeld = false;
-  var px = -1, py = -1;
-  var dimTarget = null;
-  var dimRaf = 0;
-  var mRaf = 0;
+  function canvasBottomBound() {
+    if (devMode && isMobileSheetMode() && inspectEl) {
+      var ir = inspectEl.getBoundingClientRect();
+      if (ir.height > 0 && ir.top < window.innerHeight) {
+        return Math.max(120, ir.top);
+      }
+    }
+    return window.innerHeight;
+  }
 
-  var anchorEl = null;
-  var hoverEl = null;
-  var highlightZone = "";
-  var codeUnit = "px";
-  var codeLang = "css";
-  var panelCollapsed = false;
-
-  /* ---------- W x H Dimension Pill (Design Mode Hover) ---------- */
+  /* ---------- W x H Dimension Pill (Design Mode Desktop Hover) ---------- */
   var dim = null;
   if (finePointer) {
     dim = document.createElement("div");
@@ -162,7 +181,7 @@
 
   function placeDim() {
     dimRaf = 0;
-    if (!dim || !dimTarget || altHeld || devMode) {
+    if (!dim || !dimTarget || isMeasureActive()) {
       if (dim) dim.classList.remove("is-on");
       return;
     }
@@ -180,6 +199,96 @@
   }
   function schedDim() {
     if (dim && !dimRaf) dimRaf = requestAnimationFrame(placeDim);
+  }
+
+  /* ---------- Authentic Figma Layout Grid & Top Ruler (Shift + G) ---------- */
+  var guidesEl = null;
+  var rulerMetaEl = null;
+
+  function ensureGuidesLayer() {
+    if (guidesEl) return;
+    guidesEl = document.createElement("div");
+    guidesEl.className = "fx-guides-layer";
+    guidesEl.setAttribute("aria-hidden", "true");
+
+    var colsHtml = "";
+    for (var i = 0; i < 12; i++) colsHtml += '<div class="fx-grid-col"></div>';
+
+    guidesEl.innerHTML =
+      '<div class="fx-ruler-top">' +
+        '<div class="fx-ruler-ticks"></div>' +
+        '<span class="fx-ruler-meta"></span>' +
+      '</div>' +
+      '<div class="fx-grid-wrap">' + colsHtml + '</div>';
+
+    rulerMetaEl = guidesEl.querySelector(".fx-ruler-meta");
+    document.body.appendChild(guidesEl);
+    updateRulerMeta();
+  }
+
+  function updateRulerMeta() {
+    if (!rulerMetaEl) return;
+    var w = Math.round(canvasRightBound());
+    var h = Math.round(window.innerHeight);
+    if (window.innerWidth <= 640) {
+      rulerMetaEl.textContent = "Mobile \u00b7 4 col \u00b7 " + w + "\u00d7" + h;
+    } else if (window.innerWidth <= 1059) {
+      rulerMetaEl.textContent = "Tablet \u00b7 8 col \u00b7 " + w + "\u00d7" + h;
+    } else {
+      rulerMetaEl.textContent = "Desktop \u00b7 12 col \u00b7 " + w + "\u00d7" + h;
+    }
+  }
+
+  function setGuides(on, silent) {
+    if (guidesOn === on) return;
+    guidesOn = on;
+    if (guidesOn) {
+      ensureGuidesLayer();
+      updateRulerMeta();
+      document.body.classList.add("fx-guides-on");
+      if (!silent) {
+        var cols = window.innerWidth <= 640 ? "4-column mobile" : (window.innerWidth <= 1059 ? "8-column tablet" : "12-column");
+        toast("Layout Grid ON (" + cols + ")");
+      }
+    } else {
+      document.body.classList.remove("fx-guides-on");
+      if (!silent) toast("Layout Grid OFF");
+    }
+    syncModeUI();
+  }
+
+  /* ---------- Virtual Touch Option Latch (Phone / Touch Spacing Inspector) ---------- */
+  function setTouchAlt(on, silent) {
+    if (touchAltLatched === on) return;
+    touchAltLatched = on;
+    if (touchAltLatched) {
+      if (devMode) setDevMode(false, true);
+      ensureTouchPill();
+      document.body.classList.add("fx-measuring", "fx-touch-alt");
+      if (dim) dim.classList.remove("is-on");
+      anchorEl = null;
+      secondEl = null;
+      schedCanvas();
+      if (!silent) toast("\u2325 Inspect ON \u00b7 Tap 1st layer, then 2nd layer");
+    } else {
+      document.body.classList.remove("fx-measuring", "fx-touch-alt");
+      anchorEl = null;
+      secondEl = null;
+      schedCanvas();
+      if (!silent) toast("\u2325 Inspect OFF");
+    }
+    syncModeUI();
+  }
+
+  function findFirstVisibleCardOrHeading() {
+    var pool = document.querySelectorAll(CARD_SELECTOR + ", h1, h2");
+    for (var i = 0; i < pool.length; i++) {
+      var r = pool[i].getBoundingClientRect();
+      if (r.top >= 52 && r.bottom <= window.innerHeight - 60 && r.width > 20 && r.height > 16) {
+        return pool[i];
+      }
+    }
+    return pool[0] || null;
   }
 
   /* ---------- SVG Canvas Overlay ---------- */
@@ -296,7 +405,6 @@
       if (card) return card;
     }
 
-    /* Full-bleed img / video / canvas inside a dedicated media stage snaps to the stage */
     var tag = cur.tagName.toLowerCase();
     if ((tag === "img" || tag === "video" || tag === "canvas") && cur.closest) {
       var mf = cur.closest(MEDIA_FRAME_SELECTOR);
@@ -308,12 +416,10 @@
           cur = mf;
         }
       } else if (cur.parentElement && cur.parentElement.classList && cur.parentElement.classList.contains("portrait-card")) {
-        /* Portrait image inside .portrait-card snaps cleanly to .portrait-card */
         cur = cur.parentElement;
       }
     }
 
-    /* Inline formatting tags collapse up unless flex/grid items or styled pills */
     while (cur && cur !== document.body) {
       var tName = cur.tagName.toLowerCase();
       if (tName === "em" || tName === "i" || tName === "b" || tName === "br" || tName === "wbr") {
@@ -339,7 +445,6 @@
 
     if (!cur || cur === document.body || cur === document.documentElement) return null;
 
-    /* Collapse identical-bounding-box wrappers upward, stopping at explicit Component Frames */
     var rect = cur.getBoundingClientRect();
     while (cur.parentElement && cur.parentElement !== document.body) {
       if (cur.classList && cur.classList.contains("figma-frame")) break;
@@ -389,47 +494,69 @@
            outer.bottom >= inner.bottom - t;
   }
 
-  /* ---------- Collision-Free SVG Drawing Primitives ---------- */
+  /* ---------- Multi-Directional Collision-Free SVG Drawing Primitives ---------- */
   function pillsOverlap(a, b) {
     return !(a.r + 3 < b.l || a.l - 3 > b.r || a.b + 3 < b.t || a.t - 3 > b.b);
   }
 
-  function drawPill(x, y, text, bgClass, isMono, nudgeDir) {
+  function hasAnyPillCollision(box) {
+    for (var i = 0; i < placedPills.length; i++) {
+      if (pillsOverlap(box, placedPills[i])) return true;
+    }
+    return false;
+  }
+
+  function drawPill(x, y, text, bgClass, isMono) {
     var charW = isMono ? 6.1 : 5.9;
     var w = Math.max(20, Math.round(text.length * charW + 10));
     var h = 16;
     var maxX = canvasRightBound();
-    var cx = Math.max(w / 2 + 3, Math.min(maxX - w / 2 - 3, x));
-    var cy = Math.max(h / 2 + 3, Math.min(window.innerHeight - h / 2 - 3, y));
+    var maxY = canvasBottomBound();
+    var minY = guidesOn ? 72 : 54;
 
-    /* Resolve collisions against already-placed pills */
-    var box = { l: cx - w / 2, r: cx + w / 2, t: cy - h / 2, b: cy + h / 2 };
-    for (var tries = 0; tries < 5; tries++) {
-      var hit = null;
-      for (var i = 0; i < placedPills.length; i++) {
-        if (pillsOverlap(box, placedPills[i])) { hit = placedPills[i]; break; }
-      }
-      if (!hit) break;
-      if (nudgeDir === "y-up") cy = hit.t - h / 2 - 4;
-      else if (nudgeDir === "y-dn") cy = hit.b + h / 2 + 4;
-      else cx = (hit.r + w + 8 < maxX) ? (hit.r + w / 2 + 5) : (hit.l - w / 2 - 5);
-      cx = Math.max(w / 2 + 3, Math.min(maxX - w / 2 - 3, cx));
-      cy = Math.max(h / 2 + 3, Math.min(window.innerHeight - h / 2 - 3, cy));
-      box = { l: cx - w / 2, r: cx + w / 2, t: cy - h / 2, b: cy + h / 2 };
+    function clampCenter(px0, py0) {
+      return {
+        cx: Math.max(w / 2 + 3, Math.min(maxX - w / 2 - 3, px0)),
+        cy: Math.max(minY + h / 2, Math.min(maxY - h / 2 - 4, py0))
+      };
     }
-    placedPills.push(box);
+
+    var base = clampCenter(x, y);
+    var candidates = [
+      [base.cx, base.cy],
+      [base.cx + w + 6, base.cy],
+      [base.cx - w - 6, base.cy],
+      [base.cx, base.cy - h - 5],
+      [base.cx, base.cy + h + 5],
+      [base.cx + w + 6, base.cy - h - 5],
+      [base.cx + w + 6, base.cy + h + 5]
+    ];
+
+    var chosen = clampCenter(x, y);
+    var chosenBox = { l: chosen.cx - w / 2, r: chosen.cx + w / 2, t: chosen.cy - h / 2, b: chosen.cy + h / 2 };
+
+    for (var c = 0; c < candidates.length; c++) {
+      var pt = clampCenter(candidates[c][0], candidates[c][1]);
+      var box = { l: pt.cx - w / 2, r: pt.cx + w / 2, t: pt.cy - h / 2, b: pt.cy + h / 2 };
+      if (!hasAnyPillCollision(box)) {
+        chosen = pt;
+        chosenBox = box;
+        break;
+      }
+    }
+    placedPills.push(chosenBox);
 
     sEl("rect", {
-      x: (cx - w / 2).toFixed(1),
-      y: (cy - h / 2).toFixed(1),
+      x: (chosen.cx - w / 2).toFixed(1),
+      y: (chosen.cy - h / 2).toFixed(1),
       width: w,
       height: h,
       rx: 3,
       class: bgClass || "fx-tag-bg"
     });
     var t = sEl("text", {
-      x: cx.toFixed(1),
-      y: (cy + 3.5).toFixed(1),
+      x: chosen.cx.toFixed(1),
+      y: (chosen.cy + 3.5).toFixed(1),
       "text-anchor": "middle",
       class: isMono ? "fx-layer-pill-text" : "fx-tag"
     });
@@ -459,11 +586,11 @@
     var pillX = rx;
     var pillY = midY;
     if (gap < 18) {
-      if (preferOutside === "above") pillY = top - 10;
-      else if (preferOutside === "below") pillY = bot + 10;
+      if (preferOutside === "above") pillY = top - 11;
+      else if (preferOutside === "below") pillY = bot + 11;
       else pillX = rx + 22;
     }
-    drawPill(pillX, pillY, label, "fx-tag-bg", false, preferOutside === "above" ? "y-up" : "x");
+    drawPill(pillX, pillY, label, "fx-tag-bg", false);
   }
 
   function drawHLine(x1, x2, y, label) {
@@ -477,7 +604,7 @@
     sEl("line", { x1: right - 0.5, y1: ry - 3.5, x2: right - 0.5, y2: ry + 3.5, class: "fx-cap" });
     var midX = (left + right) / 2;
     var pillY = gap < 28 ? ry - 13 : ry;
-    drawPill(midX, pillY, label, "fx-tag-bg", false, "y-up");
+    drawPill(midX, pillY, label, "fx-tag-bg", false);
   }
 
   function drawSelectionHandles(r, isGreen) {
@@ -523,7 +650,7 @@
     if (mr >= 1) sEl("rect", { x: r.right, y: r.top, width: mr, height: r.height, class: "fx-margin-zone-hi" });
   }
 
-  /* ---------- Two-Object Measurement (Anchor -> Hovered) ---------- */
+  /* ---------- Two-Object Measurement (Anchor -> Hovered / 2nd Tapped) ---------- */
   function drawTwoLayerMeasure(anchor, target) {
     var a = anchor.getBoundingClientRect();
     var b = target.getBoundingClientRect();
@@ -546,7 +673,6 @@
       class: "fx-box"
     });
 
-    /* Nested relationship (Parent <-> Child) */
     var aInB = anchor !== target && (target.contains(anchor) || (containsRect(b, a, 2) && b.width * b.height > a.width * a.height));
     var bInA = anchor !== target && (anchor.contains(target) || (containsRect(a, b, 2) && a.width * a.height > b.width * b.height));
     if (aInB || bInA) {
@@ -561,7 +687,6 @@
       return;
     }
 
-    /* Sibling / Disjoint Two-Layer Relationship */
     var hOverlap = Math.min(a.right, b.right) - Math.max(a.left, b.left);
     var vOverlap = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
 
@@ -576,7 +701,6 @@
       else if (a.left >= b.right - 0.5) drawHLine(b.right, a.left, yMid, fmtVal(a.left - b.right));
     }
 
-    /* Diagonal Non-Overlapping: Draw perpendicular dx + dy with dashed Figma projection guides */
     if (hOverlap <= 0 && vOverlap <= 0) {
       var bRight = b.left >= a.right;
       var bBelow = b.top >= a.bottom;
@@ -634,16 +758,14 @@
     });
     if (isPinnedSelf) drawSelectionHandles(a, devMode);
 
-    /* Top-left layer pill (avoids center vertical redlines & bottom text underlines) */
     var pillTxt = devMode
       ? shortLayerLabel(target, a)
       : (Math.round(a.width) + " \u00d7 " + Math.round(a.height));
     var estW = pillTxt.length * (devMode ? 6.1 : 5.9) + 10;
-    var pyTop = a.top >= 24 ? a.top - 11 : (a.bottom + 12 < window.innerHeight - 8 ? a.bottom + 11 : a.top + 11);
+    var pyTop = a.top >= 74 ? a.top - 11 : (a.bottom + 12 < canvasBottomBound() - 8 ? a.bottom + 11 : a.top + 11);
     var pillBg = devMode ? "fx-tag-bg-green" : (isPinnedSelf ? "fx-tag-bg-blue" : "fx-tag-bg-dark");
-    drawPill(a.left + estW / 2, pyTop, pillTxt, pillBg, devMode, "x");
+    drawPill(a.left + estW / 2, pyTop, pillTxt, pillBg, devMode);
 
-    /* Walk ancestors to resolve each of the 4 directions cleanly */
     var best = { up: null, down: null, left: null, right: null };
     var flushBlocked = { up: false, down: false, left: false, right: false };
     var parentOutlines = [];
@@ -749,7 +871,6 @@
       depth++;
     }
 
-    /* For Cards / Containers: measure inward padding to inner content on flush-blocked sides */
     var kids = getVisibleChildren(target, null);
     if (kids.length > 0) {
       var uLeft = Infinity, uTop = Infinity, uRight = -Infinity, uBot = -Infinity;
@@ -847,8 +968,7 @@
   /* ---------- Main Canvas Render Loop ---------- */
   function renderCanvas() {
     mRaf = 0;
-    var active = altHeld || devMode;
-    if (!active) {
+    if (!isMeasureActive()) {
       if (svg) {
         svg.classList.remove("is-on");
         clearSvg();
@@ -860,20 +980,32 @@
     svg.classList.add("is-on");
     clearSvg();
 
+    if (anchorEl && !document.body.contains(anchorEl)) anchorEl = null;
+    if (secondEl && !document.body.contains(secondEl)) secondEl = null;
+
+    /* Touch Virtual Option mode uses tap-selected anchorEl & optional secondEl */
+    if (touchAltLatched && !altHeld && !devMode) {
+      if (anchorEl && secondEl && anchorEl !== secondEl) {
+        drawTwoLayerMeasure(anchorEl, secondEl);
+      } else if (anchorEl) {
+        drawSingleLayerMeasure(anchorEl, true);
+      }
+      return;
+    }
+
     var raw = (px >= 0 && py >= 0) ? document.elementFromPoint(px, py) : null;
     hoverEl = raw ? resolveLayer(raw, shiftHeld && !devMode) : null;
 
-    if (anchorEl && !document.body.contains(anchorEl)) anchorEl = null;
-
-    if (anchorEl && hoverEl && anchorEl !== hoverEl) {
-      drawTwoLayerMeasure(anchorEl, hoverEl);
+    var secondary = hoverEl || secondEl;
+    if (anchorEl && secondary && anchorEl !== secondary) {
+      drawTwoLayerMeasure(anchorEl, secondary);
     } else if (hoverEl) {
       drawSingleLayerMeasure(hoverEl, anchorEl === hoverEl);
     } else if (anchorEl) {
       drawSingleLayerMeasure(anchorEl, true);
     }
 
-    if (devMode && !anchorEl && hoverEl !== lastInspectTarget) {
+    if (devMode && !anchorEl && hoverEl && hoverEl !== lastInspectTarget) {
       updateInspectPanel(hoverEl);
     }
   }
@@ -930,7 +1062,6 @@
     return tokenMap;
   }
 
-  /* ---------- Prototype Route Resolver (<a> + [data-project]) ---------- */
   function resolveProtoRoute(el) {
     if (!el) return null;
     var linkEl = el.tagName.toLowerCase() === "a" ? el : (el.closest && el.closest("a[href]"));
@@ -950,11 +1081,15 @@
     return null;
   }
 
-  /* ---------- Figma UI3 Docked Right Inspect Panel ---------- */
+  /* ---------- Figma UI3 Inspect Panel (Desktop Right Dock / Mobile Bottom Sheet) ---------- */
   var inspectEl = null;
   var inspectBody = null;
+  var inspectGridBtn = null;
   var lastInspectTarget = null;
   var lastGeneratedCode = "";
+
+  var GRID_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2.5" width="3" height="11" rx="0.5"/><rect x="6.5" y="2.5" width="3" height="11" rx="0.5"/><rect x="11" y="2.5" width="3" height="11" rx="0.5"/></svg>';
+  var OPT_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.5h3.4l4.8 7H14M10.2 4.5H14"/></svg>';
 
   function escHtml(s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -969,26 +1104,48 @@
     return v + "px";
   }
 
+  function cycleMobileSheetSize() {
+    if (!inspectEl) return;
+    /* Cycle: half -> expanded -> collapsed -> half */
+    if (panelCollapsed) {
+      panelCollapsed = false;
+      sheetExpanded = false;
+    } else if (!sheetExpanded) {
+      sheetExpanded = true;
+    } else {
+      sheetExpanded = false;
+      panelCollapsed = true;
+    }
+    inspectEl.classList.toggle("is-expanded", sheetExpanded);
+    inspectEl.classList.toggle("is-collapsed", panelCollapsed);
+    document.body.classList.toggle("fx-ins-collapsed", panelCollapsed);
+    schedCanvas();
+  }
+
   function ensureInspectPanel() {
     if (inspectEl) return;
     inspectEl = document.createElement("aside");
     inspectEl.className = "fx-inspect";
     inspectEl.setAttribute("aria-label", "Figma Dev Mode Inspect Panel");
     inspectEl.innerHTML =
+      '<div class="fx-sheet-handle" data-act="sheet-size" title="Tap to resize or collapse sheet"><span></span></div>' +
       '<div class="fx-ins-topbar">' +
         '<div class="fx-ins-tabs">' +
           '<span class="fx-ins-tab">Inspect</span>' +
           '<span class="fx-ins-dev-pill">Dev</span>' +
         '</div>' +
         '<div class="fx-ins-controls">' +
+          '<button type="button" class="fx-icon-btn" data-act="toggle-guides" title="Toggle Layout Grid (Shift+G)" aria-label="Toggle Layout Grid">' +
+            GRID_SVG +
+          '</button>' +
           '<div class="fx-unit-toggle" role="group" aria-label="Units">' +
             '<button type="button" class="fx-unit-btn is-active" data-unit="px">px</button>' +
             '<button type="button" class="fx-unit-btn" data-unit="rem">rem</button>' +
           '</div>' +
-          '<button type="button" class="fx-icon-btn" data-act="collapse" title="Collapse / expand sidebar" aria-label="Collapse sidebar">' +
+          '<button type="button" class="fx-icon-btn" data-act="collapse" title="Collapse / expand panel" aria-label="Collapse panel">' +
             '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.5 8h9"/></svg>' +
           '</button>' +
-          '<button type="button" class="fx-icon-btn" data-act="close" title="Exit Dev Mode (Shift+D)" aria-label="Exit Dev Mode">' +
+          '<button type="button" class="fx-icon-btn" data-act="close" title="Exit Dev Mode" aria-label="Exit Dev Mode">' +
             '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4l8 8M12 4l-8 8"/></svg>' +
           '</button>' +
         '</div>' +
@@ -996,6 +1153,7 @@
       '<div class="fx-ins-body"></div>';
 
     inspectBody = inspectEl.querySelector(".fx-ins-body");
+    inspectGridBtn = inspectEl.querySelector('[data-act="toggle-guides"]');
 
     inspectEl.addEventListener("click", function (e) {
       var uBtn = e.target.closest("[data-unit]");
@@ -1019,8 +1177,12 @@
       if (actBtn) {
         var act = actBtn.getAttribute("data-act");
         if (act === "close") setDevMode(false);
+        if (act === "toggle-guides") setGuides(!guidesOn);
+        if (act === "sheet-size") cycleMobileSheetSize();
         if (act === "collapse") {
           panelCollapsed = !panelCollapsed;
+          sheetExpanded = false;
+          inspectEl.classList.remove("is-expanded");
           inspectEl.classList.toggle("is-collapsed", panelCollapsed);
           document.body.classList.toggle("fx-ins-collapsed", panelCollapsed);
           window.dispatchEvent(new Event("resize"));
@@ -1181,7 +1343,7 @@
       lastInspectTarget = null;
       inspectBody.innerHTML =
         '<div class="fx-empty-state">' +
-          '<strong>Hover or click any layer</strong>' +
+          '<strong>' + (isMobileSheetMode() ? "Tap any layer on canvas" : "Hover or click any layer") + '</strong>' +
           'Inspect live box model spacing, layout rules, typography, design tokens, and production CSS.' +
         '</div>';
       return;
@@ -1267,7 +1429,6 @@
         '</div>';
     }
 
-    /* Colors & Variables (strictly check visible borderStyle / outlineStyle) */
     var fgInfo = parseColorInfo(cs.color);
     var bgInfo = parseColorInfo(cs.backgroundColor);
     var hasVisibleBorder = parseFloat(cs.borderTopWidth) > 0 && cs.borderTopStyle !== "none";
@@ -1367,7 +1528,7 @@
       '</div>';
   }
 
-  /* ---------- Ready-for-Dev Component Frame Badges ---------- */
+  /* ---------- Ready-for-Dev Component Frame Badges (Top-Right) ---------- */
   var readyBadgesInit = false;
   function ensureReadyBadges() {
     if (readyBadgesInit) return;
@@ -1382,7 +1543,7 @@
       badge.setAttribute("aria-hidden", "true");
       if (clips) {
         badge.style.top = "8px";
-        badge.style.left = "8px";
+        badge.style.right = "8px";
       }
       var label = f.id ? f.id : (f.classList.contains("footer-icon-grid") ? "social-links" : (f.classList.contains("portrait-card") ? "portrait" : "component"));
       badge.innerHTML =
@@ -1392,10 +1553,15 @@
     }
   }
 
-  /* ---------- Footer UI3 Mode Switch + Floating Scroll-Aware Dock ---------- */
+  /* ---------- Footer UI3 Mode Switch, Guides, & Mobile Touch Modifier Pill ---------- */
   var segButtons = [];
+  var guideButtons = [];
+  var touchAltButtons = [];
   var hintEl = null;
   var floatDock = null;
+  var touchPill = null;
+  var touchPillLabel = null;
+  var touchPillGridBtn = null;
   var footerEl = document.querySelector("footer");
   var footerBase = document.querySelector(".footer-base");
   var footerVisible = false;
@@ -1408,8 +1574,35 @@
     var fr = footerEl.getBoundingClientRect();
     footerVisible = fr.top < window.innerHeight - 12 && fr.bottom > 0;
     if (floatDock) {
-      floatDock.classList.toggle("is-visible", devMode && !footerVisible);
+      floatDock.classList.toggle("is-visible", devMode && !footerVisible && !isMobileSheetMode());
     }
+    if (touchPill) {
+      touchPill.classList.toggle("is-visible", !devMode && (touchAltLatched || (guidesOn && isMobileSheetMode())) && !footerVisible);
+    }
+  }
+
+  function createGuidesButton() {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "fx-tool-pill is-guides";
+    btn.setAttribute("aria-pressed", "false");
+    btn.title = "Toggle Figma Layout Grid & Ruler (Shift + G)";
+    btn.innerHTML = GRID_SVG + '<span>Guides</span><span class="fx-kbd-mini">\u21e7G</span>';
+    btn.addEventListener("click", function () { setGuides(!guidesOn); });
+    guideButtons.push(btn);
+    return btn;
+  }
+
+  function createTouchAltButton() {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "fx-tool-pill is-alt-touch";
+    btn.setAttribute("aria-pressed", "false");
+    btn.title = "Tap elements to measure spacing (Virtual Option key)";
+    btn.innerHTML = OPT_SVG + "<span>Inspect</span>";
+    btn.addEventListener("click", function () { setTouchAlt(!touchAltLatched); });
+    touchAltButtons.push(btn);
+    return btn;
   }
 
   function createSegmentedControl() {
@@ -1432,13 +1625,42 @@
     btnDev.title = "Toggle Figma Dev Mode (Shift + D)";
     btnDev.innerHTML = DEV_SVG + '<span>Dev Mode</span><span class="fx-kbd-mini">\u21e7D</span>';
 
-    btnDesign.addEventListener("click", function () { setDevMode(false); });
+    btnDesign.addEventListener("click", function () {
+      if (touchAltLatched) setTouchAlt(false, true);
+      setDevMode(false);
+    });
     btnDev.addEventListener("click", function () { setDevMode(!devMode); });
 
     wrap.appendChild(btnDesign);
     wrap.appendChild(btnDev);
     segButtons.push({ design: btnDesign, dev: btnDev });
     return wrap;
+  }
+
+  function ensureTouchPill() {
+    if (touchPill) return;
+    touchPill = document.createElement("div");
+    touchPill.className = "fx-touch-pill";
+    touchPill.innerHTML =
+      '<span class="fx-tp-dot"></span>' +
+      '<span class="fx-tp-label">\u2325 Tap layer</span>' +
+      '<button type="button" class="fx-tp-btn" data-tp="guides" aria-label="Toggle 4-column layout grid">' + GRID_SVG + '<span>Grid</span></button>' +
+      '<button type="button" class="fx-tp-btn" data-tp="done" aria-label="Exit inspect">\u2715</button>';
+
+    touchPillLabel = touchPill.querySelector(".fx-tp-label");
+    touchPillGridBtn = touchPill.querySelector('[data-tp="guides"]');
+
+    touchPill.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-tp]");
+      if (!b) return;
+      var act = b.getAttribute("data-tp");
+      if (act === "guides") setGuides(!guidesOn);
+      if (act === "done") {
+        if (touchAltLatched) setTouchAlt(false);
+        else if (guidesOn) setGuides(false);
+      }
+    });
+    document.body.appendChild(touchPill);
   }
 
   function syncModeUI() {
@@ -1449,11 +1671,32 @@
       pair.dev.classList.toggle("is-active", devMode);
       pair.dev.setAttribute("aria-pressed", String(devMode));
     }
+    for (var g = 0; g < guideButtons.length; g++) {
+      guideButtons[g].classList.toggle("is-active", guidesOn);
+      guideButtons[g].setAttribute("aria-pressed", String(guidesOn));
+    }
+    if (inspectGridBtn) {
+      inspectGridBtn.classList.toggle("is-active", guidesOn);
+    }
+    for (var t = 0; t < touchAltButtons.length; t++) {
+      touchAltButtons[t].classList.toggle("is-active", touchAltLatched);
+      touchAltButtons[t].setAttribute("aria-pressed", String(touchAltLatched));
+    }
+    if (touchPill) {
+      if (touchPillGridBtn) touchPillGridBtn.classList.toggle("is-on", guidesOn);
+      if (touchPillLabel) {
+        if (touchAltLatched) {
+          touchPillLabel.textContent = secondEl ? "\u2325 Measuring 2 layers" : (anchorEl ? "\u2325 Tap 2nd layer" : "\u2325 Tap 1st layer");
+        } else {
+          touchPillLabel.textContent = "4-Col Grid ON";
+        }
+      }
+    }
     if (hintEl) {
       if (devMode) {
         hintEl.innerHTML = "Click layer to pin \u00b7 <kbd>Esc</kbd> exit";
       } else {
-        hintEl.innerHTML = "Hold <kbd>" + (isMac ? "\u2325 Option" : "Alt") + "</kbd> to inspect spacing";
+        hintEl.innerHTML = "Hold <kbd>" + (isMac ? "\u2325 Option" : "Alt") + "</kbd> to inspect";
       }
     }
     checkFooterVisibility();
@@ -1467,14 +1710,32 @@
     status.className = "fx-dock-status";
     status.innerHTML = '<span class="fx-dock-dot"></span><span>Dev Mode</span>';
     floatDock.appendChild(status);
+    floatDock.appendChild(createGuidesButton());
     floatDock.appendChild(createSegmentedControl());
     document.body.appendChild(floatDock);
   }
 
+  function scrollIntoVisibleCanvas(el) {
+    if (!el || !isMobileSheetMode()) return;
+    requestAnimationFrame(function () {
+      var r = el.getBoundingClientRect();
+      var botLimit = canvasBottomBound() - 18;
+      var topLimit = guidesOn ? 78 : 62;
+      if (r.bottom > botLimit && r.top > topLimit + 24) {
+        var delta = Math.min(r.top - topLimit - 16, r.bottom - botLimit + 18);
+        if (delta > 8) window.scrollBy({ top: delta, behavior: "smooth" });
+      } else if (r.top < topLimit) {
+        window.scrollBy({ top: r.top - topLimit - 14, behavior: "smooth" });
+      }
+    });
+  }
+
   function setDevMode(on, silent) {
     if (devMode === on) return;
+    if (on && touchAltLatched) setTouchAlt(false, true);
     devMode = on;
     highlightZone = "";
+    secondEl = null;
 
     if (devMode) {
       ensureReadyBadges();
@@ -1485,22 +1746,29 @@
       if (dim) dim.classList.remove("is-on");
 
       window.dispatchEvent(new Event("resize"));
-      var seed = hoverEl || document.querySelector(CARD_SELECTOR) || document.querySelector("h1");
+      var seed = hoverEl || findFirstVisibleCardOrHeading();
+      if (isMobileSheetMode() && seed) anchorEl = seed;
       lastInspectTarget = null;
       updateInspectPanel(seed);
       schedCanvas();
       try { sessionStorage.setItem("fx-dev-mode", "1"); } catch (err) {}
-      if (!silent) toast("Switched to Figma Dev Mode \u00b7 Click any layer to inspect");
+      if (!silent) {
+        toast(isMobileSheetMode()
+          ? "Dev Mode \u00b7 Tap any layer to inspect"
+          : "Switched to Figma Dev Mode \u00b7 Click any layer to inspect");
+      }
     } else {
       document.body.classList.remove("fx-dev-mode");
       document.body.classList.remove("fx-ins-collapsed");
       anchorEl = null;
+      secondEl = null;
       lastInspectTarget = null;
       window.dispatchEvent(new Event("resize"));
       schedCanvas();
       try { sessionStorage.removeItem("fx-dev-mode"); } catch (err) {}
       if (!silent) toast("Switched to Design Mode");
     }
+    updateRulerMeta();
     syncModeUI();
   }
 
@@ -1512,6 +1780,8 @@
     hintEl = document.createElement("span");
     hintEl.className = "fx-hint";
     toolsWrap.appendChild(hintEl);
+    toolsWrap.appendChild(createTouchAltButton());
+    toolsWrap.appendChild(createGuidesButton());
     toolsWrap.appendChild(createSegmentedControl());
 
     footerBase.insertBefore(toolsWrap, footerBase.lastElementChild);
@@ -1522,6 +1792,7 @@
       }, { rootMargin: "0px 0px 32px 0px", threshold: [0, 0.05] });
       io.observe(footerEl);
     }
+    ensureTouchPill();
     syncModeUI();
   }
 
@@ -1531,7 +1802,7 @@
     }
   } catch (err) {}
 
-  /* ---------- Event Listeners (Pointer, Keyboard, Click Pinning) ---------- */
+  /* ---------- Event Listeners (Pointer, Touch, Keyboard, Click Pinning) ---------- */
   function syncAltState(nextAlt, nextShift) {
     shiftHeld = !!nextShift;
     if (nextAlt === altHeld) return;
@@ -1540,8 +1811,11 @@
       document.body.classList.add("fx-measuring");
       if (dim) dim.classList.remove("is-on");
     } else {
-      document.body.classList.remove("fx-measuring");
-      if (!devMode) anchorEl = null;
+      if (!touchAltLatched) document.body.classList.remove("fx-measuring");
+      if (!devMode && !touchAltLatched) {
+        anchorEl = null;
+        secondEl = null;
+      }
     }
     schedCanvas();
   }
@@ -1562,7 +1836,7 @@
     px = e.clientX;
     py = e.clientY;
     if (e.altKey !== altHeld) syncAltState(e.altKey, e.shiftKey);
-    if (altHeld || devMode) {
+    if (isMeasureActive()) {
       schedCanvas();
       return;
     }
@@ -1579,21 +1853,51 @@
   });
 
   window.addEventListener("scroll", function () {
-    if (devMode) checkFooterVisibility();
-    if (dimTarget && !altHeld && !devMode) schedDim();
-    if (altHeld || devMode) schedCanvas();
+    if (devMode || touchAltLatched || guidesOn) checkFooterVisibility();
+    if (dimTarget && !isMeasureActive()) schedDim();
+    if (isMeasureActive()) schedCanvas();
   }, { passive: true });
 
   window.addEventListener("resize", function () {
-    if (devMode) checkFooterVisibility();
-    if (altHeld || devMode) schedCanvas();
+    updateRulerMeta();
+    checkFooterVisibility();
+    if (isMeasureActive()) schedCanvas();
   }, { passive: true });
 
-  /* Click handling for Option+Click anchor pinning AND Dev Mode layer selection */
+  /* Click / Tap handling for Desktop Option+Click, Touch Virtual Option, and Dev Mode */
   document.addEventListener("click", function (e) {
     if (e.target && e.target.closest && e.target.closest(FX_UI_SKIP)) return;
 
-    /* Option + Click in Design Mode pins / unpins anchor layer without navigating */
+    /* 1. Touch / Mobile Virtual Option Mode: 1st tap = 4-way redlines, 2nd tap = 2-layer redlines */
+    if (touchAltLatched && !devMode) {
+      var tPicked = resolveLayer(e.target, false);
+      if (!tPicked) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (anchorEl && !rectVisible(anchorEl.getBoundingClientRect())) {
+        anchorEl = null;
+        secondEl = null;
+      }
+      if (!anchorEl) {
+        anchorEl = tPicked;
+        secondEl = null;
+      } else if (anchorEl === tPicked) {
+        if (secondEl) secondEl = null;
+        else anchorEl = null;
+      } else if (!secondEl) {
+        secondEl = tPicked;
+      } else if (secondEl === tPicked) {
+        secondEl = null;
+      } else {
+        anchorEl = secondEl;
+        secondEl = tPicked;
+      }
+      syncModeUI();
+      schedCanvas();
+      return;
+    }
+
+    /* 2. Desktop physical Option + Click pins / unpins anchor layer */
     if (altHeld && !devMode) {
       var picked = resolveLayer(e.target, e.shiftKey);
       if (picked) {
@@ -1606,7 +1910,7 @@
       return;
     }
 
-    /* Dev Mode click selects & locks layer in Inspect Sidebar without navigating */
+    /* 3. Dev Mode click / tap selects layer in Inspect Sidebar / Mobile Bottom Sheet */
     if (devMode) {
       if (e.metaKey || e.ctrlKey) return;
       if (isEditable(e.target)) return;
@@ -1618,14 +1922,24 @@
         schedCanvas();
         return;
       }
-      anchorEl = (anchorEl === devPicked) ? null : devPicked;
-      lastInspectTarget = null;
-      updateInspectPanel(anchorEl || devPicked);
+      if (isMobileSheetMode()) {
+        /* On mobile touch, tapping an element selects it for 4-way redlines & scrolls into upper canvas */
+        anchorEl = devPicked;
+        hoverEl = null;
+        px = -1;
+        py = -1;
+        lastInspectTarget = null;
+        updateInspectPanel(devPicked);
+        scrollIntoVisibleCanvas(devPicked);
+      } else {
+        anchorEl = (anchorEl === devPicked) ? null : devPicked;
+        lastInspectTarget = null;
+        updateInspectPanel(anchorEl || devPicked);
+      }
       schedCanvas();
     }
   }, true);
 
-  /* Double-click in Dev Mode follows link / project route */
   document.addEventListener("dblclick", function (e) {
     if (!devMode) return;
     if (e.target && e.target.closest && e.target.closest(FX_UI_SKIP)) return;
@@ -1635,7 +1949,7 @@
     else window.location.href = proto.href;
   });
 
-  /* Keyboard Shortcuts: Option/Alt + Shift+D + Escape */
+  /* Keyboard Shortcuts: Option/Alt, Shift+D (Dev Mode), Shift+G (Layout Grids), Escape */
   window.addEventListener("keydown", function (e) {
     if (e.key === "Shift") {
       shiftHeld = true;
@@ -1652,14 +1966,28 @@
       setDevMode(!devMode);
       return;
     }
+    if ((e.key === "G" || e.key === "g") && e.shiftKey && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      if (isEditable(e.target)) return;
+      e.preventDefault();
+      setGuides(!guidesOn);
+      return;
+    }
     if (e.key === "Escape") {
-      if (anchorEl) {
+      if (secondEl) {
+        secondEl = null;
+        syncModeUI();
+        schedCanvas();
+      } else if (anchorEl && !touchAltLatched) {
         anchorEl = null;
         lastInspectTarget = null;
         if (devMode) updateInspectPanel(hoverEl);
         schedCanvas();
+      } else if (touchAltLatched) {
+        setTouchAlt(false);
       } else if (devMode) {
         setDevMode(false);
+      } else if (guidesOn) {
+        setGuides(false);
       }
     }
   });
