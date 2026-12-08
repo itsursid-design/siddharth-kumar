@@ -204,24 +204,60 @@
     .figma-btn .btn-node.br { bottom: -5px; right: -5px; }
 
     /* ==========================================================================
-       BOUNDARYLESS FULL-SCREEN DOT-GRID STAGE
+       FULL-VIEWPORT STAGE WITH LARGE FIGMA DOT-GRID GAME BOUNDARY
        ========================================================================== */
     .canvas-stage {
       position: relative;
       width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
       height: calc(100svh - 50px);
-      min-height: 560px;
+      min-height: 580px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: clamp(32px, 5vh, 54px) var(--pad-x) clamp(28px, 4.8vh, 50px);
-      overflow: hidden;
+      gap: clamp(12px, 1.8vh, 18px);
+      padding: clamp(20px, 2.8vh, 30px) var(--pad-x) clamp(20px, 2.8vh, 30px);
       user-select: none;
       -webkit-user-select: none;
     }
 
-    /* Full-bleed transparent game canvas sitting directly on the body dot-grid */
+    /* Large Transparent Figma Frame Boundary Around the Dot-Grid Game */
+    .game-boundary {
+      position: relative;
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 300px;
+      background: transparent;
+      border: none;
+      --fx-bt: 0px;
+      --fx-br: 0px;
+      --fx-bb: 0px;
+      --fx-bl: 0px;
+    }
+    .game-boundary > .figma-node.tl { top: -3px !important; left: -3px !important; }
+    .game-boundary > .figma-node.tr { top: -3px !important; right: -3px !important; }
+    .game-boundary > .figma-node.bl { bottom: -3px !important; left: -3px !important; }
+    .game-boundary > .figma-node.br { bottom: -3px !important; right: -3px !important; }
+
+    .game-boundary.is-shaking {
+      animation: boundaryShake 0.22s ease;
+    }
+    .game-boundary.is-crashed::before {
+      border-color: var(--figma-red) !important;
+    }
+    .game-boundary.is-crashed > .figma-node {
+      border-color: var(--figma-red) !important;
+    }
+    @keyframes boundaryShake {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      25% { transform: translate3d(-4px, 2px, 0); }
+      50% { transform: translate3d(4px, -2px, 0); }
+      75% { transform: translate3d(-2px, 1px, 0); }
+    }
+
+    /* Transparent game canvas filling the large Figma boundary on the body dot-grid */
     .dot-snake-canvas {
       position: absolute;
       inset: 0;
@@ -230,6 +266,7 @@
       display: block;
       z-index: 1;
       touch-action: none;
+      cursor: pointer;
       opacity: 0;
       transition: opacity 0.4s var(--ease);
     }
@@ -303,15 +340,16 @@
       color: var(--muted);
     }
 
-    /* Top Zone: Headline + Whisper-Minimal Floating Score / Control Hint */
+    /* Top Zone: Smaller Editorial Title + Subtle Floating Score / Control Hint */
     .stage-top {
       position: relative;
       z-index: 3;
+      flex-shrink: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 12px;
+      gap: 8px;
       pointer-events: none;
       opacity: 0;
       transform: translateY(-6px);
@@ -324,12 +362,11 @@
 
     .stage-title {
       font-family: "Instrument Serif", Georgia, serif;
-      font-size: clamp(36px, 4.8vw, 64px);
+      font-size: clamp(26px, 2.7vw, 38px);
       font-weight: 400;
-      line-height: 1.02;
-      letter-spacing: -0.015em;
+      line-height: 1.06;
+      letter-spacing: -0.01em;
       color: var(--ink-pure);
-      text-shadow: 0 2px 18px rgba(248, 248, 247, 0.95);
     }
     .stage-title em {
       font-style: italic;
@@ -400,11 +437,12 @@
     .stage-bottom {
       position: relative;
       z-index: 3;
+      flex-shrink: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 20px;
+      gap: 14px;
       max-width: 610px;
       pointer-events: none;
       opacity: 0;
@@ -417,11 +455,9 @@
     }
 
     .stage-copy {
-      font-size: clamp(14.5px, 1.2vw, 16.5px);
-      line-height: 1.6;
+      font-size: clamp(14px, 1.15vw, 15.5px);
+      line-height: 1.56;
       color: var(--muted);
-      background: radial-gradient(closest-side, rgba(248, 248, 247, 0.92) 65%, rgba(248, 248, 247, 0) 100%);
-      padding: 4px 10px;
     }
     .stage-copy strong {
       color: var(--ink);
@@ -430,18 +466,19 @@
 
     @media (max-width: 640px) {
       .canvas-stage {
-        min-height: 540px;
-        padding: 26px 16px 28px;
+        min-height: 560px;
+        gap: 10px;
+        padding: 18px 16px 20px;
       }
       .stage-title {
-        font-size: clamp(34px, 9.6vw, 44px);
+        font-size: clamp(25px, 6.8vw, 31px);
       }
       .stage-bottom {
-        gap: 16px;
+        gap: 12px;
       }
       .stage-copy {
-        font-size: 14.5px;
-        line-height: 1.55;
+        font-size: 13.5px;
+        line-height: 1.52;
       }
     }
 
@@ -508,18 +545,9 @@
     </div>
   </div>
 
-  <!-- FULL-SCREEN BOUNDARYLESS DOT-GRID SNAKE STAGE -->
+  <!-- FULL-VIEWPORT STAGE WITH LARGE DOT-GRID GAME BOUNDARY -->
   <main class="canvas-stage" id="canvasStage">
-    <!-- Minimalist Dot-Grid Loader (~1.0s) -->
-    <div class="canvas-loader" id="canvasLoader" aria-live="polite">
-      <div class="loader-dots" aria-hidden="true">
-        <span></span><span></span><span></span>
-      </div>
-      <div class="loader-bar"><div class="loader-bar-fill" id="loaderBarFill"></div></div>
-      <div class="loader-caption" id="loaderCaption">Loading canvas...</div>
-    </div>
-
-    <!-- Top Centered Headline + Subtle Score/Hint Pill -->
+    <!-- Top Centered Smaller Headline + Subtle Score/Hint Pill -->
     <div class="stage-top" id="stageTop">
       <h1 class="stage-title">Case studies are off the canvas <em>for now.</em></h1>
 
@@ -543,8 +571,22 @@
       </div>
     </div>
 
-    <!-- Full-Bleed Boundaryless 2D Dot-Snake Canvas -->
-    <canvas class="dot-snake-canvas" id="snakeCanvas" aria-label="2D Figma dot-grid Snake game"></canvas>
+    <!-- Large Figma Component Boundary Framing the Dot-Grid Snake -->
+    <div class="game-boundary figma-frame" id="gameBoundary">
+      <span class="figma-node tl"></span><span class="figma-node tr"></span>
+      <span class="figma-node bl"></span><span class="figma-node br"></span>
+
+      <!-- Minimalist Dot-Grid Loader (~1.0s) -->
+      <div class="canvas-loader" id="canvasLoader" aria-live="polite">
+        <div class="loader-dots" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="loader-bar"><div class="loader-bar-fill" id="loaderBarFill"></div></div>
+        <div class="loader-caption" id="loaderCaption">Loading canvas...</div>
+      </div>
+
+      <canvas class="dot-snake-canvas" id="snakeCanvas" aria-label="2D Figma dot-grid Snake game"></canvas>
+    </div>
 
     <!-- Bottom Centered Statement + Single Highlight CTA -->
     <div class="stage-bottom" id="stageBottom">
@@ -632,13 +674,14 @@
       "use strict";
 
       /* ======================================================================
-         BOUNDARYLESS FULL-SCREEN FIGMA DOT-GRID SNAKE
+         BOUNDED FULL-CANVAS FIGMA DOT-GRID SNAKE
+         - Large Figma component frame (#gameBoundary) with 2px purple stroke
+           and 4 pixel-locked 8x8 corner anchor boxes
          - Phase-locked to body's 14px x 14px CSS radial-gradient dot grid
          - Step pitch = 28px (2 x 14px) so every node lands 0.0px on a real dot
            and travels strictly along the background dotted lines
-         - Circular Figma vector-node dots (zero squares, zero border box)
-         - Toroidal edge wraparound (truly boundaryless full-screen play)
-         - Gentle autopilot demo glide until first keypress / swipe / tap
+         - Circular Figma vector-node dots (zero squares)
+         - Gentle autopilot demo glide inside the boundary until user steers
          ====================================================================== */
       const BG_DOT_PX = 14;
       const STEP_PX = 28; // 2 x 14px: bigger dots locked directly to background dotted lines
@@ -662,11 +705,10 @@
       };
 
       const stageEl = document.getElementById("canvasStage");
+      const boundaryEl = document.getElementById("gameBoundary");
       const loaderEl = document.getElementById("canvasLoader");
       const loaderBarFill = document.getElementById("loaderBarFill");
       const loaderCaption = document.getElementById("loaderCaption");
-      const stageTopEl = document.getElementById("stageTop");
-      const stageBottomEl = document.getElementById("stageBottom");
       const canvas = document.getElementById("snakeCanvas");
       const ctx = canvas.getContext("2d");
       const scoreEl = document.getElementById("snakeScore");
@@ -756,17 +798,17 @@
           hintDesktop.textContent = "Paused · Space or arrow to resume";
           hintTouch.textContent = "Paused · Tap to resume";
         } else if (game.mode === "crashed") {
-          hintDesktop.textContent = "Tail bite! Press any arrow to play again";
-          hintTouch.textContent = "Tail bite! Tap or swipe again";
+          hintDesktop.textContent = game.crashReason + " · Press any arrow to play again";
+          hintTouch.textContent = game.crashReason + " · Tap or swipe again";
         } else {
           hintDesktop.textContent = "Use ↑ ↓ ← → or WASD to steer";
           hintTouch.textContent = "Swipe or tap to steer";
         }
       }
 
-      /* Measure canvas & phase-lock grid coordinates to the body's 14px background dots */
+      /* Measure large Figma boundary & phase-lock grid coordinates to body's 14px background dots */
       function calibrateDotGrid() {
-        const rect = stageEl.getBoundingClientRect();
+        const rect = boundaryEl.getBoundingClientRect();
         if (rect.width < 40 || rect.height < 40) return;
 
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -779,42 +821,29 @@
         const docLeft = rect.left + (window.scrollX || window.pageXOffset || 0);
         const docTop = rect.top + (window.scrollY || window.pageYOffset || 0);
 
-        // Background dots sit at doc coordinates (14 * k + 7). Find first dot >= 14px inside stage:
-        const firstDocDotX = Math.ceil((docLeft + 7) / BG_DOT_PX) * BG_DOT_PX + 7;
-        const firstDocDotY = Math.ceil((docTop + 7) / BG_DOT_PX) * BG_DOT_PX + 7;
+        // Background dots sit at doc coordinates (14 * k + 7). Keep >= 15px margin from boundary stroke:
+        const minInset = 15;
+        const firstDocDotX = Math.ceil((docLeft + minInset - 7) / BG_DOT_PX) * BG_DOT_PX + 7;
+        const firstDocDotY = Math.ceil((docTop + minInset - 7) / BG_DOT_PX) * BG_DOT_PX + 7;
 
         game.originX = firstDocDotX - docLeft;
         game.originY = firstDocDotY - docTop;
 
-        game.cols = Math.max(8, Math.floor((rect.width - game.originX - 10) / STEP_PX) + 1);
-        game.rows = Math.max(8, Math.floor((rect.height - game.originY - 10) / STEP_PX) + 1);
-
-        // Compute open center rows between top headline and bottom copy/CTA so target dots always spawn clearly visible
-        const topBox = stageTopEl.getBoundingClientRect();
-        const botBox = stageBottomEl.getBoundingClientRect();
-        const safeTopPx = Math.max(56, (topBox.bottom - rect.top) + 22);
-        const safeBotPx = Math.min(rect.height - 56, (botBox.top - rect.top) - 22);
-
-        const minR = Math.max(1, Math.ceil((safeTopPx - game.originY) / STEP_PX));
-        const maxR = Math.min(game.rows - 2, Math.floor((safeBotPx - game.originY) / STEP_PX));
-        if (maxR >= minR + 2) {
-          game.minSafeRow = minR;
-          game.maxSafeRow = maxR;
-        } else {
-          game.minSafeRow = Math.max(1, Math.floor(game.rows * 0.28));
-          game.maxSafeRow = Math.min(game.rows - 2, Math.ceil(game.rows * 0.72));
-        }
+        game.cols = Math.max(6, Math.floor((rect.width - minInset - game.originX) / STEP_PX) + 1);
+        game.rows = Math.max(6, Math.floor((rect.height - minInset - game.originY) / STEP_PX) + 1);
+        game.minSafeRow = 0;
+        game.maxSafeRow = game.rows - 1;
 
         // Clamp existing segments & food if viewport resized
         for (let i = 0; i < game.segments.length; i++) {
-          game.segments[i].x = ((game.segments[i].x % game.cols) + game.cols) % game.cols;
-          game.segments[i].y = ((game.segments[i].y % game.rows) + game.rows) % game.rows;
+          game.segments[i].x = Math.max(0, Math.min(game.cols - 1, game.segments[i].x));
+          game.segments[i].y = Math.max(0, Math.min(game.rows - 1, game.segments[i].y));
           if (game.prevSegments[i]) {
             game.prevSegments[i].x = game.segments[i].x;
             game.prevSegments[i].y = game.segments[i].y;
           }
         }
-        if (game.food.x >= game.cols || game.food.y < game.minSafeRow || game.food.y > game.maxSafeRow) {
+        if (game.food.x >= game.cols || game.food.y >= game.rows) {
           spawnFood(game.food.colorIdx);
         }
       }
@@ -827,11 +856,12 @@
       }
 
       function resetSnake(mode) {
-        const midY = Math.round((game.minSafeRow + game.maxSafeRow) * 0.5);
-        const startX = Math.max(4, Math.floor(game.cols * 0.36));
+        boundaryEl.classList.remove("is-crashed", "is-shaking");
+        const midY = Math.floor(game.rows * 0.5);
+        const startX = Math.max(5, Math.floor(game.cols * 0.36));
         game.segments = [];
         for (let i = 0; i < 6; i++) {
-          game.segments.push({ x: (startX - i + game.cols) % game.cols, y: midY });
+          game.segments.push({ x: Math.max(0, startX - i), y: midY });
         }
         game.prevSegments = game.segments.map((s) => ({ x: s.x, y: s.y, wrapped: false }));
         game.dir = { x: 1, y: 0 };
@@ -839,6 +869,7 @@
         game.score = 0;
         game.stepMs = BASE_STEP_MS;
         game.accum = 0;
+        game.crashReason = "";
         game.mode = mode || "demo";
         spawnFood(0);
         syncHud();
@@ -847,9 +878,10 @@
       function spawnFood(forceColorIdx) {
         const occupied = new Set(game.segments.map((s) => s.x + "," + s.y));
         const padX = game.cols > 14 ? 2 : 1;
+        const padY = game.rows > 8 ? 1 : 0;
         const candidates = [];
 
-        for (let y = game.minSafeRow; y <= game.maxSafeRow; y++) {
+        for (let y = padY; y < game.rows - padY; y++) {
           for (let x = padX; x < game.cols - padX; x++) {
             if (!occupied.has(x + "," + y)) candidates.push({ x, y });
           }
@@ -890,7 +922,18 @@
         }
       }
 
-      /* Gentle autopilot steering in demo mode before user takes control */
+      function triggerCrash(reason) {
+        game.mode = "crashed";
+        game.crashReason = reason;
+        game.crashTimer = 0;
+        boundaryEl.classList.remove("is-shaking");
+        void boundaryEl.offsetWidth;
+        boundaryEl.classList.add("is-crashed", "is-shaking");
+        syncHud();
+        playBlip(175, 0.18, "sawtooth", 0.045);
+      }
+
+      /* Gentle autopilot steering inside the large boundary before user takes control */
       function chooseDemoDir() {
         const head = game.segments[0];
         const occupied = new Set();
@@ -905,18 +948,17 @@
           { x: 0, y: -1 }
         ].filter((d) => !(d.x === -game.dir.x && d.y === -game.dir.y));
 
-        let bestDir = game.dir;
+        let bestDir = null;
         let bestScore = Infinity;
 
         for (const d of options) {
-          const nx = (head.x + d.x + game.cols) % game.cols;
-          const ny = (head.y + d.y + game.rows) % game.rows;
+          const nx = head.x + d.x;
+          const ny = head.y + d.y;
+          if (nx < 0 || nx >= game.cols || ny < 0 || ny >= game.rows) continue;
           if (occupied.has(nx + "," + ny)) continue;
 
-          // Keep demo glide mostly inside the open middle band chasing the target dot
           let dist = Math.abs(nx - game.food.x) + Math.abs(ny - game.food.y);
-          if (ny < game.minSafeRow || ny > game.maxSafeRow) dist += 20;
-          if (nx < 1 || nx > game.cols - 2) dist += 8;
+          if (nx === 0 || nx === game.cols - 1 || ny === 0 || ny === game.rows - 1) dist += 4;
           if (d.x === game.dir.x && d.y === game.dir.y) dist -= 0.35;
 
           if (dist < bestScore) {
@@ -924,7 +966,12 @@
             bestDir = d;
           }
         }
-        game.dir = bestDir;
+        if (bestDir) {
+          game.dir = bestDir;
+        } else {
+          // If autopilot ever boxes itself in, reset seamlessly
+          resetSnake("demo");
+        }
       }
 
       function stepGrid() {
@@ -937,11 +984,18 @@
         }
 
         const head = game.segments[0];
-        const rawX = head.x + game.dir.x;
-        const rawY = head.y + game.dir.y;
-        const wrapped = (rawX < 0 || rawX >= game.cols || rawY < 0 || rawY >= game.rows);
-        const nx = (rawX + game.cols) % game.cols;
-        const ny = (rawY + game.rows) % game.rows;
+        const nx = head.x + game.dir.x;
+        const ny = head.y + game.dir.y;
+
+        // Boundary wall collision
+        if (nx < 0 || nx >= game.cols || ny < 0 || ny >= game.rows) {
+          if (game.mode === "playing") {
+            triggerCrash("Hit boundary");
+          } else {
+            resetSnake("demo");
+          }
+          return;
+        }
 
         const willEat = (nx === game.food.x && ny === game.food.y);
         const checkLen = willEat ? game.segments.length : game.segments.length - 1;
@@ -949,19 +1003,13 @@
         if (game.mode === "playing") {
           for (let i = 0; i < checkLen; i++) {
             if (game.segments[i].x === nx && game.segments[i].y === ny) {
-              game.mode = "crashed";
-              game.crashTimer = 0;
-              syncHud();
-              playBlip(175, 0.18, "sawtooth", 0.045);
+              triggerCrash("Tail bite");
               return;
             }
           }
         }
 
         game.segments.unshift({ x: nx, y: ny });
-        if (wrapped && game.prevSegments[0]) {
-          game.prevSegments[0].wrapped = true;
-        }
 
         if (willEat) {
           const color = DOT_TOKENS[game.food.colorIdx];
@@ -1226,7 +1274,7 @@
 
       function steerTowardPoint(clientX, clientY) {
         if (!game.ready || !game.segments.length) return;
-        const rect = stageEl.getBoundingClientRect();
+        const rect = boundaryEl.getBoundingClientRect();
         const px = clientX - rect.left;
         const py = clientY - rect.top;
         const hx = gridToPxX(game.segments[0].x);
