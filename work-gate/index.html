@@ -861,15 +861,31 @@
       pointer-events: none;
     }
     .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 36px;
+      padding-bottom: 32px;
       border-bottom: 2px solid var(--grid-line);
     }
     .footer-h2 {
       font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(28px, 3vw, 42px);
       font-weight: 400;
       font-style: italic;
+      line-height: 1.08;
       color: var(--ink-pure);
+      margin-bottom: 12px;
     }
     .footer-base {
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 11px;
+      letter-spacing: 0.02em;
       text-transform: uppercase;
       color: var(--dim);
     }
