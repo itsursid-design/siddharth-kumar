@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Work Archive Locked · Siddharth Kumar</title>
-  <meta name="description" content="Siddharth Kumar's enterprise work archive is currently private. Reach out directly on LinkedIn or email for a walkthrough, explore the Playground, or play 2D Canvas Snake." />
+  <title>Work · Siddharth Kumar</title>
+  <meta name="description" content="Case studies are off the canvas for now. Explore Siddharth Kumar's Playground experiments instead." />
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" href="/assets/framerusercontent.com/images/cntvf9o3EKGV31MndaUfIkPbo4.png" />
   <link rel="apple-touch-icon" href="/assets/framerusercontent.com/images/cntvf9o3EKGV31MndaUfIkPbo4.png" />
@@ -37,7 +37,6 @@
       --figma-purple: #9747ff;
       --figma-red: #f24822;
       --accent-green: #16a34a;
-      --accent-amber: #d97706;
       --max-w: 1480px;
       --pad-x: clamp(16px, 2.8vw, 40px);
       --space-band: clamp(36px, 4.4vw, 64px);
@@ -54,10 +53,12 @@
       -webkit-font-smoothing: antialiased;
       overflow-x: clip;
     }
+    /* Exact 14px x 14px Figma dot-grid locked to (0, 0) so the Snake canvas aligns 0.0px to every dot */
     body {
       background-color: var(--bg);
-      background-image: radial-gradient(rgba(17, 17, 19, 0.11) 1px, transparent 1px);
+      background-image: radial-gradient(rgba(17, 17, 19, 0.12) 1px, transparent 1px);
       background-size: 14px 14px;
+      background-position: 0 0;
       color: var(--ink);
       overflow-x: clip;
     }
@@ -140,7 +141,7 @@
       .top-nav a { font-size: 11px !important; letter-spacing: 0.08em !important; }
     }
 
-    /* Figma Buttons & Corner Nodes (pixel-locked 0px FOUC before figma-fx.js boots) */
+    /* Figma Highlight Button + Corner Anchor Nodes */
     .figma-frame {
       position: relative;
       --fx-bt: 2px;
@@ -150,7 +151,8 @@
     }
     .figma-node {
       position: absolute;
-      width: 8px; height: 8px;
+      width: 8px;
+      height: 8px;
       background: #ffffff;
       border: 2px solid var(--figma-purple);
       z-index: 11;
@@ -160,22 +162,6 @@
     .figma-node.tr { top: -5px; right: -3px; }
     .figma-node.bl { bottom: -3px; left: -5px; }
     .figma-node.br { bottom: -3px; right: -3px; }
-    .figma-comp-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
-      font-weight: 500;
-      letter-spacing: 0.03em;
-      color: var(--figma-purple);
-      margin-bottom: 10px;
-    }
-    .figma-comp-tag svg {
-      width: 14px;
-      height: 14px;
-      display: block;
-      flex-shrink: 0;
-    }
 
     .figma-btn {
       position: relative;
@@ -184,29 +170,25 @@
       justify-content: center;
       gap: 8px;
       font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 600;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
       color: #ffffff;
       background: var(--figma-blue);
       border: 2px solid var(--figma-blue);
-      padding: 12px 20px;
+      padding: 13px 24px;
       cursor: pointer;
       white-space: nowrap;
-      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+      pointer-events: auto;
+      box-shadow: 0 10px 26px rgba(47, 107, 255, 0.20);
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
     }
     .figma-btn:hover {
       background: #1d58eb;
       border-color: #1d58eb;
-    }
-    .figma-btn.secondary {
-      color: var(--figma-blue);
-      background: rgba(255, 255, 255, 0.94);
-    }
-    .figma-btn.secondary:hover {
-      background: var(--figma-blue);
-      color: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(47, 107, 255, 0.28);
     }
     .figma-btn .btn-node {
       position: absolute;
@@ -222,631 +204,253 @@
     .figma-btn .btn-node.br { bottom: -5px; right: -5px; }
 
     /* ==========================================================================
-       MAIN STAGE: Stage 1 (Figma File Loader) -> Stage 2 (Locked Gate + 2D Snake)
+       BOUNDARYLESS FULL-SCREEN DOT-GRID STAGE
        ========================================================================== */
-    .gate-main {
-      min-height: calc(100svh - 62px);
-      display: flex;
-      align-items: center;
-      padding: clamp(32px, 4.2vw, 56px) 0 clamp(40px, 5vw, 68px);
-    }
-    .gate-main > .wrap {
+    .canvas-stage {
+      position: relative;
       width: 100%;
+      height: calc(100svh - 50px);
+      min-height: 560px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: clamp(32px, 5vh, 54px) var(--pad-x) clamp(28px, 4.8vh, 50px);
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
-    /* Stage 1: Figma File Permission Loader */
-    .loader-shell {
+    /* Full-bleed transparent game canvas sitting directly on the body dot-grid */
+    .dot-snake-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+      touch-action: none;
+      opacity: 0;
+      transition: opacity 0.4s var(--ease);
+    }
+    .canvas-stage.is-ready .dot-snake-canvas {
+      opacity: 1;
+    }
+
+    /* Minimal Borderless Dot Loader on the Open Canvas (~1.0s) */
+    .canvas-loader {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-height: 420px;
-      transition: opacity 0.26s var(--ease), transform 0.26s var(--ease);
+      gap: 14px;
+      pointer-events: none;
+      transition: opacity 0.32s var(--ease), transform 0.32s var(--ease);
     }
-    .loader-shell.is-hidden {
+    .canvas-loader.is-done {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+    .canvas-loader.is-gone {
       display: none;
     }
-    .loader-shell.is-leaving {
-      opacity: 0;
-      transform: translateY(-8px) scale(0.99);
-      pointer-events: none;
-    }
-
-    .loader-card {
-      width: 100%;
-      max-width: 470px;
-      background: var(--bg-paper);
-      border-top: 2px solid var(--grid-line);
-      border-left: 2px solid var(--grid-line);
-    }
-    .loader-card-inner {
-      border-right: 2px solid var(--grid-line);
-      border-bottom: 2px solid var(--grid-line);
-    }
-    .loader-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 11px 16px;
-      border-bottom: 1.5px solid var(--rule);
-      background: rgba(248, 248, 247, 0.78);
-      font: 500 11px/1.2 "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-      color: var(--muted);
-    }
-    .loader-file-name {
+    .loader-dots {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      color: var(--ink);
-      font-weight: 600;
+      gap: 14px;
     }
-    .loader-file-dot {
-      width: 8px;
-      height: 8px;
+    .loader-dots span {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
       background: var(--figma-blue);
-      display: inline-block;
-      transition: background 0.2s ease;
+      box-shadow: 0 0 0 2px #ffffff;
+      animation: dotHop 0.9s var(--ease) infinite;
     }
-    .loader-card.is-denied .loader-file-dot {
-      background: var(--figma-red);
+    .loader-dots span:nth-child(2) {
+      background: var(--figma-purple);
+      animation-delay: 0.14s;
+    }
+    .loader-dots span:nth-child(3) {
+      background: var(--accent-green);
+      animation-delay: 0.28s;
+    }
+    @keyframes dotHop {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.85; }
+      45% { transform: translateY(-7px) scale(1.14); opacity: 1; }
+    }
+    .loader-bar {
+      width: 148px;
+      height: 3px;
+      border-radius: 99px;
+      background: rgba(17, 17, 19, 0.10);
+      overflow: hidden;
+    }
+    .loader-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: inherit;
+      background: var(--figma-blue);
+      transition: width 0.16s linear;
+    }
+    .loader-caption {
+      font: 500 11px/1.2 "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
     }
 
-    .loader-body {
-      padding: 28px 24px 24px;
+    /* Top Zone: Headline + Whisper-Minimal Floating Score / Control Hint */
+    .stage-top {
+      position: relative;
+      z-index: 3;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 16px;
+      gap: 12px;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: opacity 0.42s var(--ease), transform 0.42s var(--ease);
     }
-
-    /* Animated 2D Figma Vector Frame Glyph */
-    .loader-glyph {
-      position: relative;
-      width: 46px;
-      height: 46px;
-      border: 2px solid var(--figma-blue);
-      background: rgba(47, 107, 255, 0.06);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--figma-blue);
-      animation: figmaPulseBox 1.25s var(--ease) infinite;
-      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
-    }
-    .loader-card.is-denied .loader-glyph {
-      border-color: var(--figma-red);
-      background: rgba(242, 72, 34, 0.08);
-      color: var(--figma-red);
-      animation: none;
-    }
-    .loader-glyph::before,
-    .loader-glyph::after {
-      content: "";
-      position: absolute;
-      width: 7px;
-      height: 7px;
-      background: #ffffff;
-      border: 2px solid currentColor;
-    }
-    .loader-glyph::before { top: -4.5px; left: -4.5px; }
-    .loader-glyph::after { bottom: -4.5px; right: -4.5px; }
-    .loader-glyph svg {
-      width: 19px;
-      height: 19px;
-    }
-    @keyframes figmaPulseBox {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.07); }
-    }
-
-    .loader-status {
-      font-size: 13.5px;
-      font-weight: 500;
-      color: var(--ink);
-      min-height: 20px;
-    }
-    .loader-card.is-denied .loader-status {
-      color: #c93312;
-      font-weight: 600;
-    }
-
-    .loader-bar-wrap {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-    .loader-track {
-      width: 100%;
-      height: 8px;
-      background: #ecece9;
-      border: 1.5px solid var(--grid-line);
-      overflow: hidden;
-    }
-    .loader-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--figma-blue);
-      transition: width 0.14s linear, background-color 0.2s ease;
-    }
-    .loader-card.is-denied .loader-fill {
-      background: var(--figma-red);
-    }
-    .loader-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font: 500 10.5px/1 "JetBrains Mono", ui-monospace, monospace;
-      color: var(--dim);
-    }
-    .loader-skip {
-      appearance: none;
-      border: none;
-      background: transparent;
-      font: 500 10.5px/1 "Inter", sans-serif;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--muted);
-      cursor: pointer;
-      padding: 2px 4px;
-    }
-    .loader-skip:hover {
-      color: var(--ink-pure);
-      text-decoration: underline;
-    }
-
-    /* Stage 2: Split Error + 2D Snake Workspace */
-    .gate-workspace {
-      display: grid;
-      grid-template-columns: minmax(320px, 5fr) minmax(380px, 6.4fr);
-      gap: clamp(28px, 4.2vw, 64px);
-      align-items: center;
+    .canvas-stage.is-ready .stage-top {
       opacity: 1;
       transform: translateY(0);
-      transition: opacity 0.34s var(--ease), transform 0.34s var(--ease);
-    }
-    .gate-workspace.is-hidden {
-      display: none;
-    }
-    .gate-workspace.is-entering {
-      opacity: 0;
-      transform: translateY(12px);
-    }
-    @media (max-width: 980px) {
-      .gate-workspace {
-        grid-template-columns: 1fr;
-        gap: 36px;
-      }
-      .gate-main {
-        min-height: auto;
-        padding: 36px 0 48px;
-      }
     }
 
-    /* Left Column: Editorial Error Copy + Direct Reach-Out CTAs */
-    .gate-copy {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-    }
-    .gate-eyebrow-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-    .err-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      background: rgba(242, 72, 34, 0.08);
-      border: 1.5px solid rgba(242, 72, 34, 0.45);
-      color: #c93312;
-      font: 600 10.5px/1.1 "JetBrains Mono", ui-monospace, monospace;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-    .err-pill svg {
-      width: 12px;
-      height: 12px;
-      flex-shrink: 0;
-    }
-    .replay-btn {
-      appearance: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 9px;
-      border: 1.5px solid var(--rule-strong);
-      background: rgba(255, 255, 255, 0.85);
-      color: var(--muted);
-      font: 500 10.5px/1.1 "Inter", sans-serif;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
-    }
-    .replay-btn:hover {
-      background: #ffffff;
-      color: var(--ink-pure);
-      border-color: var(--ink);
-    }
-    .replay-btn svg {
-      width: 11px;
-      height: 11px;
-    }
-
-    .gate-title {
+    .stage-title {
       font-family: "Instrument Serif", Georgia, serif;
-      font-size: clamp(42px, 4.8vw, 66px);
+      font-size: clamp(36px, 4.8vw, 64px);
       font-weight: 400;
-      line-height: 0.98;
+      line-height: 1.02;
       letter-spacing: -0.015em;
       color: var(--ink-pure);
-      margin-bottom: 18px;
+      text-shadow: 0 2px 18px rgba(248, 248, 247, 0.95);
     }
-    .gate-title em {
+    .stage-title em {
       font-style: italic;
       color: var(--muted);
     }
-    .gate-lead {
-      font-size: clamp(15.5px, 1.3vw, 17.5px);
-      line-height: 1.62;
-      color: var(--muted);
-      max-width: 50ch;
-    }
-    .gate-lead + .gate-lead {
-      margin-top: 12px;
-    }
-    .gate-lead strong {
-      color: var(--ink);
-      font-weight: 500;
-    }
 
-    .gate-actions {
-      display: flex;
+    /* Subtle HUD pill floating cleanly without framing the game */
+    .stage-hud {
+      display: inline-flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 26px;
-    }
-    @media (max-width: 520px) {
-      .gate-actions {
-        width: 100%;
-      }
-      .gate-actions .figma-btn {
-        flex: 1 1 100%;
-      }
-    }
-
-    .gate-direct-bar {
-      margin-top: 22px;
-      padding-top: 18px;
-      border-top: 2px dotted var(--grid-line);
-      width: 100%;
-      max-width: 480px;
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
+      justify-content: center;
       gap: 10px 14px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .gate-direct-links {
-      display: inline-flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-weight: 500;
-      color: var(--ink);
-    }
-    .gate-direct-links a {
-      border-bottom: 1.5px solid rgba(17, 17, 19, 0.28);
-      padding-bottom: 1px;
-      transition: color 0.16s ease, border-color 0.16s ease;
-    }
-    .gate-direct-links a:hover {
-      color: var(--figma-blue);
-      border-color: var(--figma-blue);
-    }
-
-    /* ==========================================================================
-       Right Column: 2D Figma-Canvas Snake Component Frame
-       ========================================================================== */
-    .snake-wrap {
-      width: 100%;
-      max-width: 600px;
-      margin: 0 auto;
-    }
-    .snake-frame {
-      background: var(--bg-paper);
-      border-top: 2px solid var(--grid-line);
-      border-left: 2px solid var(--grid-line);
-    }
-    .snake-card {
-      border-right: 2px solid var(--grid-line);
-      border-bottom: 2px solid var(--grid-line);
-      background: #ffffff;
-    }
-
-    /* Top Game HUD Bar */
-    .snake-hud {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 14px;
-      border-bottom: 2px solid var(--grid-line);
-      background: rgba(248, 248, 247, 0.88);
-    }
-    .snake-hud-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-    .snake-state-dot {
-      width: 8px;
-      height: 8px;
-      background: var(--figma-blue);
-      flex-shrink: 0;
-    }
-    .snake-state-dot.is-live { background: var(--accent-green); }
-    .snake-state-dot.is-over { background: var(--figma-red); }
-    .snake-state-lbl {
-      font: 600 10.5px/1 "JetBrains Mono", ui-monospace, monospace;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--ink);
-      white-space: nowrap;
-    }
-    .snake-hud-right {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-    .snake-metrics {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      font: 600 11px/1 "JetBrains Mono", ui-monospace, monospace;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(248, 248, 247, 0.84);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      font: 500 11px/1 "JetBrains Mono", ui-monospace, monospace;
       font-variant-numeric: tabular-nums;
       color: var(--muted);
+      pointer-events: auto;
     }
-    .snake-metrics strong {
+    .hud-stat strong {
       color: var(--ink-pure);
-      margin-left: 3px;
+      font-weight: 600;
+      margin-left: 4px;
     }
-    .snake-icon-btn {
+    .hud-sep {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: rgba(17, 17, 19, 0.25);
+    }
+    .hud-hint-touch { display: none; }
+    @media (max-width: 820px), (hover: none) and (pointer: coarse) {
+      .hud-hint-desktop { display: none; }
+      .hud-hint-touch { display: inline; }
+    }
+    .hud-btn {
       appearance: none;
-      width: 28px;
-      height: 28px;
-      border: 1.5px solid var(--rule-strong);
-      background: #ffffff;
+      border: none;
+      background: transparent;
       color: var(--muted);
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      transition: color 0.15s ease, background 0.15s ease;
     }
-    .snake-icon-btn:hover {
-      background: #f5f5f4;
+    .hud-btn:hover {
       color: var(--ink-pure);
+      background: rgba(17, 17, 19, 0.06);
     }
-    .snake-icon-btn.is-on {
+    .hud-btn.is-on {
       color: var(--figma-blue);
-      border-color: rgba(47, 107, 255, 0.45);
-      background: rgba(47, 107, 255, 0.06);
     }
-    .snake-icon-btn svg {
-      width: 13px;
-      height: 13px;
+    .hud-btn svg {
+      width: 12.5px;
+      height: 12.5px;
       display: block;
     }
 
-    /* 4:3 Vector Grid Canvas Stage */
-    .snake-stage {
+    /* Bottom Zone: Single Statement + Single Highlight "Explore Playground" CTA */
+    .stage-bottom {
       position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      background: #fcfcfb;
-      overflow: hidden;
-      touch-action: none;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-    .snake-canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-    .snake-stage.is-shaking {
-      animation: snakeCrashShake 0.22s ease;
-    }
-    @keyframes snakeCrashShake {
-      0%, 100% { transform: translate3d(0, 0, 0); }
-      25% { transform: translate3d(-4px, 2px, 0); }
-      50% { transform: translate3d(4px, -2px, 0); }
-      75% { transform: translate3d(-2px, 1px, 0); }
-    }
-
-    /* Crisp In-Canvas Start / Pause / Game-Over Card Overlay */
-    .snake-overlay {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      background: rgba(248, 248, 247, 0.56);
-      backdrop-filter: blur(2.5px);
-      -webkit-backdrop-filter: blur(2.5px);
-      transition: opacity 0.18s ease, visibility 0.18s ease;
-      z-index: 4;
-    }
-    .snake-overlay.is-hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-    .snake-dialog {
-      background: rgba(255, 255, 255, 0.97);
-      border: 2px solid var(--ink);
-      box-shadow: 0 12px 30px rgba(17, 17, 19, 0.12);
-      padding: 18px 22px;
-      max-width: 310px;
-      width: 100%;
-      text-align: center;
+      z-index: 3;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      text-align: center;
+      gap: 20px;
+      max-width: 610px;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.42s var(--ease) 0.05s, transform 0.42s var(--ease) 0.05s;
     }
-    .snake-dialog-kicker {
-      font: 600 10px/1 "JetBrains Mono", ui-monospace, monospace;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--figma-blue);
+    .canvas-stage.is-ready .stage-bottom {
+      opacity: 1;
+      transform: translateY(0);
     }
-    .snake-dialog.is-over .snake-dialog-kicker {
-      color: var(--figma-red);
-    }
-    .snake-dialog-title {
-      font-family: "Instrument Serif", Georgia, serif;
-      font-size: 30px;
-      font-weight: 400;
-      line-height: 1.02;
-      color: var(--ink-pure);
-    }
-    .snake-dialog-sub {
-      font-size: 12.5px;
-      line-height: 1.45;
+
+    .stage-copy {
+      font-size: clamp(14.5px, 1.2vw, 16.5px);
+      line-height: 1.6;
       color: var(--muted);
+      background: radial-gradient(closest-side, rgba(248, 248, 247, 0.92) 65%, rgba(248, 248, 247, 0) 100%);
+      padding: 4px 10px;
     }
-    .snake-dialog-btn {
-      appearance: none;
-      margin-top: 4px;
-      padding: 9px 18px;
-      border: 2px solid var(--figma-blue);
-      background: var(--figma-blue);
-      color: #ffffff;
-      font: 600 11px/1 "Inter", sans-serif;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: background 0.16s ease, border-color 0.16s ease;
-    }
-    .snake-dialog-btn:hover {
-      background: #1d58eb;
-      border-color: #1d58eb;
-    }
-
-    /* Bottom Legend Bar inside Game Card */
-    .snake-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px 12px;
-      padding: 9px 14px;
-      border-top: 1.5px solid var(--rule);
-      background: rgba(248, 248, 247, 0.72);
-      font-size: 11px;
-      color: var(--muted);
-    }
-    .snake-keys {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .snake-keys kbd {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 20px;
-      height: 19px;
-      padding: 0 5px;
-      border: 1px solid rgba(17, 17, 19, 0.22);
-      border-radius: 3px;
-      background: #ffffff;
+    .stage-copy strong {
       color: var(--ink);
-      font: 600 10px/1 "Inter", sans-serif;
-      box-shadow: 0 1px 0 rgba(17, 17, 19, 0.08);
-    }
-    .snake-touch-hint {
-      display: none;
+      font-weight: 500;
     }
 
-    /* Mobile / Touch Tactile 4-Way Figma D-Pad */
-    .snake-dpad {
-      display: none;
-      margin-top: 14px;
-      justify-content: center;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-    .dpad-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 52px);
-      grid-template-rows: repeat(2, 46px);
-      gap: 6px;
-    }
-    .dpad-btn {
-      appearance: none;
-      border: 2px solid var(--grid-line);
-      background: rgba(255, 255, 255, 0.94);
-      color: var(--ink);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      touch-action: manipulation;
-      box-shadow: 0 2px 0 rgba(17, 17, 19, 0.08);
-      transition: background 0.1s ease, transform 0.08s ease, border-color 0.1s ease;
-    }
-    .dpad-btn:active,
-    .dpad-btn.is-pressed {
-      background: var(--figma-blue);
-      border-color: var(--figma-blue);
-      color: #ffffff;
-      transform: translateY(1px);
-    }
-    .dpad-btn svg {
-      width: 16px;
-      height: 16px;
-      display: block;
-    }
-    .dpad-up { grid-column: 2; grid-row: 1; }
-    .dpad-left { grid-column: 1; grid-row: 2; }
-    .dpad-down { grid-column: 2; grid-row: 2; }
-    .dpad-right { grid-column: 3; grid-row: 2; }
-
-    @media (max-width: 820px), (hover: none) and (pointer: coarse) {
-      .snake-dpad { display: flex; }
-      .snake-keys-desktop { display: none; }
-      .snake-touch-hint { display: inline; }
-    }
     @media (max-width: 640px) {
-      .snake-hud { padding: 9px 11px; }
-      .snake-metrics { gap: 8px; font-size: 10.5px; }
-      .snake-dialog { padding: 15px 16px; max-width: 268px; }
-      .snake-dialog-title { font-size: 26px; }
+      .canvas-stage {
+        min-height: 540px;
+        padding: 26px 16px 28px;
+      }
+      .stage-title {
+        font-size: clamp(34px, 9.6vw, 44px);
+      }
+      .stage-bottom {
+        gap: 16px;
+      }
+      .stage-copy {
+        font-size: 14.5px;
+        line-height: 1.55;
+      }
     }
 
-    /* Shared Footer + Scalloped Top Wave */
+    /* Shared Footer Below the Full-Screen Canvas */
     footer {
       position: relative;
       background: var(--bg-deep);
       border-top: none !important;
-      margin-top: clamp(36px, 4vw, 64px);
+      margin-top: 0;
       padding: var(--space-band) 0 40px;
     }
     footer::before {
@@ -904,192 +508,54 @@
     </div>
   </div>
 
-  <main class="gate-main">
-    <div class="wrap">
-      <!-- STAGE 1: FIGMA FILE PERMISSION LOADING STATE -->
-      <section class="loader-shell" id="loaderShell" aria-live="polite">
-        <div class="figma-comp-tag">
-          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.2L11.1 4.3 8 7.4 4.9 4.3 8 1.2zm4.7 3.7L15.8 8l-3.1 3.1L9.6 8l3.1-3.1zM3.3 4.9L6.4 8l-3.1 3.1L0.2 8l3.1-3.1zM8 8.6l3.1 3.1L8 14.8l-3.1-3.1L8 8.6z"/></svg>
-          <span>Work_Archive / Permission_Check</span>
-        </div>
+  <!-- FULL-SCREEN BOUNDARYLESS DOT-GRID SNAKE STAGE -->
+  <main class="canvas-stage" id="canvasStage">
+    <!-- Minimalist Dot-Grid Loader (~1.0s) -->
+    <div class="canvas-loader" id="canvasLoader" aria-live="polite">
+      <div class="loader-dots" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="loader-bar"><div class="loader-bar-fill" id="loaderBarFill"></div></div>
+      <div class="loader-caption" id="loaderCaption">Loading canvas...</div>
+    </div>
 
-        <div class="loader-card figma-frame" id="loaderCard">
-          <span class="figma-node tl"></span><span class="figma-node tr"></span>
-          <span class="figma-node bl"></span><span class="figma-node br"></span>
-          <div class="loader-card-inner">
-            <div class="loader-topbar">
-              <span class="loader-file-name">
-                <span class="loader-file-dot"></span>
-                <span>case-studies-archive.fig</span>
-              </span>
-              <span id="loaderPct">0%</span>
-            </div>
+    <!-- Top Centered Headline + Subtle Score/Hint Pill -->
+    <div class="stage-top" id="stageTop">
+      <h1 class="stage-title">Case studies are off the canvas <em>for now.</em></h1>
 
-            <div class="loader-body">
-              <div class="loader-glyph" id="loaderGlyph" aria-hidden="true">
-                <svg id="loaderIconOpen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-                  <path d="M3 9h18M9 21V9"></path>
-                </svg>
-                <svg id="loaderIconLock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
-                  <rect x="4" y="11" width="16" height="10" rx="2"></rect>
-                  <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
-                </svg>
-              </div>
+      <div class="stage-hud" aria-label="Snake score and controls">
+        <span class="hud-stat">SCORE<strong id="snakeScore">00</strong></span>
+        <span class="hud-sep" aria-hidden="true"></span>
+        <span class="hud-stat">BEST<strong id="snakeBest">00</strong></span>
+        <span class="hud-sep" aria-hidden="true"></span>
+        <span class="hud-hint-desktop" id="hudHintDesktop">Use ↑ ↓ ← → or WASD to steer</span>
+        <span class="hud-hint-touch" id="hudHintTouch">Swipe or tap to steer</span>
+        <button class="hud-btn is-on" id="snakeSoundBtn" type="button" data-fx-tip="Sound effects" aria-label="Toggle sound" aria-pressed="true">
+          <svg id="sfxOnIcon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="7.5 3 4 6 1.8 6 1.8 10 4 10 7.5 13 7.5 3"></polygon>
+            <path d="M10.4 5.6a3.4 3.4 0 0 1 0 4.8M12.6 3.8a6.2 6.2 0 0 1 0 8.4"></path>
+          </svg>
+          <svg id="sfxOffIcon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;">
+            <polygon points="7.5 3 4 6 1.8 6 1.8 10 4 10 7.5 13 7.5 3"></polygon>
+            <path d="M14 6l-3.6 4M10.4 6L14 10"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
 
-              <div class="loader-status" id="loaderStatus">Opening work archive...</div>
+    <!-- Full-Bleed Boundaryless 2D Dot-Snake Canvas -->
+    <canvas class="dot-snake-canvas" id="snakeCanvas" aria-label="2D Figma dot-grid Snake game"></canvas>
 
-              <div class="loader-bar-wrap">
-                <div class="loader-track">
-                  <div class="loader-fill" id="loaderFill"></div>
-                </div>
-                <div class="loader-foot">
-                  <span id="loaderSub">Syncing canvas layers</span>
-                  <button class="loader-skip" id="loaderSkip" type="button">Skip →</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- STAGE 2: PRIVATE ARCHIVE ERROR MESSAGE + 2D SNAKE GAME -->
-      <section class="gate-workspace is-hidden" id="gateWorkspace">
-        <div class="gate-copy">
-          <div class="gate-eyebrow-row">
-            <span class="err-pill">
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="7.2" width="10" height="6.8" rx="1.2"></rect>
-                <path d="M5.2 7.2V5a2.8 2.8 0 0 1 5.6 0v2.2"></path>
-              </svg>
-              <span>403 · Work Tucked Away</span>
-            </span>
-            <button class="replay-btn" id="replayLoaderBtn" type="button" title="Replay loading state">
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M2.5 8a5.5 5.5 0 1 0 1.6-3.9L2.5 5.7"></path>
-                <path d="M2.5 2.2v3.5H6"></path>
-              </svg>
-              <span>Replay loader</span>
-            </button>
-          </div>
-
-          <h1 class="gate-title">Case studies are off-canvas <em>for now.</em></h1>
-
-          <p class="gate-lead">
-            I'm happily building on Google TV and <strong>not looking for new roles right now</strong>, so my enterprise case studies are paused from public view while my side experiments take center stage.
-          </p>
-          <p class="gate-lead">
-            Want to see my work or chat directly? Reach out on LinkedIn or drop me a message anywhere. Meanwhile, explore the Playground or beat your high score in Snake.
-          </p>
-
-          <div class="gate-actions">
-            <a class="figma-btn" href="https://www.linkedin.com/in/itsursid/" target="_blank" rel="noopener">
-              <span class="btn-node tl"></span><span class="btn-node tr"></span>
-              <span class="btn-node bl"></span><span class="btn-node br"></span>
-              Reach out on LinkedIn ↗
-            </a>
-            <a class="figma-btn secondary" href="/play/">
-              <span class="btn-node tl"></span><span class="btn-node tr"></span>
-              <span class="btn-node bl"></span><span class="btn-node br"></span>
-              Explore Playground →
-            </a>
-          </div>
-
-          <div class="gate-direct-bar">
-            <span>Or say hi directly:</span>
-            <span class="gate-direct-links">
-              <a href="mailto:uxd.siddharth@gmail.com">Email</a>
-              <a href="https://www.instagram.com/itsursid" target="_blank" rel="noopener">Instagram</a>
-              <a href="https://adplist.org/mentors/siddharth-kumar" target="_blank" rel="noopener">ADPList</a>
-            </span>
-          </div>
-        </div>
-
-        <!-- 2D CANVAS SNAKE COMPONENT -->
-        <div class="snake-wrap">
-          <div class="figma-comp-tag">
-            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.2L11.1 4.3 8 7.4 4.9 4.3 8 1.2zm4.7 3.7L15.8 8l-3.1 3.1L9.6 8l3.1-3.1zM3.3 4.9L6.4 8l-3.1 3.1L0.2 8l3.1-3.1zM8 8.6l3.1 3.1L8 14.8l-3.1-3.1L8 8.6z"/></svg>
-            <span>Break_Room / Canvas_Snake_2D</span>
-          </div>
-
-          <div class="snake-frame figma-frame">
-            <span class="figma-node tl"></span><span class="figma-node tr"></span>
-            <span class="figma-node bl"></span><span class="figma-node br"></span>
-
-            <div class="snake-card">
-              <div class="snake-hud">
-                <div class="snake-hud-left">
-                  <span class="snake-state-dot" id="snakeDot"></span>
-                  <span class="snake-state-lbl" id="snakeStateLbl">Ready</span>
-                </div>
-
-                <div class="snake-hud-right">
-                  <div class="snake-metrics">
-                    <span>SCORE<strong id="snakeScore">00</strong></span>
-                    <span>BEST<strong id="snakeBest">00</strong></span>
-                  </div>
-                  <button class="snake-icon-btn is-on" id="snakeSoundBtn" type="button" data-fx-tip="Sound effects" aria-label="Toggle game sound" aria-pressed="true">
-                    <svg id="sfxOnIcon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <polygon points="7.5 3 4 6 1.8 6 1.8 10 4 10 7.5 13 7.5 3"></polygon>
-                      <path d="M10.4 5.6a3.4 3.4 0 0 1 0 4.8M12.6 3.8a6.2 6.2 0 0 1 0 8.4"></path>
-                    </svg>
-                    <svg id="sfxOffIcon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;">
-                      <polygon points="7.5 3 4 6 1.8 6 1.8 10 4 10 7.5 13 7.5 3"></polygon>
-                      <path d="M14 6l-3.6 4M10.4 6L14 10"></path>
-                    </svg>
-                  </button>
-                  <button class="snake-icon-btn" id="snakeResetBtn" type="button" data-fx-tip="Restart · R" aria-label="Restart Snake game">
-                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M2.5 8a5.5 5.5 0 1 0 1.6-3.9L2.5 5.7"></path>
-                      <path d="M2.5 2.2v3.5H6"></path>
-                    </svg>
-                  </button>
-                </div>
-              </div>
-
-              <div class="snake-stage" id="snakeStage">
-                <canvas class="snake-canvas" id="snakeCanvas" width="520" height="390" aria-label="2D Snake game canvas"></canvas>
-
-                <div class="snake-overlay" id="snakeOverlay">
-                  <div class="snake-dialog" id="snakeDialog">
-                    <div class="snake-dialog-kicker" id="snakeDialogKicker">2D Canvas Arcade</div>
-                    <div class="snake-dialog-title" id="snakeDialogTitle">Collect the craft tokens</div>
-                    <p class="snake-dialog-sub" id="snakeDialogSub">Steer the Figma selection snake with Arrow keys, WASD, or swipe on touch.</p>
-                    <button class="snake-dialog-btn" id="snakePlayBtn" type="button">Play Snake</button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="snake-foot">
-                <div class="snake-keys snake-keys-desktop">
-                  <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd>
-                  <span style="margin-left:3px;">or <kbd>WASD</kbd> to steer · <kbd>Space</kbd> pause</span>
-                </div>
-                <span class="snake-touch-hint">Swipe on board or tap D-pad to steer</span>
-                <span>Collect tokens · Avoid walls &amp; tail</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Touch / Mobile D-Pad -->
-          <div class="snake-dpad" aria-label="Directional game pad">
-            <div class="dpad-grid">
-              <button class="dpad-btn dpad-up" type="button" data-dir="up" aria-label="Move up">
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12.5v-9M4 7.5l4-4 4 4"/></svg>
-              </button>
-              <button class="dpad-btn dpad-left" type="button" data-dir="left" aria-label="Move left">
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 8h-9M7.5 4l-4 4 4 4"/></svg>
-              </button>
-              <button class="dpad-btn dpad-down" type="button" data-dir="down" aria-label="Move down">
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.5v9M4 8.5l4 4 4-4"/></svg>
-              </button>
-              <button class="dpad-btn dpad-right" type="button" data-dir="right" aria-label="Move right">
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8h9M8.5 4l4 4-4 4"/></svg>
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
+    <!-- Bottom Centered Statement + Single Highlight CTA -->
+    <div class="stage-bottom" id="stageBottom">
+      <p class="stage-copy">
+        I'm happy building at Google TV and <strong>not looking for new roles right now</strong>, so my case studies are paused from public view while my side experiments take center stage.
+      </p>
+      <a class="figma-btn" href="/play/">
+        <span class="btn-node tl"></span><span class="btn-node tr"></span>
+        <span class="btn-node bl"></span><span class="btn-node br"></span>
+        Explore Playground →
+      </a>
     </div>
   </main>
 
@@ -1166,113 +632,26 @@
       "use strict";
 
       /* ======================================================================
-         1. FIGMA PERMISSION LOADER -> GATE WORKSPACE TRANSITION
+         BOUNDARYLESS FULL-SCREEN FIGMA DOT-GRID SNAKE
+         - Phase-locked to body's 14px x 14px CSS radial-gradient dot grid
+         - Step pitch = 28px (2 x 14px) so every node lands 0.0px on a real dot
+           and travels strictly along the background dotted lines
+         - Circular Figma vector-node dots (zero squares, zero border box)
+         - Toroidal edge wraparound (truly boundaryless full-screen play)
+         - Gentle autopilot demo glide until first keypress / swipe / tap
          ====================================================================== */
-      const loaderShell = document.getElementById("loaderShell");
-      const loaderCard = document.getElementById("loaderCard");
-      const loaderFill = document.getElementById("loaderFill");
-      const loaderPct = document.getElementById("loaderPct");
-      const loaderStatus = document.getElementById("loaderStatus");
-      const loaderSub = document.getElementById("loaderSub");
-      const loaderSkip = document.getElementById("loaderSkip");
-      const loaderIconOpen = document.getElementById("loaderIconOpen");
-      const loaderIconLock = document.getElementById("loaderIconLock");
-      const gateWorkspace = document.getElementById("gateWorkspace");
-      const replayLoaderBtn = document.getElementById("replayLoaderBtn");
-      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const BG_DOT_PX = 14;
+      const STEP_PX = 28; // 2 x 14px: bigger dots locked directly to background dotted lines
+      const BASE_STEP_MS = 112;
+      const MIN_STEP_MS = 66;
+      const DEMO_STEP_MS = 148;
+      const BEST_KEY = "sk_dot_grid_snake_best";
 
-      let loaderTimers = [];
-      let gateOpen = false;
-
-      function clearLoaderTimers() {
-        while (loaderTimers.length) clearTimeout(loaderTimers.pop());
-      }
-
-      function revealWorkspace(immediate) {
-        clearLoaderTimers();
-        gateOpen = true;
-        if (immediate) {
-          loaderShell.classList.add("is-hidden");
-          loaderShell.classList.remove("is-leaving");
-          gateWorkspace.classList.remove("is-hidden", "is-entering");
-          resizeSnakeCanvas();
-          window.dispatchEvent(new Event("resize"));
-          return;
-        }
-        loaderShell.classList.add("is-leaving");
-        loaderTimers.push(setTimeout(() => {
-          loaderShell.classList.add("is-hidden");
-          loaderShell.classList.remove("is-leaving");
-          gateWorkspace.classList.remove("is-hidden");
-          gateWorkspace.classList.add("is-entering");
-          resizeSnakeCanvas();
-          window.dispatchEvent(new Event("resize"));
-          requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-              gateWorkspace.classList.remove("is-entering");
-            });
-          });
-        }, 230));
-      }
-
-      function runLoaderSequence() {
-        clearLoaderTimers();
-        gateOpen = false;
-        if (snake.mode === "playing") pauseSnake();
-
-        gateWorkspace.classList.add("is-hidden");
-        loaderShell.classList.remove("is-hidden", "is-leaving");
-        loaderCard.classList.remove("is-denied");
-        loaderIconOpen.style.display = "block";
-        loaderIconLock.style.display = "none";
-        loaderFill.style.width = "0%";
-        loaderPct.textContent = "0%";
-        loaderStatus.textContent = "Opening work archive...";
-        loaderSub.textContent = "Syncing canvas layers";
-
-        const steps = [
-          { at: 70,   pct: 28, status: "Opening work archive...", sub: "Reading component frames" },
-          { at: 380,  pct: 64, status: "Fetching enterprise case studies...", sub: "Resolving NDA assets" },
-          { at: 740,  pct: 92, status: "Checking view permissions...", sub: "Authenticating viewer role" },
-          { at: 1080, pct: 92, denied: true, status: "403 · Archive locked by owner", sub: "Not job-hunting · Reach out directly" }
-        ];
-
-        steps.forEach((s) => {
-          loaderTimers.push(setTimeout(() => {
-            loaderFill.style.width = s.pct + "%";
-            loaderPct.textContent = s.denied ? "ERR_403" : (s.pct + "%");
-            loaderStatus.textContent = s.status;
-            loaderSub.textContent = s.sub;
-            if (s.denied) {
-              loaderCard.classList.add("is-denied");
-              loaderIconOpen.style.display = "none";
-              loaderIconLock.style.display = "block";
-            }
-          }, s.at));
-        });
-
-        loaderTimers.push(setTimeout(() => {
-          revealWorkspace(false);
-        }, 1520));
-      }
-
-      loaderSkip.addEventListener("click", () => revealWorkspace(true));
-      replayLoaderBtn.addEventListener("click", () => runLoaderSequence());
-
-      /* ======================================================================
-         2. 2D FIGMA-GRID CANVAS SNAKE ENGINE (60/120fps, 2-Step Input Queue)
-         ====================================================================== */
-      const COLS = 20;
-      const ROWS = 15;
-      const BASE_STEP_MS = 116;
-      const MIN_STEP_MS = 68;
-      const BEST_KEY = "sk_work_gate_snake_best";
-
-      const TOKEN_PALETTE = [
-        { color: "#EA4335", kind: "star" },    // Google Red Sparkle
-        { color: "#9747FF", kind: "diamond" }, // Figma Component Diamond
-        { color: "#F9AB00", kind: "node" },    // Google Yellow Bezier Node
-        { color: "#34A853", kind: "frame" }    // Google Green Frame
+      const DOT_TOKENS = [
+        "#EA4335", // Google Red
+        "#9747FF", // Figma Purple
+        "#F9AB00", // Google Yellow
+        "#34A853"  // Google Green
       ];
 
       const DIRS = {
@@ -1282,23 +661,23 @@
         right: { x: 1,  y: 0 }
       };
 
+      const stageEl = document.getElementById("canvasStage");
+      const loaderEl = document.getElementById("canvasLoader");
+      const loaderBarFill = document.getElementById("loaderBarFill");
+      const loaderCaption = document.getElementById("loaderCaption");
+      const stageTopEl = document.getElementById("stageTop");
+      const stageBottomEl = document.getElementById("stageBottom");
       const canvas = document.getElementById("snakeCanvas");
       const ctx = canvas.getContext("2d");
-      const stageEl = document.getElementById("snakeStage");
-      const overlayEl = document.getElementById("snakeOverlay");
-      const dialogEl = document.getElementById("snakeDialog");
-      const dialogKicker = document.getElementById("snakeDialogKicker");
-      const dialogTitle = document.getElementById("snakeDialogTitle");
-      const dialogSub = document.getElementById("snakeDialogSub");
-      const playBtn = document.getElementById("snakePlayBtn");
-      const resetBtn = document.getElementById("snakeResetBtn");
+      const scoreEl = document.getElementById("snakeScore");
+      const bestEl = document.getElementById("snakeBest");
+      const hintDesktop = document.getElementById("hudHintDesktop");
+      const hintTouch = document.getElementById("hudHintTouch");
       const soundBtn = document.getElementById("snakeSoundBtn");
       const sfxOnIcon = document.getElementById("sfxOnIcon");
       const sfxOffIcon = document.getElementById("sfxOffIcon");
-      const scoreEl = document.getElementById("snakeScore");
-      const bestEl = document.getElementById("snakeBest");
-      const dotEl = document.getElementById("snakeDot");
-      const stateLblEl = document.getElementById("snakeStateLbl");
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       let audioCtx = null;
       let soundOn = true;
@@ -1315,9 +694,9 @@
           const now = audioCtx.currentTime;
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
-          osc.type = type || "triangle";
+          osc.type = type || "sine";
           osc.frequency.setValueAtTime(freq, now);
-          gain.gain.setValueAtTime(gainVal || 0.045, now);
+          gain.gain.setValueAtTime(gainVal || 0.04, now);
           gain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
           osc.connect(gain);
           gain.connect(audioCtx.destination);
@@ -1326,489 +705,545 @@
         } catch (err) {}
       }
 
-      const snake = {
-        mode: "ready", // ready | playing | paused | over
+      const game = {
+        ready: false,
+        mode: "demo", // demo | playing | paused | crashed
+        cols: 32,
+        rows: 18,
+        originX: 7,   // Canvas-local X of grid col 0 (phase-locked to body 14px dot center)
+        originY: 7,   // Canvas-local Y of grid row 0 (phase-locked to body 14px dot center)
+        minSafeRow: 4,
+        maxSafeRow: 13,
+        width: 0,
+        height: 0,
+        dpr: 1,
         segments: [],
         prevSegments: [],
         dir: { x: 1, y: 0 },
         queue: [],
-        food: { x: 14, y: 7, tokenIdx: 0 },
+        food: { x: 18, y: 9, colorIdx: 0 },
         score: 0,
         best: 0,
         stepMs: BASE_STEP_MS,
         accum: 0,
         lastTs: 0,
-        rafId: 0,
-        pulseTime: 0,
+        pulse: 0,
+        crashTimer: 0,
         bursts: [],
-        popups: [],
-        cellPx: 26,
-        dpr: 1
+        ripples: []
       };
 
       try {
-        snake.best = Math.max(0, parseInt(localStorage.getItem(BEST_KEY) || "0", 10) || 0);
+        game.best = Math.max(0, parseInt(localStorage.getItem(BEST_KEY) || "0", 10) || 0);
       } catch (err) {}
 
       function fmt2(n) {
         return n < 10 ? "0" + n : String(n);
       }
 
-      function syncHud() {
-        scoreEl.textContent = fmt2(snake.score);
-        bestEl.textContent = fmt2(snake.best);
-        dotEl.className = "snake-state-dot" + (snake.mode === "playing" ? " is-live" : (snake.mode === "over" ? " is-over" : ""));
-        if (snake.mode === "playing") stateLblEl.textContent = "Playing";
-        else if (snake.mode === "paused") stateLblEl.textContent = "Paused";
-        else if (snake.mode === "over") stateLblEl.textContent = "Crashed";
-        else stateLblEl.textContent = "Ready";
+      function syncHud(customHint) {
+        scoreEl.textContent = fmt2(game.score);
+        bestEl.textContent = fmt2(game.best);
+        if (customHint) {
+          hintDesktop.textContent = customHint;
+          hintTouch.textContent = customHint;
+          return;
+        }
+        if (game.mode === "playing") {
+          hintDesktop.textContent = "Space to pause · R to reset";
+          hintTouch.textContent = "Swipe or tap to steer";
+        } else if (game.mode === "paused") {
+          hintDesktop.textContent = "Paused · Space or arrow to resume";
+          hintTouch.textContent = "Paused · Tap to resume";
+        } else if (game.mode === "crashed") {
+          hintDesktop.textContent = "Tail bite! Press any arrow to play again";
+          hintTouch.textContent = "Tail bite! Tap or swipe again";
+        } else {
+          hintDesktop.textContent = "Use ↑ ↓ ← → or WASD to steer";
+          hintTouch.textContent = "Swipe or tap to steer";
+        }
       }
 
-      function initBoard() {
-        snake.segments = [
-          { x: 6, y: 7 },
-          { x: 5, y: 7 },
-          { x: 4, y: 7 },
-          { x: 3, y: 7 }
-        ];
-        snake.prevSegments = snake.segments.map((s) => ({ x: s.x, y: s.y }));
-        snake.dir = { x: 1, y: 0 };
-        snake.queue = [];
-        snake.score = 0;
-        snake.stepMs = BASE_STEP_MS;
-        snake.accum = 0;
-        snake.bursts = [];
-        snake.popups = [];
+      /* Measure canvas & phase-lock grid coordinates to the body's 14px background dots */
+      function calibrateDotGrid() {
+        const rect = stageEl.getBoundingClientRect();
+        if (rect.width < 40 || rect.height < 40) return;
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        game.dpr = dpr;
+        game.width = rect.width;
+        game.height = rect.height;
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+
+        const docLeft = rect.left + (window.scrollX || window.pageXOffset || 0);
+        const docTop = rect.top + (window.scrollY || window.pageYOffset || 0);
+
+        // Background dots sit at doc coordinates (14 * k + 7). Find first dot >= 14px inside stage:
+        const firstDocDotX = Math.ceil((docLeft + 7) / BG_DOT_PX) * BG_DOT_PX + 7;
+        const firstDocDotY = Math.ceil((docTop + 7) / BG_DOT_PX) * BG_DOT_PX + 7;
+
+        game.originX = firstDocDotX - docLeft;
+        game.originY = firstDocDotY - docTop;
+
+        game.cols = Math.max(8, Math.floor((rect.width - game.originX - 10) / STEP_PX) + 1);
+        game.rows = Math.max(8, Math.floor((rect.height - game.originY - 10) / STEP_PX) + 1);
+
+        // Compute open center rows between top headline and bottom copy/CTA so target dots always spawn clearly visible
+        const topBox = stageTopEl.getBoundingClientRect();
+        const botBox = stageBottomEl.getBoundingClientRect();
+        const safeTopPx = Math.max(56, (topBox.bottom - rect.top) + 22);
+        const safeBotPx = Math.min(rect.height - 56, (botBox.top - rect.top) - 22);
+
+        const minR = Math.max(1, Math.ceil((safeTopPx - game.originY) / STEP_PX));
+        const maxR = Math.min(game.rows - 2, Math.floor((safeBotPx - game.originY) / STEP_PX));
+        if (maxR >= minR + 2) {
+          game.minSafeRow = minR;
+          game.maxSafeRow = maxR;
+        } else {
+          game.minSafeRow = Math.max(1, Math.floor(game.rows * 0.28));
+          game.maxSafeRow = Math.min(game.rows - 2, Math.ceil(game.rows * 0.72));
+        }
+
+        // Clamp existing segments & food if viewport resized
+        for (let i = 0; i < game.segments.length; i++) {
+          game.segments[i].x = ((game.segments[i].x % game.cols) + game.cols) % game.cols;
+          game.segments[i].y = ((game.segments[i].y % game.rows) + game.rows) % game.rows;
+          if (game.prevSegments[i]) {
+            game.prevSegments[i].x = game.segments[i].x;
+            game.prevSegments[i].y = game.segments[i].y;
+          }
+        }
+        if (game.food.x >= game.cols || game.food.y < game.minSafeRow || game.food.y > game.maxSafeRow) {
+          spawnFood(game.food.colorIdx);
+        }
+      }
+
+      function gridToPxX(gx) {
+        return game.originX + gx * STEP_PX;
+      }
+      function gridToPxY(gy) {
+        return game.originY + gy * STEP_PX;
+      }
+
+      function resetSnake(mode) {
+        const midY = Math.round((game.minSafeRow + game.maxSafeRow) * 0.5);
+        const startX = Math.max(4, Math.floor(game.cols * 0.36));
+        game.segments = [];
+        for (let i = 0; i < 6; i++) {
+          game.segments.push({ x: (startX - i + game.cols) % game.cols, y: midY });
+        }
+        game.prevSegments = game.segments.map((s) => ({ x: s.x, y: s.y, wrapped: false }));
+        game.dir = { x: 1, y: 0 };
+        game.queue = [];
+        game.score = 0;
+        game.stepMs = BASE_STEP_MS;
+        game.accum = 0;
+        game.mode = mode || "demo";
         spawnFood(0);
         syncHud();
       }
 
-      function spawnFood(forceTokenIdx) {
-        const occupied = new Set(snake.segments.map((s) => s.x + "," + s.y));
-        const free = [];
-        for (let y = 0; y < ROWS; y++) {
-          for (let x = 0; x < COLS; x++) {
-            if (!occupied.has(x + "," + y)) free.push({ x, y });
+      function spawnFood(forceColorIdx) {
+        const occupied = new Set(game.segments.map((s) => s.x + "," + s.y));
+        const padX = game.cols > 14 ? 2 : 1;
+        const candidates = [];
+
+        for (let y = game.minSafeRow; y <= game.maxSafeRow; y++) {
+          for (let x = padX; x < game.cols - padX; x++) {
+            if (!occupied.has(x + "," + y)) candidates.push({ x, y });
           }
         }
-        if (!free.length) return;
-        const pick = free[Math.floor(Math.random() * free.length)];
-        const tokenIdx = typeof forceTokenIdx === "number"
-          ? forceTokenIdx
-          : ((snake.food.tokenIdx + 1) % TOKEN_PALETTE.length);
-        snake.food = { x: pick.x, y: pick.y, tokenIdx };
-      }
-
-      function resizeSnakeCanvas() {
-        const rect = stageEl.getBoundingClientRect();
-        if (rect.width < 20) return;
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        snake.dpr = dpr;
-        snake.cellPx = rect.width / COLS;
-        canvas.width = Math.round(rect.width * dpr);
-        canvas.height = Math.round(rect.height * dpr);
-        drawBoard(1);
-      }
-
-      function startLoop() {
-        if (!snake.rafId) {
-          snake.lastTs = 0;
-          snake.rafId = requestAnimationFrame(tickLoop);
-        }
-      }
-
-      function startSnake(initialDir) {
-        if (snake.mode === "over" || snake.mode === "ready") {
-          initBoard();
-        }
-        if (initialDir) {
-          // Avoid instant 180 reversal into own neck from the starting rightward pose
-          if (!(initialDir.x === -snake.dir.x && initialDir.y === -snake.dir.y)) {
-            snake.dir = { x: initialDir.x, y: initialDir.y };
+        // Fallback to any free dot if center band is full
+        if (!candidates.length) {
+          for (let y = 0; y < game.rows; y++) {
+            for (let x = 0; x < game.cols; x++) {
+              if (!occupied.has(x + "," + y)) candidates.push({ x, y });
+            }
           }
         }
-        snake.mode = "playing";
-        overlayEl.classList.add("is-hidden");
-        syncHud();
-        playBlip(520, 0.07, "triangle", 0.04);
-        startLoop();
+        if (!candidates.length) return;
+        const pick = candidates[Math.floor(Math.random() * candidates.length)];
+        const colorIdx = typeof forceColorIdx === "number"
+          ? forceColorIdx
+          : ((game.food.colorIdx + 1) % DOT_TOKENS.length);
+        game.food = { x: pick.x, y: pick.y, colorIdx };
       }
 
-      function pauseSnake() {
-        if (snake.mode !== "playing") return;
-        snake.mode = "paused";
-        dialogEl.classList.remove("is-over");
-        dialogKicker.textContent = "Canvas Paused";
-        dialogTitle.textContent = "Coffee break";
-        dialogSub.textContent = "Score " + fmt2(snake.score) + " · Best " + fmt2(snake.best) + ". Press Space or Resume to continue.";
-        playBtn.textContent = "Resume Game";
-        overlayEl.classList.remove("is-hidden");
-        syncHud();
-      }
-
-      function crashSnake() {
-        snake.mode = "over";
-        if (snake.score > snake.best) {
-          snake.best = snake.score;
-          try { localStorage.setItem(BEST_KEY, String(snake.best)); } catch (err) {}
-        }
-        syncHud();
-        playBlip(170, 0.18, "sawtooth", 0.045);
-
-        stageEl.classList.remove("is-shaking");
-        void stageEl.offsetWidth;
-        stageEl.classList.add("is-shaking");
-
-        dialogEl.classList.add("is-over");
-        dialogKicker.textContent = "Bounds Exceeded";
-        dialogTitle.textContent = snake.score >= 10 ? "Nice run · " + snake.score + " pts" : "Crashed at " + snake.score + " pts";
-        dialogSub.textContent = "Best score: " + fmt2(snake.best) + ". Hit Space / Play Again, or reach out on LinkedIn.";
-        playBtn.textContent = "Play Again";
-        setTimeout(() => {
-          if (snake.mode === "over") overlayEl.classList.remove("is-hidden");
-        }, 160);
-      }
-
-      function queueDirection(dirName) {
-        const next = DIRS[dirName];
-        if (!next || !gateOpen) return;
-
-        if (snake.mode === "ready" || snake.mode === "over") {
-          startSnake(next);
-          return;
-        }
-        if (snake.mode === "paused") {
-          snake.mode = "playing";
-          overlayEl.classList.add("is-hidden");
-          syncHud();
-          startLoop();
-        }
-
-        const ref = snake.queue.length ? snake.queue[snake.queue.length - 1] : snake.dir;
-        if (next.x === ref.x && next.y === ref.y) return;
-        if (next.x === -ref.x && next.y === -ref.y) return;
-        if (snake.queue.length < 2) {
-          snake.queue.push({ x: next.x, y: next.y });
-        }
-      }
-
-      function spawnEatFx(gx, gy, color) {
-        const cx = (gx + 0.5) * snake.cellPx;
-        const cy = (gy + 0.5) * snake.cellPx;
+      function spawnEatBurst(gx, gy, color) {
+        const cx = gridToPxX(gx);
+        const cy = gridToPxY(gy);
+        game.ripples.push({ x: cx, y: cy, r: 7, maxR: 26, age: 0, life: 0.42, color });
         for (let i = 0; i < 8; i++) {
-          const ang = (Math.PI * 2 * i) / 8 + (Math.random() - 0.5) * 0.3;
-          const spd = 42 + Math.random() * 54;
-          snake.bursts.push({
+          const ang = (Math.PI * 2 * i) / 8 + (Math.random() - 0.5) * 0.25;
+          const spd = 48 + Math.random() * 58;
+          game.bursts.push({
             x: cx,
             y: cy,
             vx: Math.cos(ang) * spd,
             vy: Math.sin(ang) * spd,
-            size: 2.5 + Math.random() * 2,
+            r: 2.2 + Math.random() * 1.8,
             age: 0,
-            life: 0.36,
+            life: 0.38,
             color
           });
         }
-        snake.popups.push({
-          x: cx,
-          y: cy - 4,
-          age: 0,
-          life: 0.55,
-          color
-        });
       }
 
-      function advanceGridStep() {
-        snake.prevSegments = snake.segments.map((s) => ({ x: s.x, y: s.y }));
-
-        if (snake.queue.length) {
-          snake.dir = snake.queue.shift();
+      /* Gentle autopilot steering in demo mode before user takes control */
+      function chooseDemoDir() {
+        const head = game.segments[0];
+        const occupied = new Set();
+        for (let i = 0; i < game.segments.length - 1; i++) {
+          occupied.add(game.segments[i].x + "," + game.segments[i].y);
         }
 
-        const head = snake.segments[0];
-        const nx = head.x + snake.dir.x;
-        const ny = head.y + snake.dir.y;
+        const options = [
+          { x: 1, y: 0 },
+          { x: -1, y: 0 },
+          { x: 0, y: 1 },
+          { x: 0, y: -1 }
+        ].filter((d) => !(d.x === -game.dir.x && d.y === -game.dir.y));
 
-        // Wall collision
-        if (nx < 0 || nx >= COLS || ny < 0 || ny >= ROWS) {
-          crashSnake();
-          return;
+        let bestDir = game.dir;
+        let bestScore = Infinity;
+
+        for (const d of options) {
+          const nx = (head.x + d.x + game.cols) % game.cols;
+          const ny = (head.y + d.y + game.rows) % game.rows;
+          if (occupied.has(nx + "," + ny)) continue;
+
+          // Keep demo glide mostly inside the open middle band chasing the target dot
+          let dist = Math.abs(nx - game.food.x) + Math.abs(ny - game.food.y);
+          if (ny < game.minSafeRow || ny > game.maxSafeRow) dist += 20;
+          if (nx < 1 || nx > game.cols - 2) dist += 8;
+          if (d.x === game.dir.x && d.y === game.dir.y) dist -= 0.35;
+
+          if (dist < bestScore) {
+            bestScore = dist;
+            bestDir = d;
+          }
+        }
+        game.dir = bestDir;
+      }
+
+      function stepGrid() {
+        game.prevSegments = game.segments.map((s) => ({ x: s.x, y: s.y, wrapped: false }));
+
+        if (game.mode === "demo") {
+          chooseDemoDir();
+        } else if (game.queue.length) {
+          game.dir = game.queue.shift();
         }
 
-        const willEat = (nx === snake.food.x && ny === snake.food.y);
-        const checkLen = willEat ? snake.segments.length : snake.segments.length - 1;
-        for (let i = 0; i < checkLen; i++) {
-          if (snake.segments[i].x === nx && snake.segments[i].y === ny) {
-            crashSnake();
-            return;
+        const head = game.segments[0];
+        const rawX = head.x + game.dir.x;
+        const rawY = head.y + game.dir.y;
+        const wrapped = (rawX < 0 || rawX >= game.cols || rawY < 0 || rawY >= game.rows);
+        const nx = (rawX + game.cols) % game.cols;
+        const ny = (rawY + game.rows) % game.rows;
+
+        const willEat = (nx === game.food.x && ny === game.food.y);
+        const checkLen = willEat ? game.segments.length : game.segments.length - 1;
+
+        if (game.mode === "playing") {
+          for (let i = 0; i < checkLen; i++) {
+            if (game.segments[i].x === nx && game.segments[i].y === ny) {
+              game.mode = "crashed";
+              game.crashTimer = 0;
+              syncHud();
+              playBlip(175, 0.18, "sawtooth", 0.045);
+              return;
+            }
           }
         }
 
-        snake.segments.unshift({ x: nx, y: ny });
+        game.segments.unshift({ x: nx, y: ny });
+        if (wrapped && game.prevSegments[0]) {
+          game.prevSegments[0].wrapped = true;
+        }
 
         if (willEat) {
-          const eatenToken = TOKEN_PALETTE[snake.food.tokenIdx];
-          // Duplicate tail in prevSegments so interpolation matches new segment count
-          const tailPrev = snake.prevSegments[snake.prevSegments.length - 1];
-          snake.prevSegments.push({ x: tailPrev.x, y: tailPrev.y });
+          const color = DOT_TOKENS[game.food.colorIdx];
+          const tailPrev = game.prevSegments[game.prevSegments.length - 1];
+          game.prevSegments.push({ x: tailPrev.x, y: tailPrev.y, wrapped: false });
 
-          snake.score++;
-          if (snake.score > snake.best) {
-            snake.best = snake.score;
-            try { localStorage.setItem(BEST_KEY, String(snake.best)); } catch (err) {}
+          if (game.mode === "playing") {
+            game.score++;
+            if (game.score > game.best) {
+              game.best = game.score;
+              try { localStorage.setItem(BEST_KEY, String(game.best)); } catch (err) {}
+            }
+            game.stepMs = Math.max(MIN_STEP_MS, BASE_STEP_MS - game.score * 1.7);
+            syncHud();
+            playBlip(580 + Math.min(360, game.score * 18), 0.075, "sine", 0.045);
+          } else if (game.segments.length > 10) {
+            // Keep autopilot demo snake sleek and compact
+            game.segments.pop();
+            game.prevSegments.pop();
           }
-          snake.stepMs = Math.max(MIN_STEP_MS, BASE_STEP_MS - snake.score * 1.8);
-          spawnEatFx(nx, ny, eatenToken.color);
+          spawnEatBurst(nx, ny, color);
           spawnFood();
-          syncHud();
-          playBlip(620 + Math.min(340, snake.score * 16), 0.075, "triangle", 0.048);
         } else {
-          snake.segments.pop();
+          game.segments.pop();
         }
       }
 
-      function drawToken(cx, cy, cell, token, pulse) {
-        const r = cell * 0.34 * (1 + 0.08 * Math.sin(pulse * 5.2));
-        ctx.save();
-        ctx.translate(cx, cy);
+      function getInterpPos(idx, t) {
+        const cur = game.segments[idx];
+        const prev = game.prevSegments[idx];
+        if (!prev || prev.wrapped || Math.abs(cur.x - prev.x) > 1 || Math.abs(cur.y - prev.y) > 1) {
+          return { x: gridToPxX(cur.x), y: gridToPxY(cur.y), jumped: true };
+        }
+        return {
+          x: gridToPxX(prev.x + (cur.x - prev.x) * t),
+          y: gridToPxY(prev.y + (cur.y - prev.y) * t),
+          jumped: false
+        };
+      }
 
-        // Soft pulsing selection halo
-        ctx.fillStyle = token.color;
-        ctx.globalAlpha = 0.13 + 0.06 * Math.sin(pulse * 5.2);
+      function render(interp) {
+        const dpr = game.dpr || 1;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, game.width, game.height);
+
+        // 1. Expanding eat ripples
+        for (let i = game.ripples.length - 1; i >= 0; i--) {
+          const rp = game.ripples[i];
+          const k = rp.age / rp.life;
+          ctx.save();
+          ctx.strokeStyle = rp.color;
+          ctx.globalAlpha = Math.max(0, (1 - k) * 0.55);
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(rp.x, rp.y, rp.r + (rp.maxR - rp.r) * k, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // 2. Collectible Figma / Google target dot locked to background grid dot
+        const fx = gridToPxX(game.food.x);
+        const fy = gridToPxY(game.food.y);
+        const fColor = DOT_TOKENS[game.food.colorIdx];
+        const beat = Math.sin(game.pulse * 5.0);
+
+        ctx.save();
+        ctx.fillStyle = fColor;
+        ctx.globalAlpha = 0.15 + 0.06 * beat;
         ctx.beginPath();
-        ctx.arc(0, 0, r * 1.55, 0, Math.PI * 2);
+        ctx.arc(fx, fy, 14.5 + beat * 2.2, 0, Math.PI * 2);
         ctx.fill();
 
         ctx.globalAlpha = 1;
-        ctx.fillStyle = token.color;
-
-        if (token.kind === "star") {
-          const outer = r * 1.25;
-          const inner = r * 0.38;
-          ctx.beginPath();
-          for (let k = 0; k < 8; k++) {
-            const rad = (k & 1) === 0 ? outer : inner;
-            const ang = (k * Math.PI) * 0.25;
-            const px = Math.cos(ang) * rad;
-            const py = Math.sin(ang) * rad;
-            if (k === 0) ctx.moveTo(px, py);
-            else ctx.lineTo(px, py);
-          }
-          ctx.closePath();
-          ctx.fill();
-        } else if (token.kind === "diamond") {
-          ctx.rotate(Math.PI * 0.25);
-          const s = r * 1.28;
-          ctx.fillRect(-s * 0.5, -s * 0.5, s, s);
-          ctx.fillStyle = "#ffffff";
-          ctx.fillRect(-s * 0.18, -s * 0.18, s * 0.36, s * 0.36);
-        } else if (token.kind === "node") {
-          ctx.beginPath();
-          ctx.arc(0, 0, r * 0.92, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = "#ffffff";
-          ctx.beginPath();
-          ctx.arc(0, 0, r * 0.36, 0, Math.PI * 2);
-          ctx.fill();
-        } else {
-          const s = r * 1.5;
-          ctx.fillRect(-s * 0.5, -s * 0.5, s, s);
-          ctx.strokeStyle = "#ffffff";
-          ctx.lineWidth = Math.max(1.4, cell * 0.06);
-          ctx.strokeRect(-s * 0.24, -s * 0.24, s * 0.48, s * 0.48);
-        }
-
-        ctx.restore();
-      }
-
-      function drawBoard(interp) {
-        const dpr = snake.dpr || 1;
-        const w = canvas.width / dpr;
-        const h = canvas.height / dpr;
-        const cell = w / COLS;
-        snake.cellPx = cell;
-
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.fillStyle = "#fcfcfb";
-        ctx.fillRect(0, 0, w, h);
-
-        // 1px Figma pixel grid + subtle 5-cell guide intersections
-        ctx.strokeStyle = "rgba(17, 17, 19, 0.055)";
-        ctx.lineWidth = 1;
+        ctx.fillStyle = "#ffffff";
         ctx.beginPath();
-        for (let c = 1; c < COLS; c++) {
-          const x = Math.round(c * cell) + 0.5;
-          ctx.moveTo(x, 0);
-          ctx.lineTo(x, h);
+        ctx.arc(fx, fy, 9.6 + beat * 0.6, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = fColor;
+        ctx.beginPath();
+        ctx.arc(fx, fy, 7.6 + beat * 0.6, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Crisp inner Figma vector center pin
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(fx, fy, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // 3. Interpolate all circular Figma snake dots along the dotted grid lines
+        const len = game.segments.length;
+        if (!len) return;
+        const t = Math.max(0, Math.min(1, interp));
+        const pts = new Array(len);
+        for (let i = 0; i < len; i++) {
+          pts[i] = getInterpPos(i, t);
         }
-        for (let r = 1; r < ROWS; r++) {
-          const y = Math.round(r * cell) + 0.5;
-          ctx.moveTo(0, y);
-          ctx.lineTo(w, y);
+
+        const isCrashed = game.mode === "crashed";
+        const mainColor = isCrashed ? "#f24822" : "#2f6bff";
+        const demoAlpha = game.mode === "demo" ? 0.86 : 1;
+
+        // Subtle Figma vector path line threading consecutive dots along the background dotted lines
+        ctx.save();
+        ctx.globalAlpha = demoAlpha * 0.28;
+        ctx.strokeStyle = mainColor;
+        ctx.lineWidth = 2.5;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        for (let i = 0; i < len - 1; i++) {
+          const a = pts[i];
+          const b = pts[i + 1];
+          if (Math.hypot(a.x - b.x, a.y - b.y) <= STEP_PX * 1.45) {
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+          }
         }
         ctx.stroke();
+        ctx.restore();
 
-        ctx.fillStyle = "rgba(47, 107, 255, 0.20)";
-        for (let c = 5; c < COLS; c += 5) {
-          for (let r = 5; r < ROWS; r += 5) {
-            ctx.fillRect(Math.round(c * cell) - 1, Math.round(r * cell) - 1, 3, 3);
-          }
-        }
-
-        // Collectible craft token
-        const token = TOKEN_PALETTE[snake.food.tokenIdx];
-        drawToken((snake.food.x + 0.5) * cell, (snake.food.y + 0.5) * cell, cell, token, snake.pulseTime);
-
-        // Snake body + Figma-selected head
-        const t = Math.max(0, Math.min(1, interp));
-        const pad = Math.max(1.6, cell * 0.085);
-        const segLen = snake.segments.length;
-
-        for (let i = segLen - 1; i >= 0; i--) {
-          const cur = snake.segments[i];
-          const prev = snake.prevSegments[i] || cur;
-          const gx = prev.x + (cur.x - prev.x) * t;
-          const gy = prev.y + (cur.y - prev.y) * t;
-          const x = gx * cell + pad;
-          const y = gy * cell + pad;
-          const size = cell - pad * 2;
-
+        // Draw bigger circular Figma dots from tail -> head
+        ctx.save();
+        for (let i = len - 1; i >= 0; i--) {
+          const pt = pts[i];
           if (i === 0) {
-            // Head: Figma Selection Blue block + 4 miniature white vector corner handles + directional eyes
-            ctx.fillStyle = snake.mode === "over" ? "#f24822" : "#2f6bff";
-            ctx.fillRect(x, y, size, size);
+            // Head: Iconic Figma selected circular vector handle (halo + white rim + blue ring + white center core)
+            ctx.globalAlpha = demoAlpha * 0.16;
+            ctx.fillStyle = mainColor;
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, 14.5, 0, Math.PI * 2);
+            ctx.fill();
 
-            // Directional pixel eyes
-            const eyeSize = Math.max(2.2, cell * 0.11);
-            const cx = x + size * 0.5;
-            const cy = y + size * 0.5;
-            const fwd = size * 0.19;
-            const side = size * 0.21;
-            const dx = snake.dir.x;
-            const dy = snake.dir.y;
-            const px = -dy;
-            const py = dx;
+            ctx.globalAlpha = demoAlpha;
+            ctx.fillStyle = "#ffffff";
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, 10.6, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = mainColor;
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, 8.8, 0, Math.PI * 2);
+            ctx.fill();
 
             ctx.fillStyle = "#ffffff";
-            ctx.fillRect(cx + dx * fwd + px * side - eyeSize * 0.5, cy + dy * fwd + py * side - eyeSize * 0.5, eyeSize, eyeSize);
-            ctx.fillRect(cx + dx * fwd - px * side - eyeSize * 0.5, cy + dy * fwd - py * side - eyeSize * 0.5, eyeSize, eyeSize);
-
-            // 4 crisp Figma corner anchor squares on the head
-            const hs = Math.max(3.6, Math.round(cell * 0.17));
-            const hHalf = hs * 0.5;
-            const strokeCol = snake.mode === "over" ? "#f24822" : "#2f6bff";
-            const corners = [
-              [x, y],
-              [x + size, y],
-              [x, y + size],
-              [x + size, y + size]
-            ];
-            ctx.fillStyle = "#ffffff";
-            ctx.strokeStyle = strokeCol;
-            ctx.lineWidth = 1.4;
-            for (let c = 0; c < 4; c++) {
-              ctx.fillRect(corners[c][0] - hHalf, corners[c][1] - hHalf, hs, hs);
-              ctx.strokeRect(corners[c][0] - hHalf, corners[c][1] - hHalf, hs, hs);
-            }
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, 3.4, 0, Math.PI * 2);
+            ctx.fill();
           } else {
-            const ratio = i / Math.max(1, segLen);
-            const alpha = 0.92 - ratio * 0.34;
-            ctx.fillStyle = snake.mode === "over"
-              ? `rgba(242, 72, 34, ${alpha.toFixed(2)})`
-              : `rgba(47, 107, 255, ${alpha.toFixed(2)})`;
-            const inset = ratio * (cell * 0.08);
-            ctx.fillRect(x + inset * 0.5, y + inset * 0.5, size - inset, size - inset);
+            const ratio = i / Math.max(1, len - 1);
+            const rad = 7.4 - ratio * 2.5; // Smoothly tapers from 7.4px -> 4.9px radius (15px -> 10px dots)
+            const segAlpha = demoAlpha * (0.94 - ratio * 0.30);
+
+            ctx.globalAlpha = demoAlpha;
+            ctx.fillStyle = "#ffffff";
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, rad + 1.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.globalAlpha = segAlpha;
+            ctx.fillStyle = mainColor;
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, rad, 0, Math.PI * 2);
+            ctx.fill();
           }
         }
+        ctx.restore();
 
-        // 2D pixel eat bursts
-        for (let i = snake.bursts.length - 1; i >= 0; i--) {
-          const b = snake.bursts[i];
+        // 4. Circular micro-dot burst particles
+        for (let i = game.bursts.length - 1; i >= 0; i--) {
+          const b = game.bursts[i];
           const p = 1 - b.age / b.life;
           ctx.globalAlpha = Math.max(0, p);
           ctx.fillStyle = b.color;
-          ctx.fillRect(b.x - b.size * 0.5, b.y - b.size * 0.5, b.size, b.size);
-        }
-
-        // +1 floating score tags
-        ctx.font = '600 11px "JetBrains Mono", monospace';
-        ctx.textAlign = "center";
-        for (let i = snake.popups.length - 1; i >= 0; i--) {
-          const pop = snake.popups[i];
-          const p = 1 - pop.age / pop.life;
-          ctx.globalAlpha = Math.max(0, p);
-          ctx.fillStyle = pop.color;
-          ctx.fillText("+1", pop.x, pop.y - pop.age * 26);
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, b.r * (0.6 + 0.4 * p), 0, Math.PI * 2);
+          ctx.fill();
         }
         ctx.globalAlpha = 1;
       }
 
-      function tickLoop(ts) {
-        const dt = snake.lastTs ? Math.min(0.05, (ts - snake.lastTs) / 1000) : 0.016;
-        snake.lastTs = ts;
-        snake.pulseTime += dt;
+      function frameLoop(ts) {
+        const dt = game.lastTs ? Math.min(0.05, (ts - game.lastTs) / 1000) : 0.016;
+        game.lastTs = ts;
+        game.pulse += dt;
 
-        // Step bursts & popups
-        for (let i = snake.bursts.length - 1; i >= 0; i--) {
-          const b = snake.bursts[i];
+        for (let i = game.bursts.length - 1; i >= 0; i--) {
+          const b = game.bursts[i];
           b.age += dt;
           b.x += b.vx * dt;
           b.y += b.vy * dt;
-          if (b.age >= b.life) snake.bursts.splice(i, 1);
+          if (b.age >= b.life) game.bursts.splice(i, 1);
         }
-        for (let i = snake.popups.length - 1; i >= 0; i--) {
-          const pop = snake.popups[i];
-          pop.age += dt;
-          if (pop.age >= pop.life) snake.popups.splice(i, 1);
+        for (let i = game.ripples.length - 1; i >= 0; i--) {
+          const rp = game.ripples[i];
+          rp.age += dt;
+          if (rp.age >= rp.life) game.ripples.splice(i, 1);
         }
 
         let interp = 1;
-        if (snake.mode === "playing") {
-          snake.accum += dt * 1000;
-          while (snake.accum >= snake.stepMs && snake.mode === "playing") {
-            snake.accum -= snake.stepMs;
-            advanceGridStep();
+        const activeStepMs = game.mode === "demo" ? DEMO_STEP_MS : game.stepMs;
+
+        if (game.mode === "playing" || (game.mode === "demo" && !reducedMotion)) {
+          game.accum += dt * 1000;
+          while (game.accum >= activeStepMs && (game.mode === "playing" || game.mode === "demo")) {
+            game.accum -= activeStepMs;
+            stepGrid();
           }
-          interp = snake.mode === "playing" ? (snake.accum / snake.stepMs) : 1;
+          interp = (game.mode === "playing" || game.mode === "demo") ? (game.accum / activeStepMs) : 1;
+        } else if (game.mode === "crashed") {
+          game.crashTimer += dt;
         }
 
-        drawBoard(interp);
+        if (game.ready) {
+          render(interp);
+        }
 
-        if (snake.mode === "playing" || snake.bursts.length || snake.popups.length) {
-          snake.rafId = requestAnimationFrame(tickLoop);
-        } else {
-          snake.rafId = 0;
+        requestAnimationFrame(frameLoop);
+      }
+
+      /* ---------- Seamless Takeover & Steering (Keyboard, Swipe & Tap) ---------- */
+      function steer(dirName) {
+        const next = DIRS[dirName];
+        if (!next || !game.ready) return;
+
+        if (game.mode === "demo") {
+          // Take seamless live control right from the snake's current grid position!
+          game.mode = "playing";
+          game.score = 0;
+          game.stepMs = BASE_STEP_MS;
+          game.queue = [];
+          if (!(next.x === -game.dir.x && next.y === -game.dir.y)) {
+            game.dir = { x: next.x, y: next.y };
+          }
+          syncHud();
+          playBlip(540, 0.06, "sine", 0.04);
+          return;
+        }
+
+        if (game.mode === "crashed") {
+          resetSnake("playing");
+          if (!(next.x === -game.dir.x && next.y === -game.dir.y)) {
+            game.dir = { x: next.x, y: next.y };
+          }
+          syncHud();
+          playBlip(540, 0.06, "sine", 0.04);
+          return;
+        }
+
+        if (game.mode === "paused") {
+          game.mode = "playing";
+          syncHud();
+        }
+
+        const ref = game.queue.length ? game.queue[game.queue.length - 1] : game.dir;
+        if (next.x === ref.x && next.y === ref.y) return;
+        if (next.x === -ref.x && next.y === -ref.y) return;
+        if (game.queue.length < 2) {
+          game.queue.push({ x: next.x, y: next.y });
         }
       }
 
-      /* ---------- Controls: Keyboard, Buttons, Touch Swipe & D-Pad ---------- */
-      playBtn.addEventListener("click", () => {
-        if (snake.mode === "paused") {
-          snake.mode = "playing";
-          overlayEl.classList.add("is-hidden");
-          syncHud();
-          startLoop();
+      function steerTowardPoint(clientX, clientY) {
+        if (!game.ready || !game.segments.length) return;
+        const rect = stageEl.getBoundingClientRect();
+        const px = clientX - rect.left;
+        const py = clientY - rect.top;
+        const hx = gridToPxX(game.segments[0].x);
+        const hy = gridToPxY(game.segments[0].y);
+        const dx = px - hx;
+        const dy = py - hy;
+
+        // Turn perpendicular to current heading toward tapped point (intuitive 1-tap steering!)
+        if (game.dir.x !== 0) {
+          steer(dy < 0 ? "up" : "down");
         } else {
-          startSnake();
+          steer(dx < 0 ? "left" : "right");
         }
-      });
-
-      resetBtn.addEventListener("click", () => {
-        initBoard();
-        startSnake();
-      });
-
-      soundBtn.addEventListener("click", () => {
-        soundOn = !soundOn;
-        soundBtn.classList.toggle("is-on", soundOn);
-        soundBtn.setAttribute("aria-pressed", String(soundOn));
-        sfxOnIcon.style.display = soundOn ? "block" : "none";
-        sfxOffIcon.style.display = soundOn ? "none" : "block";
-        if (soundOn) playBlip(660, 0.05, "triangle", 0.035);
-      });
+      }
 
       window.addEventListener("keydown", (e) => {
-        if (!gateOpen) return;
+        if (!game.ready) return;
         const tag = (e.target && e.target.tagName || "").toLowerCase();
         if (tag === "input" || tag === "textarea" || e.metaKey || e.ctrlKey || e.altKey) return;
 
@@ -1821,77 +1256,113 @@
         const dir = keyMap[e.code] || keyMap[e.key];
         if (dir) {
           e.preventDefault();
-          queueDirection(dir);
+          steer(dir);
           return;
         }
         if (e.code === "Space" || e.key === " ") {
+          if (tag === "a" || tag === "button") return;
           e.preventDefault();
-          if (snake.mode === "playing") pauseSnake();
-          else if (snake.mode === "paused") {
-            snake.mode = "playing";
-            overlayEl.classList.add("is-hidden");
+          if (game.mode === "playing") {
+            game.mode = "paused";
             syncHud();
-            startLoop();
-          } else {
-            startSnake();
+          } else if (game.mode === "paused" || game.mode === "demo") {
+            game.mode = "playing";
+            syncHud();
+            playBlip(540, 0.06, "sine", 0.04);
+          } else if (game.mode === "crashed") {
+            resetSnake("playing");
+            playBlip(540, 0.06, "sine", 0.04);
           }
           return;
         }
         if ((e.key === "r" || e.key === "R") && !e.shiftKey) {
           e.preventDefault();
-          initBoard();
-          startSnake();
+          resetSnake("playing");
+          playBlip(540, 0.06, "sine", 0.04);
         }
       });
 
-      // Touch swipe directly on the board (instant 14px directional threshold)
-      let touchOrigin = null;
-      stageEl.addEventListener("touchstart", (e) => {
-        if (e.target && e.target.closest && e.target.closest("button")) return;
+      // Click on open dot-grid steers toward click
+      canvas.addEventListener("click", (e) => {
+        steerTowardPoint(e.clientX, e.clientY);
+      });
+
+      // Mobile / Touch: instant 14px swipe OR tap-to-turn anywhere on the open canvas
+      let touchStart = null;
+      let swiped = false;
+      canvas.addEventListener("touchstart", (e) => {
         const t = e.touches[0];
         if (!t) return;
-        touchOrigin = { x: t.clientX, y: t.clientY };
+        touchStart = { x: t.clientX, y: t.clientY };
+        swiped = false;
       }, { passive: true });
 
-      stageEl.addEventListener("touchmove", (e) => {
-        if (!touchOrigin) return;
+      canvas.addEventListener("touchmove", (e) => {
+        if (!touchStart) return;
         const t = e.touches[0];
         if (!t) return;
-        const dx = t.clientX - touchOrigin.x;
-        const dy = t.clientY - touchOrigin.y;
+        const dx = t.clientX - touchStart.x;
+        const dy = t.clientY - touchStart.y;
         if (Math.abs(dx) < 14 && Math.abs(dy) < 14) return;
         e.preventDefault();
+        swiped = true;
         if (Math.abs(dx) > Math.abs(dy)) {
-          queueDirection(dx > 0 ? "right" : "left");
+          steer(dx > 0 ? "right" : "left");
         } else {
-          queueDirection(dy > 0 ? "down" : "up");
+          steer(dy > 0 ? "down" : "up");
         }
-        touchOrigin = { x: t.clientX, y: t.clientY };
+        touchStart = { x: t.clientX, y: t.clientY };
       }, { passive: false });
 
-      stageEl.addEventListener("touchend", () => { touchOrigin = null; }, { passive: true });
+      canvas.addEventListener("touchend", (e) => {
+        if (touchStart && !swiped) {
+          const t = (e.changedTouches && e.changedTouches[0]) || touchStart;
+          steerTowardPoint(t.clientX !== undefined ? t.clientX : touchStart.x, t.clientY !== undefined ? t.clientY : touchStart.y);
+        }
+        touchStart = null;
+      }, { passive: true });
 
-      // Tactile 4-way D-Pad buttons
-      document.querySelectorAll(".dpad-btn[data-dir]").forEach((btn) => {
-        const trigger = (e) => {
-          e.preventDefault();
-          btn.classList.add("is-pressed");
-          setTimeout(() => btn.classList.remove("is-pressed"), 110);
-          queueDirection(btn.getAttribute("data-dir"));
-        };
-        btn.addEventListener("touchstart", trigger, { passive: false });
-        btn.addEventListener("mousedown", trigger);
+      soundBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        soundOn = !soundOn;
+        soundBtn.classList.toggle("is-on", soundOn);
+        soundBtn.setAttribute("aria-pressed", String(soundOn));
+        sfxOnIcon.style.display = soundOn ? "block" : "none";
+        sfxOffIcon.style.display = soundOn ? "none" : "block";
+        if (soundOn) playBlip(660, 0.05, "sine", 0.035);
       });
 
-      window.addEventListener("resize", resizeSnakeCanvas, { passive: true });
+      window.addEventListener("resize", () => {
+        calibrateDotGrid();
+      }, { passive: true });
 
-      // Initialize board & boot Figma permission loader
-      initBoard();
-      if (reducedMotion) {
-        revealWorkspace(true);
-      } else {
-        runLoaderSequence();
+      /* ---------- Boot Minimal Dot Loader -> Open Full-Screen Dot Canvas ---------- */
+      calibrateDotGrid();
+      resetSnake("demo");
+
+      function finishLoader() {
+        game.ready = true;
+        calibrateDotGrid();
+        stageEl.classList.add("is-ready");
+        loaderEl.classList.add("is-done");
+        setTimeout(() => loaderEl.classList.add("is-gone"), 340);
       }
+
+      if (reducedMotion) {
+        finishLoader();
+      } else {
+        setTimeout(() => {
+          loaderBarFill.style.width = "48%";
+          loaderCaption.textContent = "Aligning dot grid...";
+        }, 80);
+        setTimeout(() => {
+          loaderBarFill.style.width = "100%";
+          loaderCaption.textContent = "Canvas ready";
+        }, 560);
+        setTimeout(finishLoader, 960);
+      }
+
+      requestAnimationFrame(frameLoop);
     })();
   </script>
   <script src="/assets/figma-fx.js" defer></script>
