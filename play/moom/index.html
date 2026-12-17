@@ -417,7 +417,7 @@
       font-weight: 600;
     }
 
-    /* Combined Market Trajectory + Google Trends Single Block */
+    /* Combined Market Trajectory + Google Trends Single Block (No Center Divider) */
     .trends-split {
       display: grid;
       grid-template-columns: 1fr 1.25fr;
@@ -428,15 +428,15 @@
     @media (max-width: 900px) { .trends-split { grid-template-columns: 1fr; } }
     .trends-copy {
       padding: clamp(24px, 3vw, 38px);
-      border-right: 2px solid var(--grid-line);
+      border-right: none;
       display: flex;
       flex-direction: column;
       justify-content: center;
       gap: 12px;
-      background: var(--bg-paper);
+      background: #ffffff;
     }
     @media (max-width: 900px) {
-      .trends-copy { border-right: none; border-bottom: 2px solid var(--grid-line); }
+      .trends-copy { border-right: none; border-bottom: none; padding-bottom: 12px; }
     }
     .trends-copy h3 {
       font-family: "Instrument Serif", Georgia, serif;
@@ -457,7 +457,7 @@
     }
     .trends-graph img { width: 100%; height: auto; display: block; }
 
-    /* Tactile Square Sticky Notes Board (Realistic Paper Curl + 2x2 on Mobile) */
+    /* Authentic FigJam Sticky Notes Board (Compact Squares, Normal Weight, 2x2 on Mobile) */
     .sticky-board {
       padding: clamp(22px, 3vw, 36px);
       border: 2px solid var(--grid-line);
@@ -487,95 +487,64 @@
     }
     .sticky-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 228px));
+      justify-content: space-between;
       gap: clamp(14px, 2vw, 24px);
     }
-    @media (max-width: 900px) {
-      .sticky-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 960px) {
+      .sticky-grid {
+        grid-template-columns: repeat(2, minmax(0, 228px));
+        justify-content: center;
+        gap: 16px;
+      }
     }
     .sticky-note {
       position: relative;
       aspect-ratio: 1 / 1;
-      padding: clamp(18px, 2vw, 24px) clamp(14px, 1.8vw, 22px) clamp(16px, 1.8vw, 22px);
-      background: linear-gradient(155deg, #fff0f4 0%, #ffdde7 68%, #ffd2e0 100%);
+      padding: 18px 18px 14px;
+      border-radius: 3px;
+      background: #FFCDF2;
       border: none;
       box-shadow:
-        0 1px 2px rgba(17, 17, 19, 0.06),
-        0 12px 22px -10px rgba(74, 24, 39, 0.22);
+        0 1px 2px rgba(0, 0, 0, 0.07),
+        0 10px 18px -8px rgba(0, 0, 0, 0.16),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.04);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
-      transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease);
+      gap: 12px;
+      transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease);
     }
-    /* Subtle translucent top tape strip */
-    .sticky-note::before {
-      content: "";
-      position: absolute;
-      top: -7px;
-      left: 50%;
-      width: 44px;
-      height: 15px;
-      transform: translateX(-50%) rotate(-1.5deg);
-      background: rgba(255, 255, 255, 0.62);
-      border: 1px solid rgba(17, 17, 19, 0.06);
-      box-shadow: 0 1px 2px rgba(17, 17, 19, 0.05);
-      pointer-events: none;
-    }
-    /* Subtle paper curl shadow at bottom-right */
-    .sticky-note::after {
-      content: "";
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      width: 24px;
-      height: 24px;
-      background: linear-gradient(135deg, transparent 50%, rgba(17, 17, 19, 0.07) 52%, rgba(255, 255, 255, 0.55) 100%);
-      pointer-events: none;
-    }
-    .sticky-note:nth-child(1) { transform: rotate(-1.4deg); }
-    .sticky-note:nth-child(2) {
-      background: linear-gradient(155deg, #fffbe2 0%, #fdf1ba 68%, #fae9a4 100%);
-      box-shadow: 0 1px 2px rgba(17, 17, 19, 0.06), 0 12px 22px -10px rgba(112, 82, 12, 0.20);
-      transform: rotate(1.2deg);
-    }
-    .sticky-note:nth-child(3) {
-      background: linear-gradient(155deg, #fff4e8 0%, #ffe3c8 68%, #ffd7b3 100%);
-      box-shadow: 0 1px 2px rgba(17, 17, 19, 0.06), 0 12px 22px -10px rgba(116, 56, 12, 0.20);
-      transform: rotate(-0.9deg);
-    }
-    .sticky-note:nth-child(4) {
-      background: linear-gradient(155deg, #f5f0ff 0%, #e7dcff 68%, #dccdff 100%);
-      box-shadow: 0 1px 2px rgba(17, 17, 19, 0.06), 0 12px 22px -10px rgba(62, 42, 124, 0.20);
-      transform: rotate(1.4deg);
-    }
+    .sticky-note:nth-child(2) { background: #FFE8A3; }
+    .sticky-note:nth-child(3) { background: #FFD2A6; }
+    .sticky-note:nth-child(4) { background: #E4CCFF; }
     .sticky-note:hover {
-      transform: rotate(0deg) translateY(-5px) scale(1.02);
+      transform: translateY(-4px);
       box-shadow:
-        0 4px 8px rgba(17, 17, 19, 0.08),
-        0 20px 30px -12px rgba(17, 17, 19, 0.22);
+        0 2px 4px rgba(0, 0, 0, 0.08),
+        0 18px 26px -10px rgba(0, 0, 0, 0.20),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.04);
       z-index: 2;
     }
-    .sticky-num {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.09em;
-      color: #a63457;
+    .sticky-text {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.46;
+      color: rgba(0, 0, 0, 0.86);
     }
-    .sticky-note:nth-child(2) .sticky-num { color: #8c6a09; }
-    .sticky-note:nth-child(3) .sticky-num { color: #9c4d14; }
-    .sticky-note:nth-child(4) .sticky-num { color: #543da0; }
-    .sticky-text { font-size: clamp(13px, 1.15vw, 15px); font-weight: 500; line-height: 1.44; color: #5c182d; }
-    .sticky-note:nth-child(2) .sticky-text { color: #584307; }
-    .sticky-note:nth-child(3) .sticky-text { color: #63310d; }
-    .sticky-note:nth-child(4) .sticky-text { color: #36256c; }
+    .sticky-author {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      color: rgba(0, 0, 0, 0.48);
+    }
     @media (max-width: 560px) {
       .sticky-board { padding: 18px 14px 20px; }
       .sticky-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-      .sticky-note { padding: 15px 12px 14px; gap: 6px; }
-      .sticky-note::before { width: 32px; height: 11px; top: -5px; }
-      .sticky-text { font-size: 12px; line-height: 1.36; }
+      .sticky-note { padding: 13px 12px 10px; gap: 8px; }
+      .sticky-text { font-size: 12px; line-height: 1.38; }
+      .sticky-author { font-size: 10px; }
     }
 
     /* Interactive Archetype Stage (Clean 360° Wheel + Hover/Click Spotlight) */
@@ -712,14 +681,16 @@
     }
     .name-cloud { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
     .name-tag {
-      padding: 6px 12px;
+      padding: 6px 14px;
+      border-radius: 999px;
       background: #fff3f6;
       border: 1px solid rgba(196, 74, 110, 0.16);
       font-size: 12.5px;
       color: var(--muted);
     }
     .name-tag.is-winner {
-      padding: 8px 20px;
+      padding: 8px 22px;
+      border-radius: 999px;
       background: var(--moom-rose);
       border-color: var(--moom-rose);
       color: #ffffff;
@@ -804,31 +775,14 @@
       box-shadow: 0 6px 18px rgba(206, 30, 38, 0.06);
       cursor: default;
     }
-    .formula-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      color: var(--ink-pure);
-    }
     .formula-emoji {
-      font-size: 18px;
+      font-size: 20px;
       line-height: 1;
     }
     .formula-plus {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: #ffffff;
-      border: 1px solid rgba(206, 30, 38, 0.22);
       color: var(--moom-crimson);
-      font-size: 15px;
-      font-weight: 700;
+      font-size: 18px;
+      font-weight: 600;
       line-height: 1;
     }
     .full-plate > img {
@@ -889,15 +843,15 @@
       mask-position: center;
       transition: background-color 1.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    /* All 10 Colored Seal Versions at Once Directly Below Main Seal */
+    /* All 10 Colored Seal Versions at Once Directly Below Main Seal (No Top Divider) */
     .seal-gallery-row {
       width: 100%;
       max-width: 1040px;
       display: grid;
       grid-template-columns: repeat(10, minmax(0, 1fr));
       gap: clamp(8px, 1.2vw, 14px);
-      padding-top: clamp(18px, 2.2vw, 26px);
-      border-top: 1px solid rgba(17, 17, 19, 0.08);
+      padding-top: 4px;
+      border-top: none;
     }
     @media (max-width: 860px) {
       .seal-gallery-row { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
@@ -1037,7 +991,23 @@
     .visual-card.is-contain img { object-fit: contain; }
     .visual-card:hover img { transform: scale(1.03); }
 
-    /* Atmospheric Closing Quote Banner */
+    .full-plate.is-borderless {
+      border: none;
+      background: transparent;
+    }
+    .full-plate.is-insta {
+      padding: clamp(24px, 3.8vw, 52px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .full-plate.is-insta img {
+      width: 100%;
+      max-width: 680px;
+      height: auto;
+    }
+
+    /* Closing Quote Banner on Moom Blush Pink Pattern */
     .quote-banner {
       position: relative;
       overflow: hidden;
@@ -1046,47 +1016,38 @@
       align-items: center;
       padding: clamp(32px, 5vw, 68px);
       border: 2px solid var(--grid-line);
-      background: #1a1615;
-      color: #ffffff;
+      background-color: var(--moom-blush);
+      background-image:
+        linear-gradient(108deg, rgba(255, 224, 234, 0.72) 0%, rgba(255, 219, 230, 0.40) 56%, rgba(255, 224, 234, 0.66) 100%),
+        url("/assets/moom/collateral-pattern.webp");
+      background-size: cover;
+      background-position: center;
+      color: #24070e;
     }
-    .quote-banner-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 45%;
-      opacity: 0.44;
-      pointer-events: none;
-    }
-    .quote-banner-body { position: relative; z-index: 2; max-width: 42ch; }
+    .quote-banner-body { position: relative; z-index: 2; max-width: 44ch; }
     .quote-banner blockquote {
       font-family: "Instrument Serif", Georgia, serif;
       font-style: italic;
       font-size: clamp(26px, 3vw, 40px);
       line-height: 1.24;
-      color: #ffffff;
+      color: #24070e;
       margin-bottom: 14px;
     }
     .quote-banner cite {
       font-style: normal;
       font-size: 12px;
+      font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.80);
+      color: #7a2236;
     }
 
-    /* Bottom Collaboration Credit Card: Aastha x Siddharth with Moom Blush Wrap Texture */
+    /* Bottom Collaboration Credit Card: Clean Neutral Background */
     .collab-footer-card {
       position: relative;
       overflow: hidden;
-      padding: clamp(28px, 3.6vw, 44px);
-      background-color: var(--moom-blush);
-      background-image:
-        linear-gradient(108deg, rgba(255, 224, 234, 0.78) 0%, rgba(255, 219, 230, 0.44) 54%, rgba(255, 224, 234, 0.74) 100%),
-        url("/assets/moom/collateral-pattern.webp");
-      background-size: cover;
-      background-position: center;
+      padding: clamp(26px, 3.2vw, 40px);
+      background: var(--bg-paper);
       border: 2px solid var(--grid-line);
       display: flex;
       align-items: center;
@@ -1095,17 +1056,17 @@
       flex-wrap: wrap;
       margin-bottom: 24px;
     }
-    .collab-footer-card .ed-kicker { color: #9c1f35; }
+    .collab-footer-card .ed-kicker { color: var(--moom-rose); }
     .collab-footer-names {
       font-family: "Instrument Serif", Georgia, serif;
-      font-size: clamp(34px, 3.6vw, 48px);
+      font-size: clamp(32px, 3.4vw, 46px);
       font-weight: 400;
       line-height: 1.05;
-      color: #21070d;
+      color: var(--ink-pure);
       margin-top: 6px;
     }
     .collab-footer-names em { font-style: italic; color: var(--moom-crimson); }
-    .collab-footer-desc { max-width: 44ch; font-size: 14.5px; line-height: 1.55; color: #471521; font-weight: 500; }
+    .collab-footer-desc { max-width: 44ch; font-size: 14.5px; line-height: 1.58; color: var(--muted); font-weight: 400; }
 
     /* Bottom Project Navigation Strip */
     .next-strip {
@@ -1291,9 +1252,8 @@
         </p>
 
         <div class="meta-strip">
-          <span class="meta-item">Aastha × Siddharth</span>
-          <span class="meta-item">Prof. D. Udaya Kumar Studio</span>
-          <span class="meta-item">Brand Pitch &amp; Identity</span>
+          <span class="meta-item">Under - Prof. D. Udaya Kumar</span>
+          <span class="meta-item">Brand Identity</span>
           <span class="meta-item">IIT Guwahati · 2022</span>
         </div>
       </div>
@@ -1323,7 +1283,6 @@
           <div class="ideation-q">"What do we want to offer through the brand?"</div>
           <div class="idea-chips" aria-label="Product categories explored">
             <span class="idea-chip">Handmade Stationery</span>
-            <span class="idea-chip">Phone Covers</span>
             <span class="idea-chip">Custom Shoes</span>
             <span class="idea-chip">Personalised Gifting</span>
             <span class="idea-chip">Quirky T-Shirts</span>
@@ -1364,20 +1323,20 @@
           </div>
           <div class="sticky-grid">
             <div class="sticky-note">
-              <span class="sticky-num">GAP 01</span>
               <p class="sticky-text">Same standard candle shapes and lookalike aesthetics everywhere.</p>
+              <span class="sticky-author">Gap 01</span>
             </div>
             <div class="sticky-note">
-              <span class="sticky-num">GAP 02</span>
               <p class="sticky-text">Minimal design craft across form, identity, or unboxing.</p>
+              <span class="sticky-author">Gap 02</span>
             </div>
             <div class="sticky-note">
-              <span class="sticky-num">GAP 03</span>
               <p class="sticky-text">Wild price gaps for virtually the same generic jar candle.</p>
+              <span class="sticky-author">Gap 03</span>
             </div>
             <div class="sticky-note">
-              <span class="sticky-num">GAP 04</span>
               <p class="sticky-text">Rarely a memorable visual story or clear gifting USP.</p>
+              <span class="sticky-author">Gap 04</span>
             </div>
           </div>
         </div>
@@ -1526,9 +1485,9 @@
         <div class="full-plate is-padded" style="cursor: default;">
           <img src="/assets/moom/identity-monogram-mark.webp" alt="Interlocking crimson double O Moom monogram forming a negative-space flame" loading="lazy" style="cursor: zoom-in;" data-lightbox-src="/assets/moom/identity-monogram-mark.webp" data-lightbox-cap="Moom Monogram · Interlocking Double O Forming a Flame" />
           <div class="monogram-formula-pill" aria-label="Flame plus Candle">
-            <span class="formula-item"><span class="formula-emoji" aria-hidden="true">🔥</span><span>Flame</span></span>
+            <span class="formula-emoji" aria-hidden="true">🔥</span>
             <span class="formula-plus" aria-hidden="true">+</span>
-            <span class="formula-item"><span class="formula-emoji" aria-hidden="true">🕯️</span><span>Candle</span></span>
+            <span class="formula-emoji" aria-hidden="true">🕯️</span>
           </div>
         </div>
 
@@ -1641,22 +1600,16 @@
             </div>
           </div>
 
-          <div class="full-plate" style="margin-bottom: 0;" data-lightbox-src="/assets/moom/collateral-cards-9.webp" data-lightbox-cap="Moom · Nine Scent-Coded Brand Cards">
+          <div class="full-plate is-borderless" style="margin-bottom: 0;" data-lightbox-src="/assets/moom/collateral-cards-9.webp" data-lightbox-cap="Moom · Nine Scent-Coded Brand Cards">
             <img src="/assets/moom/collateral-cards-9.webp" alt="Nine pastel scent-coded Moom brand cards across blush, lavender, butter, apricot, sage, sky, and peach" loading="lazy" />
           </div>
 
-          <div class="visual-row-2">
-            <div class="visual-card" data-lightbox-src="/assets/moom/collateral-pattern.webp" data-lightbox-cap="Moom · Blush Monogram Packaging Wrap Pattern">
-              <img src="/assets/moom/collateral-pattern.webp" alt="Blush pink diagonal typography packaging wrap pattern spelling moom" loading="lazy" />
-            </div>
-            <div class="visual-card is-contain" data-lightbox-src="/assets/moom/mockup-instagram.webp" data-lightbox-cap="Moom · @themoom.co Instagram Storefront">
-              <img src="/assets/moom/mockup-instagram.webp" alt="Mobile mockup of the @themoom.co Instagram profile showcasing the circular crimson seal" loading="lazy" />
-            </div>
+          <div class="full-plate is-insta" style="margin-bottom: 0;" data-lightbox-src="/assets/moom/mockup-instagram.webp" data-lightbox-cap="Moom · @themoom.co Instagram Storefront">
+            <img src="/assets/moom/mockup-instagram.webp" alt="Mobile mockup of the @themoom.co Instagram profile showcasing the circular crimson seal" loading="lazy" />
           </div>
 
-          <!-- Atmospheric Closing Quote -->
+          <!-- Closing Quote Banner on Moom Blush Pink Pattern -->
           <div class="quote-banner">
-            <img class="quote-banner-bg" src="/assets/moom/quote-candles-bg.webp" alt="" aria-hidden="true" loading="lazy" />
             <div class="quote-banner-body">
               <blockquote>"There is a form of spirituality in the candle and a form of reconnection with oneself, and perhaps even something greater."</blockquote>
               <cite>Maxence Moutte · Home Fragrance Specialist at Givaudan</cite>
@@ -1685,11 +1638,6 @@
             <h3>Keep exploring brand identities, typefaces &amp; apps.</h3>
           </div>
           <div class="next-strip-actions">
-            <a class="figma-btn secondary" href="/play/">
-              <span class="btn-node tl"></span><span class="btn-node tr"></span>
-              <span class="btn-node bl"></span><span class="btn-node br"></span>
-              ← All Play
-            </a>
             <a class="figma-btn" href="/play/typoday/">
               <span class="btn-node tl"></span><span class="btn-node tr"></span>
               <span class="btn-node bl"></span><span class="btn-node br"></span>
