@@ -123,10 +123,9 @@
       --grid-line: rgba(17, 17, 19, 0.22);
       --figma-blue: #2f6bff;
       --figma-purple: #9747ff;
-      --accent-green: #16a34a;
-      --accent-amber: #b45309;
       --typo-mauve: #a285a1;
       --typo-peach: #ffcdb0;
+      --typo-merch: #a787a2;
       --max-w: 1480px;
       --pad-x: clamp(16px, 2.8vw, 40px);
       --space-band: clamp(44px, 5.2vw, 72px);
@@ -224,7 +223,7 @@
       .top-nav a { font-size: 11px !important; letter-spacing: 0.08em !important; }
     }
 
-    /* Figma Component Frame & Anchor Boxes */
+    /* Figma Component Frame & Buttons */
     .figma-frame {
       position: relative;
       --fx-bt: 2px;
@@ -232,8 +231,6 @@
       --fx-bb: 0px;
       --fx-bl: 2px;
     }
-
-    /* Figma Action Buttons with 4 Square Corner Handles */
     .figma-btn {
       position: relative;
       display: inline-flex;
@@ -268,7 +265,7 @@
     .figma-btn .btn-node.bl { bottom: -4.5px; left: -4.5px; }
     .figma-btn .btn-node.br { bottom: -4.5px; right: -4.5px; }
 
-    /* Winner Banner Flag at Top of Project */
+    /* Winner Banner Flag */
     .winner-flag {
       display: inline-flex;
       align-items: center;
@@ -283,15 +280,10 @@
       text-transform: uppercase;
       box-shadow: 0 4px 14px rgba(217, 119, 6, 0.12);
     }
-    .winner-flag svg {
-      width: 13px;
-      height: 13px;
-      flex-shrink: 0;
-      color: #d97706;
-    }
+    .winner-flag svg { width: 13px; height: 13px; flex-shrink: 0; color: #d97706; }
 
     /* Project Page Header */
-    .project-head { padding: clamp(36px, 4.8vw, 68px) 0 clamp(28px, 3.2vw, 44px); }
+    .project-head { padding: clamp(32px, 4.2vw, 56px) 0 clamp(24px, 3vw, 38px); }
     .head-row {
       display: flex;
       align-items: flex-end;
@@ -305,7 +297,7 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 10px 14px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .kicker {
       font-size: 11px;
@@ -316,15 +308,15 @@
     }
     .project-head h1 {
       font-family: "Instrument Serif", Georgia, serif;
-      font-size: clamp(46px, 6vw, 82px);
+      font-size: clamp(44px, 5.8vw, 78px);
       font-weight: 400;
       line-height: 0.98;
       color: var(--ink-pure);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .project-head h1 em { font-style: italic; color: var(--muted); }
     .project-lead {
-      font-size: clamp(16px, 1.4vw, 19px);
+      font-size: clamp(15.5px, 1.35vw, 18.5px);
       line-height: 1.58;
       color: var(--ink);
       max-width: 64ch;
@@ -332,7 +324,7 @@
     .meta-strip {
       display: inline-flex;
       flex-wrap: wrap;
-      margin-top: 22px;
+      margin-top: 20px;
       background: #ffffff;
       border-top: 2px solid var(--grid-line);
       border-left: 2px solid var(--grid-line);
@@ -347,16 +339,189 @@
       border-bottom: 2px solid var(--grid-line);
       white-space: nowrap;
     }
-    .head-actions {
+    .head-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+
+    /* ==========================================================================
+       1. FULL-BLEED ANIMATED SUNRISE HERO STAGE
+          The central 'O' is clipped along the exact typographic baseline (horizon)
+          so the sun slowly rises up while the dawn sky softly warms behind it.
+       ========================================================================== */
+    .sunrise-hero {
+      position: relative;
+      width: 100%;
+      min-height: clamp(380px, 72svh, 700px);
       display: flex;
-      flex-direction: row;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
+      justify-content: center;
+      overflow: hidden;
+      padding: clamp(48px, 6vw, 96px) clamp(20px, 5vw, 64px);
+      background: #7c6776;
+      border-top: 2px solid var(--grid-line);
+      border-bottom: 2px solid var(--grid-line);
+    }
+
+    /* Layer 1: Twilight-to-Dawn sky wash */
+    .sunrise-sky {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: linear-gradient(180deg, #625060 0%, #866f7d 54%, #9e838e 100%);
+      animation: skyShift 14s ease-in-out infinite;
+      will-change: filter, opacity;
+    }
+    /* Layer 2: Soft warm horizon dawn aura expanding right behind the rising sun */
+    .sunrise-aura {
+      position: absolute;
+      inset: -12%;
+      z-index: 1;
+      background:
+        radial-gradient(circle at 48.2% 52%, rgba(255, 236, 222, 0.92) 0%, rgba(246, 206, 182, 0.56) 19%, rgba(186, 146, 152, 0.24) 44%, rgba(122, 102, 114, 0) 72%);
+      animation: auraBloom 14s ease-in-out infinite;
+      will-change: transform, opacity;
+      pointer-events: none;
+    }
+    /* Layer 3: Subtle horizon ground warmth below the logo baseline */
+    .sunrise-horizon-veil {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 36%;
+      z-index: 1;
+      background: linear-gradient(180deg, rgba(110, 91, 102, 0) 0%, rgba(78, 63, 73, 0.28) 100%);
+      pointer-events: none;
+    }
+
+    /* Pixel-locked TypoDay 2021 Animated Wordmark
+       Exact ratios extracted from Figma Slide 16:9 - 2:
+       H = 255px | typ = 362px | gapL = 12px | sunO = 254px | gapR = 14px | day2021 = 420px
+       Horizon cut sits at y = 203 / 255 = 79.61% from top */
+    .sunrise-lockup {
+      position: relative;
+      z-index: 3;
+      --logo-h: clamp(58px, 12.6vw, 178px);
+      display: inline-flex;
+      align-items: flex-start;
+      height: var(--logo-h);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .sunrise-lockup .wm-typ {
+      height: var(--logo-h);
+      width: auto;
+      display: block;
+      filter: drop-shadow(0 6px 24px rgba(58, 42, 54, 0.14));
+    }
+    .sunrise-lockup .wm-day {
+      height: var(--logo-h);
+      width: auto;
+      display: block;
+      filter: drop-shadow(0 6px 24px rgba(58, 42, 54, 0.14));
+    }
+    .sunrise-o-window {
+      position: relative;
+      width: calc(var(--logo-h) * 0.9961);
+      height: calc(var(--logo-h) * 0.7961);
+      margin-left: calc(var(--logo-h) * 0.0471);
+      margin-right: calc(var(--logo-h) * 0.0549);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .sunrise-sun-disc {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 42%, #ffffff 0%, #fffaf6 72%, #ffeedf 100%);
+      box-shadow: 0 0 42px rgba(255, 240, 224, 0.75);
+      transform-origin: center center;
+      animation: sunRise 14s cubic-bezier(0.37, 0, 0.25, 1) infinite;
+      will-change: transform, opacity;
+    }
+
+    @keyframes sunRise {
+      0%   { transform: translate3d(0, 76%, 0); opacity: 0.78; }
+      18%  { transform: translate3d(0, 44%, 0); opacity: 0.92; }
+      46%  { transform: translate3d(0, 0%, 0);  opacity: 1; }
+      72%  { transform: translate3d(0, 0%, 0);  opacity: 1; }
+      92%  { transform: translate3d(0, 68%, 0); opacity: 0.82; }
+      100% { transform: translate3d(0, 76%, 0); opacity: 0.78; }
+    }
+    @keyframes skyShift {
+      0%   { filter: brightness(0.76) saturate(0.95) hue-rotate(-8deg); }
+      25%  { filter: brightness(0.92) saturate(1.04) hue-rotate(-2deg); }
+      48%  { filter: brightness(1.08) saturate(1.08) hue-rotate(4deg); }
+      72%  { filter: brightness(1.08) saturate(1.08) hue-rotate(4deg); }
+      92%  { filter: brightness(0.80) saturate(0.96) hue-rotate(-6deg); }
+      100% { filter: brightness(0.76) saturate(0.95) hue-rotate(-8deg); }
+    }
+    @keyframes auraBloom {
+      0%   { opacity: 0.24; transform: scale(0.78) translateY(8%); }
+      22%  { opacity: 0.58; transform: scale(0.92) translateY(3%); }
+      48%  { opacity: 1;    transform: scale(1.06) translateY(0%); }
+      72%  { opacity: 1;    transform: scale(1.06) translateY(0%); }
+      92%  { opacity: 0.30; transform: scale(0.82) translateY(7%); }
+      100% { opacity: 0.24; transform: scale(0.78) translateY(8%); }
+    }
+
+    .sunrise-hero.is-paused .sunrise-sky,
+    .sunrise-hero.is-paused .sunrise-aura,
+    .sunrise-hero.is-paused .sunrise-sun-disc {
+      animation-play-state: paused;
+    }
+
+    .sunrise-controls {
+      position: absolute;
+      left: var(--pad-x);
+      right: var(--pad-x);
+      bottom: clamp(16px, 2.2vw, 26px);
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      pointer-events: none;
+    }
+    .sunrise-note {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.80);
+    }
+    .stage-toggle-btn {
+      pointer-events: auto;
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: rgba(17, 17, 19, 0.28);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(255, 255, 255, 0.36);
+      color: #ffffff;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .stage-toggle-btn:hover {
+      background: rgba(17, 17, 19, 0.48);
+      border-color: rgba(255, 255, 255, 0.72);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sunrise-sky, .sunrise-aura, .sunrise-sun-disc { animation: none !important; }
+      .sunrise-sun-disc { transform: translate3d(0, 0%, 0); opacity: 1; }
+      .sunrise-aura { opacity: 1; }
     }
 
     /* Sections */
-    .section { padding: clamp(28px, 3.6vw, 48px) 0; }
+    .section { padding: clamp(36px, 4.6vw, 64px) 0; }
     .sec-kicker {
       font-size: 11px;
       font-weight: 600;
@@ -375,39 +540,14 @@
     }
     .sec-sub {
       font-size: 16px;
-      line-height: 1.6;
+      line-height: 1.62;
       color: var(--muted);
       max-width: 66ch;
-      margin-bottom: 26px;
+      margin-bottom: 28px;
     }
+    .sec-sub strong { color: var(--ink-pure); font-weight: 500; }
 
-    /* Hero Winning Logo Showcase */
-    .hero-cover-media {
-      position: relative;
-      width: 100%;
-      overflow: visible;
-      background: #8b7b78;
-      cursor: zoom-in;
-      --fx-bt: 0px;
-      --fx-br: 0px;
-      --fx-bb: 0px;
-      --fx-bl: 0px;
-    }
-    .hero-cover-clip {
-      width: 100%;
-      overflow: hidden;
-    }
-    .hero-cover-media img {
-      width: 100%;
-      height: auto;
-      display: block;
-      transition: transform 0.55s var(--ease);
-    }
-    .hero-cover-media:hover img {
-      transform: scale(1.015);
-    }
-
-    /* Editorial Brief & Highlights Grid */
+    /* Context & Brief Grid */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -455,141 +595,227 @@
       color: var(--ink-pure);
       margin-bottom: 10px;
     }
-    .brief-cell p {
-      font-size: 14.5px;
-      line-height: 1.65;
-      color: var(--muted);
-    }
+    .brief-cell p { font-size: 14.5px; line-height: 1.65; color: var(--muted); }
     .brief-cell p strong { color: var(--ink-pure); font-weight: 500; }
 
-    /* Process Slides & Plates */
-    .plate-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-    .plate-grid-2 {
+    /* ==========================================================================
+       2. PURE EXTRACTED VISUAL MOTIF GRIDS (Hope & 2021 Context)
+          Zero slide screenshots, crisp extracted icons in native responsive grids
+       ========================================================================== */
+    .motif-grid-5 {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-    }
-    .plate-grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       border-top: 2px solid var(--grid-line);
       border-left: 2px solid var(--grid-line);
-      background: var(--bg-paper);
-    }
-    @media (max-width: 980px) {
-      .plate-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 860px) {
-      .plate-grid-2 { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 560px) {
-      .plate-grid-4 { grid-template-columns: 1fr; }
-    }
-
-    .media-plate {
-      position: relative;
-      border: 2px solid var(--grid-line);
       background: #ffffff;
-      overflow: hidden;
+    }
+    @media (max-width: 960px) { .motif-grid-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .motif-grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    .motif-grid-6 {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      border-top: 2px solid var(--grid-line);
+      border-left: 2px solid var(--grid-line);
+      background: #ffffff;
+    }
+    @media (max-width: 960px) { .motif-grid-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .motif-grid-6 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    .motif-cell {
+      position: relative;
       display: flex;
       flex-direction: column;
-      transition: border-color 0.2s ease, transform 0.25s var(--ease);
-    }
-    .media-plate.is-zoomable { cursor: zoom-in; }
-    .media-plate:hover { border-color: var(--figma-blue); }
-    .media-plate-body {
-      flex: 1 1 auto;
-      background: #ffffff;
-      display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
-    }
-    .media-plate-body img {
-      width: 100%;
-      height: auto;
-      display: block;
-      transition: transform 0.45s var(--ease);
-    }
-    .media-plate.is-zoomable:hover .media-plate-body img {
-      transform: scale(1.015);
-    }
-    .media-plate-cap {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
       gap: 12px;
-      padding: 12px 16px;
-      border-top: 2px solid var(--grid-line);
-      background: var(--bg-paper);
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    .media-plate-cap strong { color: var(--ink-pure); font-weight: 600; }
-    .cap-slide-num {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
-      font-size: 10px;
-      color: var(--dim);
-      white-space: nowrap;
-    }
-
-    /* Square Identity Tiles inside Figma Frame */
-    .poster-tile {
-      position: relative;
+      padding: clamp(20px, 2.4vw, 32px) 16px clamp(16px, 2vw, 22px);
       border-right: 2px solid var(--grid-line);
       border-bottom: 2px solid var(--grid-line);
       background: #ffffff;
-      display: flex;
-      flex-direction: column;
-      cursor: zoom-in;
-      transition: box-shadow 0.2s ease;
+      transition: background 0.2s ease, box-shadow 0.2s ease;
     }
-    .poster-tile:hover {
+    .motif-cell:hover {
+      background: #fcfbfa;
       box-shadow: inset 0 0 0 2px var(--figma-blue);
       z-index: 4;
     }
-    .poster-tile-img {
-      aspect-ratio: 1 / 1;
-      width: 100%;
-      overflow: hidden;
-      background: #ffffff;
-    }
-    .poster-tile-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    .motif-cell img {
+      width: clamp(72px, 7.6vw, 108px);
+      height: clamp(72px, 7.6vw, 108px);
+      object-fit: contain;
       display: block;
-      transition: transform 0.45s var(--ease);
+      transition: transform 0.35s var(--ease);
     }
-    .poster-tile:hover .poster-tile-img img { transform: scale(1.03); }
-    .poster-tile-cap {
-      padding: 10px 14px;
-      border-top: 2px solid var(--grid-line);
-      background: var(--bg-paper);
+    .motif-cell:hover img { transform: scale(1.08); }
+    .motif-label {
       font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ink-pure);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .poster-tile-cap span {
       font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: center;
+    }
+    .motif-subhead {
+      margin-top: 28px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .motif-subhead h3 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(24px, 2.4vw, 32px);
+      font-weight: 400;
+      color: var(--ink-pure);
+    }
+    .motif-subhead span {
+      font-size: 13px;
       color: var(--muted);
     }
 
-    /* Color Palette + Typography System Grid */
+    /* ==========================================================================
+       3. UNIFIED SLOW-MOTION DYNAMIC IDENTITY MORPHER
+          Rock-steady 'typ' and 'day 2021' flanking a slowly morphing central 'O'
+       ========================================================================== */
+    .morph-shell {
+      border-top: 2px solid var(--grid-line);
+      border-left: 2px solid var(--grid-line);
+      border-right: 2px solid var(--grid-line);
+      border-bottom: 2px solid var(--grid-line);
+      background: #ffffff;
+      --fx-bt: 2px;
+      --fx-br: 2px;
+      --fx-bb: 2px;
+      --fx-bl: 2px;
+    }
+    .morph-stage {
+      position: relative;
+      min-height: clamp(240px, 34vw, 420px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(44px, 6vw, 84px) clamp(16px, 4vw, 48px);
+      background: radial-gradient(circle at 50% 48%, rgba(255, 205, 176, 0.14) 0%, rgba(255, 255, 255, 0) 58%), #ffffff;
+    }
+    .morph-lockup {
+      --ml-h: clamp(48px, 10.4vw, 152px);
+      display: inline-flex;
+      align-items: flex-start;
+      height: var(--ml-h);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .morph-lockup .wm-typ,
+    .morph-lockup .wm-day {
+      height: var(--ml-h);
+      width: auto;
+      display: block;
+    }
+    .morph-o-slot {
+      position: relative;
+      width: calc(var(--ml-h) * 1.00);
+      height: calc(var(--ml-h) * 0.84);
+      margin-left: calc(var(--ml-h) * 0.045);
+      margin-right: calc(var(--ml-h) * 0.052);
+      flex-shrink: 0;
+    }
+    .morph-motif {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      opacity: 0;
+      transform: scale(0.84);
+      filter: blur(4px);
+      transition:
+        opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1.25s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 1.05s ease;
+      pointer-events: none;
+    }
+    .morph-motif.is-active {
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0px);
+    }
+
+    .morph-caption-row {
+      margin-top: clamp(22px, 3vw, 34px);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .morph-caption-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--typo-mauve);
+    }
+    .morph-caption-row strong { color: var(--ink-pure); font-weight: 600; }
+
+    .morph-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px 18px;
+      border-top: 2px solid var(--grid-line);
+      background: var(--bg-paper);
+    }
+    .morph-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .morph-chip {
+      appearance: none;
+      padding: 6px 11px;
+      background: #ffffff;
+      border: 1.5px solid var(--grid-line);
+      font-family: "Inter", sans-serif;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .morph-chip:hover { border-color: var(--figma-blue); color: var(--figma-blue); }
+    .morph-chip.is-active {
+      background: var(--typo-mauve);
+      border-color: var(--typo-mauve);
+      color: #ffffff;
+    }
+    .morph-play-btn {
+      appearance: none;
+      padding: 6px 12px;
+      background: var(--ink-pure);
+      border: 1.5px solid var(--ink-pure);
+      color: #ffffff;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .morph-play-btn:hover { background: var(--figma-blue); border-color: var(--figma-blue); }
+
+    /* Color Palette & Typography Foundations */
     .system-grid {
+      margin-top: 24px;
       display: grid;
       grid-template-columns: 1.25fr 1fr;
       border-top: 2px solid var(--grid-line);
@@ -643,63 +869,92 @@
       transition: border-color 0.18s ease, transform 0.18s ease;
     }
     .swatch-btn:hover { border-color: var(--figma-blue); transform: translateY(-2px); }
-    .swatch-chip {
-      height: 76px;
-      width: 100%;
-      border-bottom: 1.5px solid var(--rule);
-    }
-    .swatch-meta {
-      padding: 10px 10px 11px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .swatch-name {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--ink-pure);
-    }
-    .swatch-hex {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
-      font-size: 10.5px;
-      color: var(--muted);
-    }
-    .type-spec-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .type-spec-row {
-      padding: 14px 16px;
-      border: 2px solid var(--rule);
-      background: #ffffff;
-    }
-    .type-spec-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 6px;
-    }
-    .type-spec-name {
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--ink-pure);
-      letter-spacing: -0.01em;
-    }
+    .swatch-chip { height: 76px; width: 100%; border-bottom: 1.5px solid var(--rule); }
+    .swatch-meta { padding: 10px 10px 11px; display: flex; flex-direction: column; gap: 2px; }
+    .swatch-name { font-size: 11.5px; font-weight: 600; color: var(--ink-pure); }
+    .swatch-hex { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 10.5px; color: var(--muted); }
+    .type-spec-list { display: flex; flex-direction: column; gap: 14px; }
+    .type-spec-row { padding: 14px 16px; border: 2px solid var(--rule); background: #ffffff; }
+    .type-spec-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+    .type-spec-name { font-size: 16px; font-weight: 600; color: var(--ink-pure); }
     .type-spec-role {
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      padding: 2px 7px;
-      border: 1.5px solid var(--grid-line);
+      font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--muted); padding: 2px 7px; border: 1.5px solid var(--grid-line);
     }
-    .type-spec-sample {
-      font-size: 13px;
-      line-height: 1.5;
-      color: var(--muted);
+    .type-spec-sample { font-size: 13px; line-height: 1.5; color: var(--muted); }
+
+    /* ==========================================================================
+       4. EDGE-TO-EDGE INDIVIDUAL POSTER MOSAIC (13 Extracted Posters, NO Captions)
+          Poster 1 spans 2x2 + 12 square tiles = 16 grid cells (4x4 desktop, 2-col mobile)
+       ========================================================================== */
+    .poster-band {
+      width: 100%;
+      padding: 0;
+      margin-top: 8px;
+      border-top: 2px solid var(--grid-line);
+      border-bottom: 2px solid var(--grid-line);
+      background: #141416;
+    }
+    .poster-mosaic {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 3px;
+      width: 100%;
+      background: #141416;
+    }
+    .poster-cell {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: #1c1c20;
+      cursor: zoom-in;
+    }
+    .poster-cell.is-hero {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+    .poster-cell img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.55s var(--ease);
+    }
+    .poster-cell:hover img {
+      transform: scale(1.045);
+    }
+    @media (max-width: 768px) {
+      .poster-mosaic {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 3px;
+      }
+      .poster-cell.is-hero {
+        grid-column: span 2;
+        grid-row: span 1;
+        aspect-ratio: 1 / 1;
+      }
+    }
+
+    /* ==========================================================================
+       5. FULL-BLEED PHYSICAL TOUCHPOINTS BAND (Clean Badges & Tote, Zero Slide Text)
+       ========================================================================== */
+    .merch-band {
+      width: 100%;
+      background: var(--typo-merch);
+      border-top: 2px solid var(--grid-line);
+      border-bottom: 2px solid var(--grid-line);
+      padding: clamp(28px, 4vw, 56px) 0;
+      cursor: zoom-in;
+    }
+    .merch-band-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding-inline: var(--pad-x);
+    }
+    .merch-band img {
+      width: 100%;
+      height: auto;
+      display: block;
     }
 
     /* Bottom Project Navigation Strip */
@@ -710,10 +965,7 @@
       gap: 20px;
       flex-wrap: wrap;
       padding: 26px 28px;
-      border-top: 2px solid var(--grid-line);
-      border-left: 2px solid var(--grid-line);
-      border-right: 2px solid var(--grid-line);
-      border-bottom: 2px solid var(--grid-line);
+      border: 2px solid var(--grid-line);
       background: var(--bg-paper);
     }
     .next-strip-copy h3 {
@@ -731,12 +983,7 @@
       text-transform: uppercase;
       color: var(--muted);
     }
-    .next-strip-actions {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
+    .next-strip-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
 
     /* Lightbox Modal */
     .lightbox-backdrop {
@@ -757,12 +1004,12 @@
     .lightbox-backdrop.is-open { opacity: 1; pointer-events: auto; }
     .lightbox-box {
       position: relative;
-      max-width: min(1280px, 94vw);
+      max-width: min(1100px, 94vw);
       max-height: 90vh;
       display: flex;
       flex-direction: column;
-      background: #ffffff;
-      border: 2px solid rgba(255, 255, 255, 0.28);
+      background: #141416;
+      border: 2px solid rgba(255, 255, 255, 0.26);
       overflow: hidden;
       transform: scale(0.97);
       transition: transform 0.24s var(--ease);
@@ -775,7 +1022,6 @@
       height: auto;
       object-fit: contain;
       display: block;
-      background: #ffffff;
     }
     .lightbox-bar {
       display: flex;
@@ -783,26 +1029,21 @@
       justify-content: space-between;
       gap: 14px;
       padding: 12px 18px;
-      border-top: 2px solid var(--grid-line);
-      background: var(--bg);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      background: #111113;
       font-size: 11px;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--ink-pure);
+      color: #f4f4f6;
     }
-    .lightbox-controls {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
+    .lightbox-controls { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .lightbox-nav,
     .lightbox-close {
       appearance: none;
-      background: var(--ink-pure);
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      background: transparent;
       color: #ffffff;
-      border: none;
       padding: 6px 11px;
       font-size: 10.5px;
       font-weight: 600;
@@ -810,18 +1051,13 @@
       text-transform: uppercase;
       cursor: pointer;
     }
-    .lightbox-nav {
-      background: #ffffff;
-      color: var(--ink-pure);
-      border: 1.5px solid var(--grid-line);
-    }
-    .lightbox-nav:hover { border-color: var(--figma-blue); color: var(--figma-blue); }
-    .lightbox-close:hover { background: var(--figma-blue); }
+    .lightbox-close { background: var(--figma-blue); border-color: var(--figma-blue); }
+    .lightbox-nav:hover { border-color: #ffffff; }
 
     /* Shared Footer matching Homepage (with wavy top boundary) */
     footer {
       position: relative;
-      margin-top: clamp(64px, 7.5vw, 112px);
+      margin-top: clamp(56px, 6.5vw, 96px);
       background: var(--bg-deep);
       border-top: none !important;
       padding: var(--space-band) 0 40px;
@@ -868,10 +1104,13 @@
     @media (max-width: 680px) {
       .meta-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
       .meta-item { padding: 8px 10px; text-align: center; white-space: normal; }
+      .sunrise-hero { min-height: 310px; }
+      .sunrise-note { font-size: 9.5px; }
     }
     @media (max-width: 640px) {
-      .project-head { padding: 44px 0 30px; }
-      .project-head h1 { font-size: clamp(42px, 11.8vw, 58px); line-height: 0.98; margin-bottom: 18px; }
+      .project-head { padding: 40px 0 28px; }
+      .project-head h1 { font-size: clamp(40px, 11.2vw, 56px); line-height: 0.98; margin-bottom: 16px; }
+      .morph-stage { min-height: 220px; }
     }
     @media (max-width: 520px) {
       .head-actions, .next-strip-actions { width: 100%; }
@@ -893,7 +1132,7 @@
     </div>
   </div>
 
-  <!-- 1. HERO HEADER WITH TOP WINNER FLAG -->
+  <!-- 1. EDITORIAL HEADER WITH TOP WINNER FLAG -->
   <header class="project-head">
     <div class="wrap">
       <div class="head-row">
@@ -915,7 +1154,7 @@
 
           <h1>TypoDay 2021: <em>Hope &amp; Typography</em></h1>
           <p class="project-lead">
-            The winning logo and dynamic identity system pitched for the 14th International Typography Day at IDC School of Design, IIT Bombay. Built around a simple visual anchor: turning the central 'o' in <strong>typoday</strong> into a rising sun and a fluid frame for hope.
+            The winning logo and living identity system pitched for the 14th International Typography Day at IDC School of Design, IIT Bombay. Built around a single typographic horizon: the central 'o' in <strong>typoday</strong> rises like the morning sun.
           </p>
 
           <div class="meta-strip">
@@ -927,10 +1166,10 @@
         </div>
 
         <div class="head-actions">
-          <a class="figma-btn" href="#process">
+          <a class="figma-btn" href="#dynamic-system">
             <span class="btn-node tl"></span><span class="btn-node tr"></span>
             <span class="btn-node bl"></span><span class="btn-node br"></span>
-            Explore Process ↓
+            See Dynamic Logo ↓
           </a>
           <a class="figma-btn secondary" href="/play/">
             <span class="btn-node tl"></span><span class="btn-node tr"></span>
@@ -943,29 +1182,36 @@
   </header>
 
   <main>
-    <!-- 2. WINNING LOGO HERO COVER -->
-    <section class="section" style="padding-top: 0;">
-      <div class="wrap">
-        <div class="hero-cover-media figma-frame" data-lightbox-src="/assets/typoday/slide-02-final-logo-clean.webp" data-lightbox-cap="Winning Final Logo · TypoDay 2021 (IDC, IIT Bombay)">
-          <span class="figma-node tl"></span><span class="figma-node tr"></span>
-          <span class="figma-node bl"></span><span class="figma-node br"></span>
-          <div class="hero-cover-clip">
-            <img src="/assets/typoday/slide-02-final-logo-clean.webp" alt="TypoDay 2021 winning logo featuring a glowing rising sun as the central letter O" width="1920" height="1080" />
-          </div>
+    <!-- 2. FULL-BLEED ANIMATED SUNRISE LOGO DEMONSTRATION -->
+    <section class="sunrise-hero" id="sunriseHero" aria-label="Animated TypoDay 2021 winning logo with rising sun">
+      <div class="sunrise-sky" aria-hidden="true"></div>
+      <div class="sunrise-aura" aria-hidden="true"></div>
+      <div class="sunrise-horizon-veil" aria-hidden="true"></div>
+
+      <div class="sunrise-lockup" role="img" aria-label="TypoDay 2021 logo with the central letter O slowly rising like the sun above the baseline horizon">
+        <img class="wm-typ" src="/assets/typoday/extracted/typ-white.png" alt="" draggable="false" />
+        <div class="sunrise-o-window" aria-hidden="true">
+          <div class="sunrise-sun-disc"></div>
         </div>
+        <img class="wm-day" src="/assets/typoday/extracted/day2021-white.png" alt="" draggable="false" />
+      </div>
+
+      <div class="sunrise-controls">
+        <span class="sunrise-note">Final Identity · Baseline acts as the horizon</span>
+        <button class="stage-toggle-btn" id="sunriseToggle" type="button" aria-pressed="false">Pause Sunrise</button>
       </div>
     </section>
 
-    <!-- 3. CONTEXT, BRIEF & PITCH SNAPSHOT -->
+    <!-- 3. CONTEXT & BRIEF -->
     <section class="section">
       <div class="wrap">
-        <div class="sec-kicker">01 · Context &amp; Brief</div>
+        <div class="sec-kicker">01 · The Pitch</div>
         <h2 class="sec-title">Designing a symbol of hope during 2021.</h2>
         <p class="sec-sub">
           Pitched during my Master of Design at IIT Guwahati for the annual Typography Day Logo Design Competition hosted by IDC School of Design, IIT Bombay.
         </p>
 
-        <div class="figma-frame" style="margin-bottom: 24px;">
+        <div class="figma-frame">
           <span class="figma-node tl"></span><span class="figma-node tr"></span>
           <span class="figma-node bl"></span><span class="figma-node br"></span>
 
@@ -980,7 +1226,7 @@
             </div>
             <div class="stat-cell">
               <div class="stat-num">1 'o' Frame</div>
-              <p class="stat-copy">A single flexible aperture at the center of the wordmark unlocks posters, photography, and conference merch.</p>
+              <p class="stat-copy">A single flexible aperture at the center of the wordmark drives posters, photography, and conference merch.</p>
             </div>
           </div>
 
@@ -988,7 +1234,7 @@
             <div class="brief-cell">
               <h3>About TypoDay</h3>
               <p>
-                Typography Day brings together <strong>type designers, educators, researchers, industry leaders, and students</strong> from across the world for workshops on typography and calligraphy, keynote talks, and an international poster exhibition.
+                Typography Day brings together <strong>type designers, educators, researchers, industry professionals, and students</strong> from across the world for workshops on typography and calligraphy, keynote talks, and an international poster exhibition.
               </p>
             </div>
             <div class="brief-cell">
@@ -999,131 +1245,107 @@
             </div>
           </div>
         </div>
-
-        <div class="plate-grid-2">
-          <figure class="media-plate is-zoomable" data-lightbox-src="/assets/typoday/slide-01-intro.png" data-lightbox-cap="Slide 01 · TypoDay 2021 Logo Design Competition Pitch Deck Cover">
-            <div class="media-plate-body">
-              <img src="/assets/typoday/slide-01-intro.png" alt="TypoDay 2021 Logo Design Competition presentation title slide by Siddharth Kumar, IIT Guwahati" loading="lazy" decoding="async" />
-            </div>
-            <figcaption class="media-plate-cap">
-              <span><strong>Pitch Cover</strong> · Competition Submission</span>
-              <span class="cap-slide-num">SLIDE 01</span>
-            </figcaption>
-          </figure>
-
-          <figure class="media-plate is-zoomable" data-lightbox-src="/assets/typoday/slide-02-final-logo-labeled.png" data-lightbox-cap="Slide 02 · Final Winning Wordmark Lockup on Light Canvas">
-            <div class="media-plate-body">
-              <img src="/assets/typoday/slide-02-final-logo-labeled.png" alt="Final winning TypoDay 2021 logo lockup in dusty mauve and dawn peach" loading="lazy" decoding="async" />
-            </div>
-            <figcaption class="media-plate-cap">
-              <span><strong>Final Logo</strong> · Primary Light Lockup</span>
-              <span class="cap-slide-num">SLIDE 02</span>
-            </figcaption>
-          </figure>
-        </div>
       </div>
     </section>
 
-    <!-- 4. VISUAL EXPLORATION: SYMBOLS OF HOPE -->
+    <!-- 4. VISUAL VOCABULARY: SYMBOLS OF HOPE & 2021 CONTEXT -->
     <section class="section" id="process">
       <div class="wrap">
-        <div class="sec-kicker">02 · Concept Exploration</div>
-        <h2 class="sec-title">Distilling hope into universal visual metaphors.</h2>
+        <div class="sec-kicker">02 · Visual Vocabulary</div>
+        <h2 class="sec-title">What represents hope, and what everyone connects with.</h2>
         <p class="sec-sub">
-          Before touching letterforms, I mapped everyday symbols that evoke comfort, solidarity, and optimism across cultures, then narrowed the vocabulary down to two timeless forms everyone immediately connects with: sunrise and flowers.
+          I began by mapping universal symbols of optimism, solidarity, and warmth. Across cultures, two motifs stood out as instantly recognizable signs of renewal: <strong>sunrise and flowers</strong>.
         </p>
 
-        <div class="plate-stack">
-          <figure class="media-plate is-zoomable" data-lightbox-src="/assets/typoday/slide-03-hope.png" data-lightbox-cap="Slide 03 · Visual Research: Things Representing Hope">
-            <div class="media-plate-body">
-              <img src="/assets/typoday/slide-03-hope.png" alt="Illustrated grid of motifs representing hope: flowers, community hands, warm embrace, sun, heart, yin-yang, and smile" loading="lazy" decoding="async" />
-            </div>
-            <figcaption class="media-plate-cap">
-              <span><strong>Things Representing Hope</strong> · Cultural &amp; Emotional Motifs</span>
-              <span class="cap-slide-num">SLIDE 03</span>
-            </figcaption>
-          </figure>
+        <div class="motif-grid-5 figma-frame">
+          <span class="figma-node tl"></span><span class="figma-node tr"></span>
+          <span class="figma-node bl"></span><span class="figma-node br"></span>
 
-          <figure class="media-plate is-zoomable" data-lightbox-src="/assets/typoday/slide-04-sunrise-flowers.png" data-lightbox-cap="Slide 04 · Focusing on Sunrise and Flowers as Universal Symbols">
-            <div class="media-plate-body">
-              <img src="/assets/typoday/slide-04-sunrise-flowers.png" alt="Progression of rising sun phases and blooming flowers representing universal hope" loading="lazy" decoding="async" />
-            </div>
-            <figcaption class="media-plate-cap">
-              <span><strong>Sunrise &amp; Flowers</strong> · Universal Symbols of Renewal</span>
-              <span class="cap-slide-num">SLIDE 04</span>
-            </figcaption>
-          </figure>
+          <div class="motif-cell"><img src="/assets/typoday/extracted/hope-01-blossom.png" alt="Peach blossom icon" loading="lazy" /><span class="motif-label">Blossom</span></div>
+          <div class="motif-cell"><img src="/assets/typoday/extracted/hope-02-bloom.png" alt="Mauve flower icon" loading="lazy" /><span class="motif-label">Bloom</span></div>
+          <div class="motif-cell"><img src="/assets/typoday/extracted/hope-03-petal.png" alt="Six-petal flower icon" loading="lazy" /><span class="motif-label">Petal</span></div>
+          <div class="motif-cell"><img src="/assets/typoday/extracted/hope-04-sunflower.png" alt="Radial sunflower icon" loading="lazy" /><span class="motif-label">Sunflower</span></div>
+          <div class="motif-cell"><img src="/assets/typoday/extracted/hope-05-solidarity.png" alt="Circle of hands solidarity icon" loading="lazy" /><span class="motif-label">Solidarity</span></div>
+          <div class="motif-cell"><img src="/assets/typoday/extracted/hope-06-embrace.png" alt="Warm embrace illustration" loading="lazy" /><span class="motif-label">Embrace</span></div>
+          <div class="motif-cell"><img src="/assets/typoday/extracted/hope-07-radiant-sun.png" alt="Radiant sun icon" loading="lazy" /><span class="motif-label">Sunrise</span></div>
+          <div class="motif-cell"><img src="/assets/typoday/extracted/hope-08-heart.png" alt="Mauve heart icon" loading="lazy" /><span class="motif-label">Love</span></div>
+          <div class="motif-cell"><img src="/assets/typoday/extracted/hope-09-yinyang.png" alt="Yin-Yang balance icon" loading="lazy" /><span class="motif-label">Balance</span></div>
+          <div class="motif-cell"><img src="/assets/typoday/extracted/hope-10-smile.png" alt="Smile icon" loading="lazy" /><span class="motif-label">Smile</span></div>
+        </div>
+
+        <div class="motif-subhead">
+          <h3>Grounded in the reality of 2021</h3>
+          <span>Pandemic motifs that can also live inside the exact same circular 'o' frame</span>
+        </div>
+
+        <div class="motif-grid-6">
+          <div class="motif-cell"><img src="/assets/typoday/extracted/ctx-01-virus.png" alt="Virus icon" loading="lazy" /><span class="motif-label">Virus</span></div>
+          <div class="motif-cell"><img src="/assets/typoday/extracted/ctx-02-mask.png" alt="Protective mask icon" loading="lazy" /><span class="motif-label">Mask</span></div>
+          <div class="motif-cell"><img src="/assets/typoday/extracted/ctx-03-thermometer.png" alt="Thermometer icon" loading="lazy" /><span class="motif-label">Check</span></div>
+          <div class="motif-cell"><img src="/assets/typoday/extracted/ctx-04-stethoscope.png" alt="Stethoscope icon" loading="lazy" /><span class="motif-label">Care</span></div>
+          <div class="motif-cell"><img src="/assets/typoday/extracted/ctx-05-vaccine.png" alt="Vaccine syringe icon" loading="lazy" /><span class="motif-label">Vaccine</span></div>
+          <div class="motif-cell"><img src="/assets/typoday/extracted/ctx-06-medicine.png" alt="Medicine vials icon" loading="lazy" /><span class="motif-label">Recovery</span></div>
         </div>
       </div>
     </section>
 
-    <!-- 5. THE CENTRAL 'O' MECHANIC & PANDEMIC CONTEXT -->
-    <section class="section">
+    <!-- 5. LIVING DYNAMIC IDENTITY SYSTEM (SINGLE MORPHING WORDMARK) -->
+    <section class="section" id="dynamic-system">
       <div class="wrap">
-        <div class="sec-kicker">03 · Wordmark Architecture</div>
-        <h2 class="sec-title">Using the central 'o' as a living graphic frame.</h2>
+        <div class="sec-kicker">03 · Fluid Identity System</div>
+        <h2 class="sec-title">One constant wordmark, an endless central 'o'.</h2>
         <p class="sec-sub">
-          In the word <strong>typoday</strong>, the letter <strong>'o'</strong> falls right in the center. That symmetry creates a natural circular aperture capable of holding rising suns, blossoms, and even contemporary symbols of the 2021 pandemic without breaking wordmark legibility.
+          In the word <strong>typoday</strong>, the letter <strong>'o'</strong> falls right in the center. Keeping <strong>typ</strong> and <strong>day 2021</strong> completely steady allows the center to morph effortlessly across sunrise phases, blossoms, solidarity, and pandemic resilience.
         </p>
 
-        <div class="plate-stack">
-          <figure class="media-plate is-zoomable" data-lightbox-src="/assets/typoday/slide-05-logo-options.png" data-lightbox-cap="Slide 05 · Nine Logo Variations Testing Sunrise Phases and Flowers">
-            <div class="media-plate-body">
-              <img src="/assets/typoday/slide-05-logo-options.png" alt="Nine TypoDay 2021 logo explorations substituting the central O with blossoms and progressive sunrise stages" loading="lazy" decoding="async" />
+        <div class="morph-shell figma-frame" id="morphShell">
+          <span class="figma-node tl"></span><span class="figma-node tr"></span>
+          <span class="figma-node bl"></span><span class="figma-node br"></span>
+
+          <div class="morph-stage">
+            <div class="morph-lockup" aria-live="polite">
+              <img class="wm-typ" src="/assets/typoday/extracted/typ-mauve.png" alt="typ" draggable="false" />
+              <div class="morph-o-slot" id="morphSlot">
+                <img class="morph-motif is-active" data-name="Rising Sun · Primary Logo" src="/assets/typoday/extracted/motif-rising-sun.png" alt="Rising Sun" />
+                <img class="morph-motif" data-name="Dawn Horizon · Early Sunrise" src="/assets/typoday/extracted/motif-dawn-sliver.png" alt="Dawn Horizon" />
+                <img class="morph-motif" data-name="Peach Blossom · Renewal" src="/assets/typoday/extracted/hope-01-blossom.png" alt="Peach Blossom" />
+                <img class="morph-motif" data-name="Mauve Bloom · Growth" src="/assets/typoday/extracted/hope-02-bloom.png" alt="Mauve Bloom" />
+                <img class="morph-motif" data-name="Warm Embrace · Togetherness" src="/assets/typoday/extracted/hope-06-embrace.png" alt="Warm Embrace" />
+                <img class="morph-motif" data-name="Solidarity · Community Hands" src="/assets/typoday/extracted/hope-05-solidarity.png" alt="Solidarity Hands" />
+                <img class="morph-motif" data-name="Dawn Heart · Empathy" src="/assets/typoday/extracted/motif-peach-heart.png" alt="Dawn Heart" />
+                <img class="morph-motif" data-name="Balance · Harmony" src="/assets/typoday/extracted/hope-09-yinyang.png" alt="Balance" />
+                <img class="morph-motif" data-name="Smile · Optimism" src="/assets/typoday/extracted/hope-10-smile.png" alt="Smile" />
+                <img class="morph-motif" data-name="Protective Mask · 2021 Context" src="/assets/typoday/extracted/motif-mask.png" alt="Protective Mask" />
+                <img class="morph-motif" data-name="Virus Cell · Pandemic Moment" src="/assets/typoday/extracted/motif-virus.png" alt="Virus Cell" />
+              </div>
+              <img class="wm-day" src="/assets/typoday/extracted/day2021-mauve.png" alt="day 2021" draggable="false" />
             </div>
-            <figcaption class="media-plate-cap">
-              <span><strong>Wordmark Explorations</strong> · 9 Sunrise &amp; Floral Options</span>
-              <span class="cap-slide-num">SLIDE 05</span>
-            </figcaption>
-          </figure>
 
-          <div class="plate-grid-2">
-            <figure class="media-plate is-zoomable" data-lightbox-src="/assets/typoday/slide-06-current-situation.png" data-lightbox-cap="Slide 06 · Visualising the 2021 Pandemic Reality">
-              <div class="media-plate-body">
-                <img src="/assets/typoday/slide-06-current-situation.png" alt="Minimal icon set illustrating the 2021 context: virus, face mask, thermometer, stethoscope, vaccine syringe, and medicine" loading="lazy" decoding="async" />
-              </div>
-              <figcaption class="media-plate-cap">
-                <span><strong>Current Situation</strong> · 2021 Contextual Motifs</span>
-                <span class="cap-slide-num">SLIDE 06</span>
-              </figcaption>
-            </figure>
+            <div class="morph-caption-row">
+              <span class="morph-caption-dot" aria-hidden="true"></span>
+              <strong id="morphActiveLabel">Rising Sun · Primary Logo</strong>
+            </div>
+          </div>
 
-            <figure class="media-plate is-zoomable" data-lightbox-src="/assets/typoday/slide-07-o-as-frame.png" data-lightbox-cap="Slide 07 · Testing the Central 'o' Frame with Contemporary Icons">
-              <div class="media-plate-body">
-                <img src="/assets/typoday/slide-07-o-as-frame.png" alt="TypoDay 2021 wordmark framing circular virus and protective mask icons inside the letter O" loading="lazy" decoding="async" />
-              </div>
-              <figcaption class="media-plate-cap">
-                <span><strong>'o' as a Frame</strong> · Holding Circular Graphics</span>
-                <span class="cap-slide-num">SLIDE 07</span>
-              </figcaption>
-            </figure>
+          <div class="morph-toolbar">
+            <div class="morph-chips" id="morphChips" role="tablist" aria-label="Choose central motif">
+              <button class="morph-chip is-active" type="button" data-idx="0">Rising Sun</button>
+              <button class="morph-chip" type="button" data-idx="1">Dawn</button>
+              <button class="morph-chip" type="button" data-idx="2">Blossom</button>
+              <button class="morph-chip" type="button" data-idx="3">Bloom</button>
+              <button class="morph-chip" type="button" data-idx="4">Embrace</button>
+              <button class="morph-chip" type="button" data-idx="5">Solidarity</button>
+              <button class="morph-chip" type="button" data-idx="6">Heart</button>
+              <button class="morph-chip" type="button" data-idx="7">Balance</button>
+              <button class="morph-chip" type="button" data-idx="8">Smile</button>
+              <button class="morph-chip" type="button" data-idx="9">Mask</button>
+              <button class="morph-chip" type="button" data-idx="10">Virus</button>
+            </div>
+            <button class="morph-play-btn" id="morphPlayBtn" type="button" aria-pressed="false">Pause</button>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- 6. DYNAMIC IDENTITY SYSTEM + COLOR & TYPE FOUNDATIONS -->
-    <section class="section">
-      <div class="wrap">
-        <div class="sec-kicker">04 · Fluid Identity System</div>
-        <h2 class="sec-title">One wordmark, endless expressions of hope.</h2>
-        <p class="sec-sub">
-          Rather than freezing the festival to a single static emblem, the identity operates as a dynamic system. While the rising sun serves as the official primary logo, the central 'o' shifts seamlessly across talks, themes, and community stories.
-        </p>
-
-        <div class="plate-stack" style="margin-bottom: 24px;">
-          <figure class="media-plate is-zoomable" data-lightbox-src="/assets/typoday/slide-08-dynamic-system.png" data-lightbox-cap="Slide 08 · Dynamic & Fluid Identity System Matrix">
-            <div class="media-plate-body">
-              <img src="/assets/typoday/slide-08-dynamic-system.png" alt="Nine dynamic TypoDay 2021 wordmark variations featuring an embrace, heart, smile, yin-yang, community hands, sunrise, and flowers" loading="lazy" decoding="async" />
-            </div>
-            <figcaption class="media-plate-cap">
-              <span><strong>Dynamic System</strong> · Fluid Theme Variations</span>
-              <span class="cap-slide-num">SLIDE 08</span>
-            </figcaption>
-          </figure>
-        </div>
-
-        <!-- Extracted Palette & Type Foundations -->
+        <!-- Dawn Palette & Typography Foundations -->
         <div class="system-grid figma-frame">
           <span class="figma-node tl"></span><span class="figma-node tr"></span>
           <span class="figma-node bl"></span><span class="figma-node br"></span>
@@ -1183,7 +1405,7 @@
                   <span class="type-spec-name">Neue Montreal</span>
                   <span class="type-spec-role">Editorial &amp; UI</span>
                 </div>
-                <p class="type-spec-sample">Clean neo-grotesque pairing for conference schedules, posters, captions, and digital communications.</p>
+                <p class="type-spec-sample">Clean neo-grotesque pairing for conference schedules, posters, captions, and digital touchpoints.</p>
               </div>
             </div>
           </div>
@@ -1191,106 +1413,81 @@
       </div>
     </section>
 
-    <!-- 7. BRAND APPLICATIONS, PHOTOGRAPHY & POSTER SERIES -->
-    <section class="section">
+    <!-- 6. VISUAL WORLD: EDGE-TO-EDGE EXTRACTED POSTER GRID (NO CAPTIONS) -->
+    <section class="section" style="padding-bottom: 0;">
       <div class="wrap">
-        <div class="sec-kicker">05 · Real-World Applications</div>
-        <h2 class="sec-title">Extending the 'o' into photography, posters &amp; patterns.</h2>
+        <div class="sec-kicker">04 · Visual World</div>
+        <h2 class="sec-title">The 'o' as a window into the real world.</h2>
         <p class="sec-sub">
-          Because the central letterform behaves like an optical window, the wordmark locks directly onto real photography, aligning over ocean sunrises, human irises, floral masks, and reaching hands, alongside standalone square graphics and repeating horizon patterns.
+          Because the central letterform works like an optical lens, the wordmark locks directly onto photography and graphic fields: ocean sunrises, human eyes, masks blooming with flowers, and hands reaching into open sky.
         </p>
+      </div>
 
-        <div class="plate-stack" style="margin-bottom: 24px;">
-          <figure class="media-plate is-zoomable" data-lightbox-src="/assets/typoday/slide-09-posters.webp" data-lightbox-cap="Slide 09 · Photographic &amp; Editorial Identity Applications">
-            <div class="media-plate-body">
-              <img src="/assets/typoday/slide-09-posters.webp" alt="Grid of 13 TypoDay 2021 photographic and graphic identity posters aligning the letter O over sunrises, eyes, masks, hands, and flowers" loading="lazy" decoding="async" />
-            </div>
-            <figcaption class="media-plate-cap">
-              <span><strong>Visual World</strong> · 13 Photographic &amp; Graphic Posters</span>
-              <span class="cap-slide-num">SLIDE 09</span>
-            </figcaption>
-          </figure>
-        </div>
-
-        <div class="plate-grid-4 figma-frame">
-          <span class="figma-node tl"></span><span class="figma-node tr"></span>
-          <span class="figma-node bl"></span><span class="figma-node br"></span>
-
-          <figure class="poster-tile" data-lightbox-src="/assets/typoday/poster-01.png" data-lightbox-cap="Brand Card · Primary Rising Sun Mark on Dusk Mauve">
-            <div class="poster-tile-img">
-              <img src="/assets/typoday/poster-01.png" alt="TypoDay 2021 primary white logo on dusty mauve background" loading="lazy" decoding="async" />
-            </div>
-            <figcaption class="poster-tile-cap">Primary Mark <span>1:1</span></figcaption>
-          </figure>
-
-          <figure class="poster-tile" data-lightbox-src="/assets/typoday/poster-05-hope.png" data-lightbox-cap="Campaign Poster · Hope is the last thing ever lost.">
-            <div class="poster-tile-img">
-              <img src="/assets/typoday/poster-05-hope.png" alt="TypoDay 2021 poster reading Hope is the last thing ever lost inside a giant rising sun" loading="lazy" decoding="async" />
-            </div>
-            <figcaption class="poster-tile-cap">Hope Poster <span>1:1</span></figcaption>
-          </figure>
-
-          <figure class="poster-tile" data-lightbox-src="/assets/typoday/poster-02.png" data-lightbox-cap="Brand Pattern · Tiled Rising-Sun Horizon Geometry">
-            <div class="poster-tile-img">
-              <img src="/assets/typoday/poster-02.png" alt="Repeating geometric rising-sun arch brand pattern in dusty mauve" loading="lazy" decoding="async" />
-            </div>
-            <figcaption class="poster-tile-cap">Sun Pattern <span>1:1</span></figcaption>
-          </figure>
-
-          <figure class="poster-tile" data-lightbox-src="/assets/typoday/poster-07.png" data-lightbox-cap="Secondary Emblem · Blossom Framing the Rising Sun">
-            <div class="poster-tile-img">
-              <img src="/assets/typoday/poster-07.png" alt="Stylized mauve blossom emblem cradling the rising sun form in its center" loading="lazy" decoding="async" />
-            </div>
-            <figcaption class="poster-tile-cap">Floral Emblem <span>1:1</span></figcaption>
-          </figure>
+      <div class="poster-band">
+        <div class="poster-mosaic" aria-label="TypoDay 2021 photographic and graphic identity posters">
+          <div class="poster-cell is-hero" data-lightbox-src="/assets/typoday/extracted/poster-grid-01.webp" data-lightbox-cap="TypoDay 2021 · Ocean Sunrise">
+            <img src="/assets/typoday/extracted/poster-grid-01.webp" alt="TypoDay wordmark aligned with an ocean sunrise" loading="lazy" decoding="async" />
+          </div>
+          <div class="poster-cell" data-lightbox-src="/assets/typoday/extracted/poster-grid-02.webp" data-lightbox-cap="TypoDay 2021 · Mountain Horizon">
+            <img src="/assets/typoday/extracted/poster-grid-02.webp" alt="TypoDay wordmark aligned with a mountain horizon sunrise" loading="lazy" decoding="async" />
+          </div>
+          <div class="poster-cell" data-lightbox-src="/assets/typoday/extracted/poster-grid-03.webp" data-lightbox-cap="TypoDay 2021 · Radial Bloom">
+            <img src="/assets/typoday/extracted/poster-grid-03.webp" alt="TypoDay wordmark over purple and peach radial rays with floral O" loading="lazy" decoding="async" />
+          </div>
+          <div class="poster-cell" data-lightbox-src="/assets/typoday/extracted/poster-grid-07.webp" data-lightbox-cap="TypoDay 2021 · Golden Iris">
+            <img src="/assets/typoday/extracted/poster-grid-07.webp" alt="TypoDay wordmark aligned over a close-up eye iris" loading="lazy" decoding="async" />
+          </div>
+          <div class="poster-cell" data-lightbox-src="/assets/typoday/extracted/poster-grid-08.webp" data-lightbox-cap="TypoDay 2021 · Reaching into Bloom">
+            <img src="/assets/typoday/extracted/poster-grid-08.webp" alt="TypoDay wordmark over a hand reaching up through yellow wildflowers" loading="lazy" decoding="async" />
+          </div>
+          <div class="poster-cell" data-lightbox-src="/assets/typoday/extracted/poster-grid-05.webp" data-lightbox-cap="TypoDay 2021 · Frontline Resilience">
+            <img src="/assets/typoday/extracted/poster-grid-05.webp" alt="TypoDay wordmark framed around a protective face mask" loading="lazy" decoding="async" />
+          </div>
+          <div class="poster-cell" data-lightbox-src="/assets/typoday/extracted/poster-grid-06.webp" data-lightbox-cap="TypoDay 2021 · Dawn Sunburst">
+            <img src="/assets/typoday/extracted/poster-grid-06.webp" alt="TypoDay wordmark with pastel dawn sunburst rays" loading="lazy" decoding="async" />
+          </div>
+          <div class="poster-cell" data-lightbox-src="/assets/typoday/extracted/poster-grid-09.webp" data-lightbox-cap="TypoDay 2021 · Floral Mask">
+            <img src="/assets/typoday/extracted/poster-grid-09.webp" alt="TypoDay wordmark aligned over a mask covered in fresh blossoms" loading="lazy" decoding="async" />
+          </div>
+          <div class="poster-cell" data-lightbox-src="/assets/typoday/extracted/poster-grid-04.webp" data-lightbox-cap="TypoDay 2021 · Blue Gaze">
+            <img src="/assets/typoday/extracted/poster-grid-04.webp" alt="TypoDay wordmark framed across a human eye" loading="lazy" decoding="async" />
+          </div>
+          <div class="poster-cell" data-lightbox-src="/assets/typoday/extracted/poster-grid-10.webp" data-lightbox-cap="TypoDay 2021 · Hydrangea">
+            <img src="/assets/typoday/extracted/poster-grid-10.webp" alt="TypoDay wordmark over blue hydrangea petals" loading="lazy" decoding="async" />
+          </div>
+          <div class="poster-cell" data-lightbox-src="/assets/typoday/extracted/poster-grid-11.webp" data-lightbox-cap="TypoDay 2021 · Soft Sakura">
+            <img src="/assets/typoday/extracted/poster-grid-11.webp" alt="TypoDay wordmark over pale cherry blossoms" loading="lazy" decoding="async" />
+          </div>
+          <div class="poster-cell" data-lightbox-src="/assets/typoday/extracted/poster-grid-12.webp" data-lightbox-cap="TypoDay 2021 · Pink Petals">
+            <img src="/assets/typoday/extracted/poster-grid-12.webp" alt="TypoDay wordmark over magenta flowers" loading="lazy" decoding="async" />
+          </div>
+          <div class="poster-cell" data-lightbox-src="/assets/typoday/extracted/poster-grid-13.webp" data-lightbox-cap="TypoDay 2021 · Sunflower">
+            <img src="/assets/typoday/extracted/poster-grid-13.webp" alt="TypoDay wordmark framing a bright sunflower against blue sky and amber field" loading="lazy" decoding="async" />
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 8. MERCHANDISE & CLOSING -->
+    <!-- 7. PHYSICAL TOUCHPOINTS: PIN BADGES & CONFERENCE TOTE -->
+    <section class="section" style="padding-bottom: 0;">
+      <div class="wrap">
+        <div class="sec-kicker">05 · Physical Touchpoints</div>
+        <h2 class="sec-title">Pin badges &amp; conference tote.</h2>
+        <p class="sec-sub">
+          Collectible pin badges across graphic, illustrated, and photographic lockups paired with a minimal canvas tote stacking three dynamic variations of the wordmark.
+        </p>
+      </div>
+
+      <div class="merch-band" data-lightbox-src="/assets/typoday/extracted/merchandise-clean.webp" data-lightbox-cap="TypoDay 2021 · Pin Badges &amp; Conference Tote Bag">
+        <div class="merch-band-inner">
+          <img src="/assets/typoday/extracted/merchandise-clean.webp" alt="Seven TypoDay 2021 circular pin badges alongside a white canvas tote bag featuring three stacked dynamic wordmarks" loading="lazy" decoding="async" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. NEXT IN PLAYGROUND -->
     <section class="section">
       <div class="wrap">
-        <div class="sec-kicker">06 · Merchandise &amp; Closing</div>
-        <h2 class="sec-title">Bringing the identity off screen.</h2>
-        <p class="sec-sub">
-          From collectible enamel and photo pin badges to a minimal canvas conference tote stacking three variations of the dynamic logo, the system translates effortlessly to physical touchpoints.
-        </p>
-
-        <div class="plate-stack" style="margin-bottom: 32px;">
-          <figure class="media-plate is-zoomable" data-lightbox-src="/assets/typoday/slide-10-merchandise.webp" data-lightbox-cap="Slide 10 · Conference Merchandise: Pin Badges &amp; Canvas Tote Bag">
-            <div class="media-plate-body">
-              <img src="/assets/typoday/slide-10-merchandise.webp" alt="TypoDay 2021 conference merchandise including seven circular pin badges and a stacked-logo white canvas tote bag" loading="lazy" decoding="async" />
-            </div>
-            <figcaption class="media-plate-cap">
-              <span><strong>Merchandise</strong> · Badges &amp; Stacked-Identity Tote</span>
-              <span class="cap-slide-num">SLIDE 10</span>
-            </figcaption>
-          </figure>
-
-          <div class="plate-grid-2">
-            <figure class="media-plate is-zoomable" data-lightbox-src="/assets/typoday/poster-08.png" data-lightbox-cap="Illustration Lockup · Warmth &amp; Togetherness Badge">
-              <div class="media-plate-body">
-                <img src="/assets/typoday/poster-08.png" alt="Warm embrace illustration paired with the TypoDay 2021 wordmark" loading="lazy" decoding="async" />
-              </div>
-              <figcaption class="media-plate-cap">
-                <span><strong>Human Warmth</strong> · Community Illustration</span>
-                <span class="cap-slide-num">BADGE</span>
-              </figcaption>
-            </figure>
-
-            <figure class="media-plate is-zoomable" data-lightbox-src="/assets/typoday/slide-11-thank-you.png" data-lightbox-cap="Slide 11 · Closing Frame: Thank You with Floral 'O'">
-              <div class="media-plate-body">
-                <img src="/assets/typoday/slide-11-thank-you.png" alt="Closing presentation slide reading Thank You with the TypoDay flower replacing the letter O" loading="lazy" decoding="async" />
-              </div>
-              <figcaption class="media-plate-cap">
-                <span><strong>Thank You</strong> · Closing Pitch Slide</span>
-                <span class="cap-slide-num">SLIDE 11</span>
-              </figcaption>
-            </figure>
-          </div>
-        </div>
-
-        <!-- Bottom Navigation Strip -->
         <div class="next-strip">
           <div class="next-strip-copy">
             <div class="next-strip-kicker">More in Playground</div>
@@ -1313,15 +1510,15 @@
     </section>
   </main>
 
-  <!-- Lightbox Modal for Zoomable Slides & Posters -->
-  <div class="lightbox-backdrop" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Zoomed presentation slide">
+  <!-- Lightbox Modal for Posters & Merch -->
+  <div class="lightbox-backdrop" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Zoomed artwork">
     <div class="lightbox-box">
       <img id="lightboxImg" src="" alt="" />
       <div class="lightbox-bar">
         <span id="lightboxCap"></span>
         <div class="lightbox-controls">
-          <button class="lightbox-nav" id="lightboxPrev" type="button" aria-label="Previous slide">← Prev</button>
-          <button class="lightbox-nav" id="lightboxNext" type="button" aria-label="Next slide">Next →</button>
+          <button class="lightbox-nav" id="lightboxPrev" type="button" aria-label="Previous image">← Prev</button>
+          <button class="lightbox-nav" id="lightboxNext" type="button" aria-label="Next image">Next →</button>
           <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close lightbox">Close ×</button>
         </div>
       </div>
@@ -1401,7 +1598,64 @@
     (() => {
       "use strict";
 
-      /* Interactive Lightbox Gallery with Prev/Next & Keyboard Support */
+      /* 1. Sunrise Hero Pause / Resume Toggle */
+      const sunriseHero = document.getElementById("sunriseHero");
+      const sunriseToggle = document.getElementById("sunriseToggle");
+      if (sunriseHero && sunriseToggle) {
+        sunriseToggle.addEventListener("click", () => {
+          const paused = sunriseHero.classList.toggle("is-paused");
+          sunriseToggle.textContent = paused ? "Resume Sunrise" : "Pause Sunrise";
+          sunriseToggle.setAttribute("aria-pressed", String(paused));
+        });
+      }
+
+      /* 2. Slow-Motion Unified Dynamic Wordmark Morpher */
+      const motifs = Array.from(document.querySelectorAll("#morphSlot .morph-motif"));
+      const chips = Array.from(document.querySelectorAll("#morphChips .morph-chip"));
+      const labelEl = document.getElementById("morphActiveLabel");
+      const playBtn = document.getElementById("morphPlayBtn");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let morphIdx = 0;
+      let morphPlaying = !reducedMotion;
+      let morphTimer = null;
+
+      function setMorph(idx) {
+        morphIdx = (idx + motifs.length) % motifs.length;
+        motifs.forEach((m, i) => m.classList.toggle("is-active", i === morphIdx));
+        chips.forEach((c, i) => c.classList.toggle("is-active", i === morphIdx));
+        if (labelEl && motifs[morphIdx]) {
+          labelEl.textContent = motifs[morphIdx].dataset.name || "";
+        }
+      }
+
+      function scheduleMorph() {
+        clearInterval(morphTimer);
+        if (!morphPlaying) return;
+        morphTimer = setInterval(() => {
+          setMorph(morphIdx + 1);
+        }, 2900);
+      }
+
+      chips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          setMorph(parseInt(chip.dataset.idx, 10) || 0);
+          scheduleMorph();
+        });
+      });
+
+      if (playBtn) {
+        playBtn.textContent = morphPlaying ? "Pause" : "Play";
+        playBtn.setAttribute("aria-pressed", String(!morphPlaying));
+        playBtn.addEventListener("click", () => {
+          morphPlaying = !morphPlaying;
+          playBtn.textContent = morphPlaying ? "Pause" : "Play";
+          playBtn.setAttribute("aria-pressed", String(!morphPlaying));
+          scheduleMorph();
+        });
+      }
+      scheduleMorph();
+
+      /* 3. Interactive Lightbox for Posters & Merchandise */
       const items = Array.from(document.querySelectorAll("[data-lightbox-src]"));
       const lb = document.getElementById("lightbox");
       const lbImg = document.getElementById("lightboxImg");
@@ -1411,7 +1665,7 @@
       const lbClose = document.getElementById("lightboxClose");
       let activeIdx = -1;
 
-      function showSlide(idx) {
+      function showLightbox(idx) {
         if (!items.length) return;
         activeIdx = (idx + items.length) % items.length;
         const el = items[activeIdx];
@@ -1430,29 +1684,19 @@
         activeIdx = -1;
       }
 
-      items.forEach((el, idx) => {
-        el.addEventListener("click", () => showSlide(idx));
-      });
-      lbPrev.addEventListener("click", (e) => {
-        e.stopPropagation();
-        showSlide(activeIdx - 1);
-      });
-      lbNext.addEventListener("click", (e) => {
-        e.stopPropagation();
-        showSlide(activeIdx + 1);
-      });
+      items.forEach((el, idx) => el.addEventListener("click", () => showLightbox(idx)));
+      lbPrev.addEventListener("click", (e) => { e.stopPropagation(); showLightbox(activeIdx - 1); });
+      lbNext.addEventListener("click", (e) => { e.stopPropagation(); showLightbox(activeIdx + 1); });
       lbClose.addEventListener("click", closeLightbox);
-      lb.addEventListener("click", (e) => {
-        if (e.target === lb) closeLightbox();
-      });
+      lb.addEventListener("click", (e) => { if (e.target === lb) closeLightbox(); });
       document.addEventListener("keydown", (e) => {
         if (!lb.classList.contains("is-open")) return;
         if (e.key === "Escape") closeLightbox();
-        else if (e.key === "ArrowLeft") showSlide(activeIdx - 1);
-        else if (e.key === "ArrowRight") showSlide(activeIdx + 1);
+        else if (e.key === "ArrowLeft") showLightbox(activeIdx - 1);
+        else if (e.key === "ArrowRight") showLightbox(activeIdx + 1);
       });
 
-      /* Click-to-copy Brand Color Swatches */
+      /* 4. Click-to-copy Brand Color Swatches */
       document.querySelectorAll("[data-copy-hex]").forEach((btn) => {
         const hexEl = btn.querySelector(".swatch-hex");
         const orig = btn.dataset.copyHex;
