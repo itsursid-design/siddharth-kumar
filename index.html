@@ -441,6 +441,7 @@
       font-size: 16vw;
       white-space: nowrap;
       user-select: none;
+      touch-action: pan-y;
     }
     .m-char {
       position: absolute;
@@ -2723,45 +2724,131 @@
       if (mState.particles.length) wakeMastheadLoop();
     }, { passive: true });
 
-    // Touch support: tap any character to flip its case and auto-revert after 500ms
-    function triggerTouchCharFlip(clientX, clientY) {
+    // Mobile touch support:
+    // - Single tap: flips character immediately + auto-reverts after 500ms
+    // - Continuous finger swipe/scrub across the masthead: instant hover-like morph across every character
+    const touchScrub = {
+      active: false,
+      startX: 0,
+      startY: 0,
+      lastIdx: -1,
+      swiped: false
+    };
+
+    function scheduleTouchRevert(c, delayMs) {
+      if (!c) return;
+      if (c.revertTimer) clearTimeout(c.revertTimer);
+      c.revertTimer = setTimeout(() => {
+        c.revertTimer = 0;
+        if (!touchScrub.active || mState.chars[touchScrub.lastIdx] !== c) {
+          c.target = 0;
+          wakeMastheadLoop();
+        }
+      }, delayMs);
+    }
+
+    function activateTouchIdx(idx, instantLeavePrev) {
+      if (idx === touchScrub.lastIdx) return;
+      if (touchScrub.lastIdx >= 0) {
+        const prev = mState.chars[touchScrub.lastIdx];
+        if (prev) {
+          if (prev.revertTimer) {
+            clearTimeout(prev.revertTimer);
+            prev.revertTimer = 0;
+          }
+          if (instantLeavePrev) {
+            prev.target = 0;
+          } else {
+            scheduleTouchRevert(prev, 500);
+          }
+        }
+      }
+      touchScrub.lastIdx = idx;
+      if (idx >= 0) {
+        const next = mState.chars[idx];
+        if (next.revertTimer) {
+          clearTimeout(next.revertTimer);
+          next.revertTimer = 0;
+        }
+        const accent = pickFigmaAccent();
+        next.altEl.style.color = "transparent";
+        next.target = 1;
+        spawnCharBurst(next, accent);
+      }
+      wakeMastheadLoop();
+    }
+
+    mastheadName.addEventListener("touchstart", (e) => {
+      const t = e.touches && e.touches[0];
+      if (!t) return;
       lastTouchFlipAt = performance.now();
       mState.boxRect = mastheadName.getBoundingClientRect();
-      const idx = hitTestMasthead(clientX, clientY, false);
+      touchScrub.active = true;
+      touchScrub.startX = t.clientX;
+      touchScrub.startY = t.clientY;
+      touchScrub.swiped = false;
+      const idx = hitTestMasthead(t.clientX, t.clientY, false);
+      activateTouchIdx(idx, true);
+    }, { passive: true });
+
+    mastheadName.addEventListener("touchmove", (e) => {
+      if (!touchScrub.active) return;
+      const t = e.touches && e.touches[0];
+      if (!t) return;
+      lastTouchFlipAt = performance.now();
+      const dx = Math.abs(t.clientX - touchScrub.startX);
+      const dy = Math.abs(t.clientY - touchScrub.startY);
+      // Let pure vertical swipes scroll the page naturally without lag
+      if (!touchScrub.swiped && dy > 18 && dy > dx * 1.4) {
+        const prev = touchScrub.lastIdx >= 0 ? mState.chars[touchScrub.lastIdx] : null;
+        touchScrub.active = false;
+        touchScrub.lastIdx = -1;
+        scheduleTouchRevert(prev, 500);
+        return;
+      }
+      if (dx > 6 || touchScrub.swiped) {
+        touchScrub.swiped = true;
+        if (e.cancelable) e.preventDefault();
+      }
+      if (!mState.boxRect) mState.boxRect = mastheadName.getBoundingClientRect();
+      const idx = hitTestMasthead(t.clientX, t.clientY, true);
+      if (idx !== touchScrub.lastIdx) {
+        touchScrub.swiped = true;
+        activateTouchIdx(idx, true);
+      }
+    }, { passive: false });
+
+    function finishTouchScrub() {
+      if (!touchScrub.active && touchScrub.lastIdx < 0) return;
+      lastTouchFlipAt = performance.now();
+      const lastChar = touchScrub.lastIdx >= 0 ? mState.chars[touchScrub.lastIdx] : null;
+      touchScrub.active = false;
+      touchScrub.lastIdx = -1;
+      touchScrub.swiped = false;
+      mState.boxRect = null;
+      if (lastChar) {
+        scheduleTouchRevert(lastChar, 500);
+      }
+    }
+
+    mastheadName.addEventListener("touchend", finishTouchScrub, { passive: true });
+    mastheadName.addEventListener("touchcancel", finishTouchScrub, { passive: true });
+
+    // Fallback for touch-only environments dispatching click without touchstart
+    mastheadName.addEventListener("click", (e) => {
+      if (!window.matchMedia("(hover: none)").matches) return;
+      if (performance.now() - lastTouchFlipAt < 500) return;
+      lastTouchFlipAt = performance.now();
+      mState.boxRect = mastheadName.getBoundingClientRect();
+      const idx = hitTestMasthead(e.clientX, e.clientY, false);
       if (idx < 0) return;
       const c = mState.chars[idx];
-      if (c.revertTimer) {
-        clearTimeout(c.revertTimer);
-        c.revertTimer = 0;
-      }
       const accent = pickFigmaAccent();
       c.altEl.style.color = "transparent";
       c.target = 1;
       spawnCharBurst(c, accent);
       wakeMastheadLoop();
-      c.revertTimer = setTimeout(() => {
-        c.revertTimer = 0;
-        c.target = 0;
-        wakeMastheadLoop();
-      }, 500);
-    }
-
-    mastheadName.addEventListener("pointerdown", (e) => {
-      if (e.pointerType !== "touch") return;
-      triggerTouchCharFlip(e.clientX, e.clientY);
-    });
-
-    mastheadName.addEventListener("touchstart", (e) => {
-      if (performance.now() - lastTouchFlipAt < 120) return;
-      const t = e.changedTouches && e.changedTouches[0];
-      if (!t) return;
-      triggerTouchCharFlip(t.clientX, t.clientY);
-    }, { passive: true });
-
-    mastheadName.addEventListener("click", (e) => {
-      if (!window.matchMedia("(hover: none)").matches) return;
-      if (performance.now() - lastTouchFlipAt < 500) return;
-      triggerTouchCharFlip(e.clientX, e.clientY);
+      scheduleTouchRevert(c, 500);
     });
 
     window.addEventListener("resize", () => {
