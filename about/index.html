@@ -332,21 +332,22 @@
     .figma-node.bl { bottom: -4.5px; left: -4.5px; }
     .figma-node.br { bottom: -4.5px; right: -4.5px; }
 
-    /* Hero Section: 9-Column Editorial Split (Portrait + Story) */
+    /* Hero Section: Balanced Split (Story + Compact Uniform Portrait) */
     .about-hero {
       padding: var(--space-band) 0 clamp(36px, 4vw, 52px);
     }
     .hero-grid {
       display: grid;
-      grid-template-columns: repeat(9, minmax(0, 1fr));
-      gap: clamp(28px, 4vw, 60px);
-      align-items: start;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: clamp(28px, 4.5vw, 72px);
+      align-items: center;
     }
-    .hero-copy { grid-column: span 5; padding-top: clamp(4px, 1.2vw, 18px); }
-    .hero-portrait-wrap { grid-column: span 4; }
-    @media (max-width: 900px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .hero-copy, .hero-portrait-wrap { grid-column: span 1; }
+    .hero-copy { max-width: 720px; padding-top: 0; }
+    .hero-portrait-wrap { width: clamp(165px, 15vw, 208px); flex-shrink: 0; }
+    @media (max-width: 820px) {
+      .hero-grid { grid-template-columns: 1fr; align-items: start; gap: 24px; }
+      .hero-copy { max-width: 100%; }
+      .hero-portrait-wrap { width: min(230px, 64vw); }
     }
 
     .hero-eyebrow {
