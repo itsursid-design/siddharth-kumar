@@ -1,0 +1,8 @@
+/*
+ * Laptop (material-icons/Laptop@0.0.32)
+ *
+ * Learn More: https://www.framer.com/asset-urls
+ */
+
+export * from "/assets/framerusercontent.com/modules/vRxY2AAL1TuRtfD9qxeC/cRYIUtMWm0tzGkidX6M3/Laptop.js"
+export { default } from "/assets/framerusercontent.com/modules/vRxY2AAL1TuRtfD9qxeC/cRYIUtMWm0tzGkidX6M3/Laptop.js"

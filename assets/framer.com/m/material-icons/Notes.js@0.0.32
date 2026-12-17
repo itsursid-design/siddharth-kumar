@@ -1,0 +1,8 @@
+/*
+ * Notes (material-icons/Notes@0.0.32)
+ *
+ * Learn More: https://www.framer.com/asset-urls
+ */
+
+export * from "/assets/framerusercontent.com/modules/u3VUnvbApsfRKl4j2Kpt/FI7S68nx7QBjEwC3TsId/Notes.js"
+export { default } from "/assets/framerusercontent.com/modules/u3VUnvbApsfRKl4j2Kpt/FI7S68nx7QBjEwC3TsId/Notes.js"

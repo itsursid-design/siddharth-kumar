@@ -1,0 +1,8 @@
+/*
+ * Heart (hero-icons/Heart@0.0.28)
+ *
+ * Learn More: https://www.framer.com/asset-urls
+ */
+
+export * from "/assets/framerusercontent.com/modules/17MCB5ClpZgHu8O9ucim/CxNPPQUQpDvoVIRUCUWn/Heart.js"
+export { default } from "/assets/framerusercontent.com/modules/17MCB5ClpZgHu8O9ucim/CxNPPQUQpDvoVIRUCUWn/Heart.js"

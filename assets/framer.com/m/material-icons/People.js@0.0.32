@@ -1,0 +1,8 @@
+/*
+ * People (material-icons/People@0.0.32)
+ *
+ * Learn More: https://www.framer.com/asset-urls
+ */
+
+export * from "/assets/framerusercontent.com/modules/BIXcReI9IDPMiW1D9xrC/5f5cLMT8hV3oiQoyvbYz/People.js"
+export { default } from "/assets/framerusercontent.com/modules/BIXcReI9IDPMiW1D9xrC/5f5cLMT8hV3oiQoyvbYz/People.js"

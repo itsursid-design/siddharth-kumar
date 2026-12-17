@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 44" width="184" height="44" role="img" aria-label="Rippling">
+  <!-- Rippling Iconic Triple-Wave Golden Mark -->
+  <g fill="#FFCC1C" transform="translate(2, 6)">
+    <path d="M2 2.5C6.5 2.5 8.5 7 5 13C1.5 19 3.5 25 8 29.5H2.5C-1.5 25 -2.5 19 1 13C4.5 7 2.5 4.5 0 2.5H2Z"/>
+    <path d="M13 2.5C17.5 2.5 19.5 7 16 13C12.5 19 14.5 25 19 29.5H13.5C9.5 25 8.5 19 12 13C15.5 7 13.5 4.5 11 2.5H13Z"/>
+    <path d="M24 2.5C28.5 2.5 30.5 7 27 13C23.5 19 25.5 25 30 29.5H24.5C20.5 25 19.5 19 23 13C26.5 7 24.5 4.5 22 2.5H24Z"/>
+  </g>
+  <text x="42" y="30" fill="#FFFFFF" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="22" font-weight="700" letter-spacing="0.09em">RIPPLING</text>
+</svg>

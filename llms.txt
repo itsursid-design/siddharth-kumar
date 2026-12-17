@@ -1,0 +1,39 @@
+# Siddharth Kumar | Senior Product Designer in Bangalore (Bengaluru), India
+
+> Siddharth Kumar is a Senior Product Designer based in Bangalore (Bengaluru), Karnataka, India, with 6+ years of experience building scalable consumer and enterprise products. He currently designs Gaming on Google TV at Google (Google Ananta, Bangalore), and previously served as Senior Product Designer at Rippling (Benefits Marketplace, US/UK Retirement, Rippling 401k) and Atlassian (Jira Service Management, Opsgenie 8M-user migration, Monitoring Command Center, Jira iOS Widgets).
+
+## Profile & Location
+- **Name:** Siddharth Kumar
+- **Role:** Senior Product Designer / UX Designer
+- **Current Company:** Google (Google TV, based at Google Ananta, Bangalore, India)
+- **Previous Companies:** Rippling (Senior Product Designer), Atlassian (Senior Product Designer, Jira Service Management), OLX Group (Product Design), Trident Group (UX & Visual Designer)
+- **Location:** Bangalore (Bengaluru), Karnataka, India
+- **Education:**
+  - Master of Design (M.Des) in Human-Computer Interaction (HCI), Indian Institute of Technology, Guwahati (IIT Guwahati) · CGPA 8.74
+  - Bachelor of Design (B.Des) in Communication Design, National Institute of Fashion Technology (NIFT) · CGPA 8.2
+- **Contact:** uxd.siddharth@gmail.com
+- **Website:** https://siddharthkumar.design/
+- **LinkedIn:** https://www.linkedin.com/in/itsursid/
+- **Behance:** https://www.behance.net/itsurSid
+- **ADPList Mentorship:** https://adplist.org/mentors/siddharth-kumar
+- **Instagram:** https://www.instagram.com/itsursid
+- **GitHub:** https://github.com/itsursid-design
+
+## Key Pages
+- [Homepage](https://siddharthkumar.design/): Overview of selected enterprise & consumer product design work and weekend playground projects.
+- [About Siddharth Kumar](https://siddharthkumar.design/about/): Full career timeline (Google, Rippling, Atlassian, OLX, Trident), awards, IIT Guwahati & NIFT education, books, and life outside work.
+- [Work Archive](https://siddharthkumar.design/work/): Product design case studies across Enterprise SaaS, Mobile iOS Widgets, and Speculative AI.
+- [Play & Experiments](https://siddharthkumar.design/play/): Native macOS Swift apps, original display typefaces, and calligraphy.
+
+## Featured Product Design Case Studies
+- [Monitoring Command Center (Atlassian)](https://siddharthkumar.design/work/monitoring-command-center/): A 0-to-1 centralized workspace unifying alerts and real-time service health telemetry across the SDLC maintenance phase.
+- [Migrating 1M Customers & 8M Users of Opsgenie (Atlassian)](https://siddharthkumar.design/work/opsgenie-migration/): Self-serve enterprise migration into Jira Service Management across 4 continents (-65% support tickets, -31% churn, $80M projected revenue by FY27, 60% tier upgrades).
+- [Goodbye Screen Fatigue, Hi Jira Widgets! (Atlassian)](https://siddharthkumar.design/work/jira-widgets/): Glanceable Small, Medium, and Large iOS widgets and StandBy mode for on-call engineers (87% adoption, +32% MRR lift, +14% CSAT, 6.8/7 SEQ score).
+- [Empowering Admins to Standardise Stakeholder Updates (Atlassian)](https://siddharthkumar.design/work/stakeholder-updates/): Dynamic variable email templates for proactive incident communications inside Jira Service Management (120% of first-month adoption goal, 45% YoY JSM growth).
+
+## Original Apps & Typefaces
+- [LookAway for macOS](https://siddharthkumar.design/play/lookaway/): Free, open-source native Swift & SwiftUI macOS menu-bar app with 3 Liquid Glass styles (Compact Pill, Large Pill, Expanded Notch) that guides 20 blinks every 20 minutes. GitHub: https://github.com/itsursid-design/LookAway
+- [Deadly Sins Variable Typeface](https://siddharthkumar.design/play/deadly-sins/): Free variable geometric blackletter display font (854 glyphs, 7 weights `wght 1–1000`, 14,884 kerning pairs, OpenType ligatures) with an interactive browser type tester. GitHub & Free Download: https://github.com/itsursid-design/Deadly-Sins
+- [Mura Display Typeface](https://siddharthkumar.design/play/mura/): Free breathing botanical display typeface with Mura Bold and Mura Petal styles, 25 contextual alternate pairs, and 6 interlocking ligatures. GitHub & Free Download: https://github.com/itsursid-design/Mura
+- [Paprika Variable Typeface](https://siddharthkumar.design/play/paprika/): Free sharp all-caps variable display serif (`wght 500–1000`, 6 named instances) built for luxury fashion, magazine mastheads, art books, packaging, and wallpapers. GitHub & Free Download: https://github.com/itsursid-design/Paprika
+- [Marth Stencil Regular](https://siddharthkumar.design/play/marth-stencil/): Vernacular geometric stencil typeface (75+ glyphs) developed for Mad Earth Studios, inspired by Indian construction sites and trains.

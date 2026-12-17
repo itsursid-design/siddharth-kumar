@@ -1,0 +1,8 @@
+/*
+ * StarRounded (material-icons/StarRounded@0.0.32)
+ *
+ * Learn More: https://www.framer.com/asset-urls
+ */
+
+export * from "/assets/framerusercontent.com/modules/SBQL4DXExnGc90Q9NLnJ/7c4hySVaSQjJbfcW2qNk/StarRounded.js"
+export { default } from "/assets/framerusercontent.com/modules/SBQL4DXExnGc90Q9NLnJ/7c4hySVaSQjJbfcW2qNk/StarRounded.js"
