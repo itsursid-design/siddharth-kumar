@@ -468,6 +468,18 @@
       transform-origin: center center;
       will-change: transform;
     }
+    .m-glyph.is-chrome {
+      color: transparent !important;
+    }
+    .m-chrome-img {
+      position: absolute;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+      display: block;
+      max-width: none !important;
+      will-change: transform, opacity;
+    }
     .masthead-name.is-measuring .m-char,
     .masthead-name.is-measuring .m-glyph {
       transform: none !important;
@@ -1877,6 +1889,49 @@
       boxRect: null
     };
 
+    const CHROME_TOP_EM = -0.25481;
+    const CHROME_HEIGHT_EM = 1.20741;
+    const CHROME_GLYPHS = {
+      S: { file: "u_S.webp", leftEm: -0.16296, widthEm: 0.9037 },
+      s: { file: "l_s.webp", leftEm: -0.1,     widthEm: 0.74444 },
+      i: { file: "l_i.webp", leftEm: -0.1,     widthEm: 0.41852 },
+      I: { file: "u_I.webp", leftEm: -0.10556, widthEm: 0.60926 },
+      d: { file: "l_d.webp", leftEm: -0.1,     widthEm: 0.69815 },
+      D: { file: "u_D.webp", leftEm: -0.1,     widthEm: 0.82778 },
+      h: { file: "l_h.webp", leftEm: -0.1,     widthEm: 0.6963 },
+      H: { file: "u_H.webp", leftEm: -0.1,     widthEm: 0.86296 },
+      a: { file: "l_a.webp", leftEm: -0.1,     widthEm: 0.68333 },
+      A: { file: "u_A.webp", leftEm: -0.11296, widthEm: 0.95741 },
+      R: { file: "u_R.webp", leftEm: -0.16667, widthEm: 1.07407 },
+      r: { file: "l_r.webp", leftEm: -0.1,     widthEm: 0.72222 },
+      t: { file: "l_t.webp", leftEm: -0.1,     widthEm: 0.69444 },
+      T: { file: "u_T.webp", leftEm: -0.10741, widthEm: 0.86111 },
+      K: { file: "u_K.webp", leftEm: -0.11852, widthEm: 0.9537 },
+      k: { file: "l_k.webp", leftEm: -0.1,     widthEm: 0.68519 },
+      u: { file: "l_u.webp", leftEm: -0.1,     widthEm: 0.82778 },
+      U: { file: "u_U.webp", leftEm: -0.1,     widthEm: 0.8963 },
+      m: { file: "l_m.webp", leftEm: -0.1,     widthEm: 0.91481 },
+      M: { file: "u_M.webp", leftEm: -0.1,     widthEm: 1.06667 }
+    };
+
+    function attachChromeSprite(glyphEl, ch) {
+      const spec = CHROME_GLYPHS[ch];
+      if (!spec) return null;
+      glyphEl.classList.add("is-chrome");
+      const img = document.createElement("img");
+      img.className = "m-chrome-img";
+      img.src = "/assets/masthead-chrome/" + spec.file;
+      img.alt = "";
+      img.draggable = false;
+      img.decoding = "sync";
+      img.style.left = spec.leftEm + "em";
+      img.style.top = CHROME_TOP_EM + "em";
+      img.style.width = spec.widthEm + "em";
+      img.style.height = CHROME_HEIGHT_EM + "em";
+      glyphEl.appendChild(img);
+      return img;
+    }
+
     function buildMastheadChars() {
       mastheadName.setAttribute("aria-label", "Siddharth Kumar");
       mastheadName.innerHTML = "";
@@ -1892,11 +1947,13 @@
           defEl.className = "m-glyph m-glyph-default";
           defEl.setAttribute("aria-hidden", "true");
           defEl.textContent = ch;
+          attachChromeSprite(defEl, ch);
 
           const altEl = document.createElement("span");
           altEl.className = "m-glyph m-glyph-alt";
           altEl.setAttribute("aria-hidden", "true");
           altEl.textContent = alt;
+          const altImg = attachChromeSprite(altEl, alt);
 
           el.appendChild(defEl);
           el.appendChild(altEl);
@@ -1906,6 +1963,7 @@
             el,
             defEl,
             altEl,
+            altImg,
             wordIdx,
             wDef: 0,
             wAlt: 0,
@@ -2531,7 +2589,10 @@
       if (mState.activeIdx >= 0) {
         const nextChar = mState.chars[mState.activeIdx];
         const accent = pickFigmaAccent();
-        nextChar.altEl.style.color = accent.css;
+        nextChar.altEl.style.color = "transparent";
+        if (nextChar.altImg) {
+          nextChar.altImg.style.filter = `drop-shadow(0 0 10px ${accent.css}88)`;
+        }
         nextChar.target = 1;
         spawnCharBurst(nextChar, accent);
       }
@@ -2667,7 +2728,10 @@
       const c = mState.chars[idx];
       if (c.target <= 0.5) {
         const accent = pickFigmaAccent();
-        c.altEl.style.color = accent.css;
+        c.altEl.style.color = "transparent";
+        if (c.altImg) {
+          c.altImg.style.filter = `drop-shadow(0 0 10px ${accent.css}88)`;
+        }
         spawnCharBurst(c, accent);
       }
       c.target = c.target > 0.5 ? 0 : 1;

@@ -1,0 +1,129 @@
+{
+  "fontPx": 540,
+  "ascent": 405,
+  "descent": 135,
+  "topEm": -0.21481,
+  "heightEm": 1.20741,
+  "glyphs": {
+    "S": {
+      "file": "u_S.webp",
+      "leftEm": -0.16296,
+      "widthEm": 0.9037,
+      "advEm": 0.63704
+    },
+    "s": {
+      "file": "l_s.webp",
+      "leftEm": -0.1,
+      "widthEm": 0.74444,
+      "advEm": 0.54444
+    },
+    "i": {
+      "file": "l_i.webp",
+      "leftEm": -0.1,
+      "widthEm": 0.41852,
+      "advEm": 0.21852
+    },
+    "I": {
+      "file": "u_I.webp",
+      "leftEm": -0.10556,
+      "widthEm": 0.60926,
+      "advEm": 0.39815
+    },
+    "d": {
+      "file": "l_d.webp",
+      "leftEm": -0.1,
+      "widthEm": 0.69815,
+      "advEm": 0.49815
+    },
+    "D": {
+      "file": "u_D.webp",
+      "leftEm": -0.1,
+      "widthEm": 0.82778,
+      "advEm": 0.62778
+    },
+    "h": {
+      "file": "l_h.webp",
+      "leftEm": -0.1,
+      "widthEm": 0.6963,
+      "advEm": 0.4963
+    },
+    "H": {
+      "file": "u_H.webp",
+      "leftEm": -0.1,
+      "widthEm": 0.86296,
+      "advEm": 0.66296
+    },
+    "a": {
+      "file": "l_a.webp",
+      "leftEm": -0.1,
+      "widthEm": 0.68333,
+      "advEm": 0.48333
+    },
+    "A": {
+      "file": "u_A.webp",
+      "leftEm": -0.11296,
+      "widthEm": 0.95741,
+      "advEm": 0.67778
+    },
+    "R": {
+      "file": "u_R.webp",
+      "leftEm": -0.16667,
+      "widthEm": 1.07407,
+      "advEm": 0.80741
+    },
+    "r": {
+      "file": "l_r.webp",
+      "leftEm": -0.1,
+      "widthEm": 0.72222,
+      "advEm": 0.52222
+    },
+    "t": {
+      "file": "l_t.webp",
+      "leftEm": -0.1,
+      "widthEm": 0.69444,
+      "advEm": 0.49444
+    },
+    "T": {
+      "file": "u_T.webp",
+      "leftEm": -0.10741,
+      "widthEm": 0.86111,
+      "advEm": 0.62407
+    },
+    "K": {
+      "file": "u_K.webp",
+      "leftEm": -0.11852,
+      "widthEm": 0.9537,
+      "advEm": 0.66667
+    },
+    "k": {
+      "file": "l_k.webp",
+      "leftEm": -0.1,
+      "widthEm": 0.68519,
+      "advEm": 0.48519
+    },
+    "u": {
+      "file": "l_u.webp",
+      "leftEm": -0.1,
+      "widthEm": 0.82778,
+      "advEm": 0.62778
+    },
+    "U": {
+      "file": "u_U.webp",
+      "leftEm": -0.1,
+      "widthEm": 0.8963,
+      "advEm": 0.6963
+    },
+    "m": {
+      "file": "l_m.webp",
+      "leftEm": -0.1,
+      "widthEm": 0.91481,
+      "advEm": 0.71481
+    },
+    "M": {
+      "file": "u_M.webp",
+      "leftEm": -0.1,
+      "widthEm": 1.06667,
+      "advEm": 0.86667
+    }
+  }
+}
