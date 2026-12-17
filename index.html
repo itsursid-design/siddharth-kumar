@@ -1969,6 +1969,7 @@
             wAlt: 0,
             p: 0,
             target: 0,
+            revertTimer: 0,
             cx: 0,
             cy: 0,
             liveW: 0
@@ -2590,9 +2591,6 @@
         const nextChar = mState.chars[mState.activeIdx];
         const accent = pickFigmaAccent();
         nextChar.altEl.style.color = "transparent";
-        if (nextChar.altImg) {
-          nextChar.altImg.style.filter = `drop-shadow(0 0 10px ${accent.css}88)`;
-        }
         nextChar.target = 1;
         spawnCharBurst(nextChar, accent);
       }
@@ -2631,6 +2629,10 @@
 
       let maxH = 0;
       for (const c of mState.chars) {
+        if (c.revertTimer) {
+          clearTimeout(c.revertTimer);
+          c.revertTimer = 0;
+        }
         const defR = c.defEl.getBoundingClientRect();
         const altR = c.altEl.getBoundingClientRect();
         c.wDef = defR.width;
@@ -2691,15 +2693,17 @@
     }
 
     let lastPtrX = -999, lastPtrY = -999;
+    let lastTouchFlipAt = 0;
 
     mastheadName.addEventListener("pointerenter", (e) => {
+      if (e.pointerType === "touch" || performance.now() - lastTouchFlipAt < 650) return;
       mState.boxRect = mastheadName.getBoundingClientRect();
       lastPtrX = e.clientX;
       lastPtrY = e.clientY;
     });
 
     mastheadName.addEventListener("pointermove", (e) => {
-      if (e.pointerType === "touch") return;
+      if (e.pointerType === "touch" || performance.now() - lastTouchFlipAt < 650) return;
       // Ignore synthetic stationary-cursor pointermove fired during scroll
       if (Math.abs(e.clientX - lastPtrX) < 1.2 && Math.abs(e.clientY - lastPtrY) < 1.2) return;
       lastPtrX = e.clientX;
@@ -2719,23 +2723,45 @@
       if (mState.particles.length) wakeMastheadLoop();
     }, { passive: true });
 
-    // Touch support: tap any character to flip its case smoothly
-    mastheadName.addEventListener("click", (e) => {
-      if (!window.matchMedia("(hover: none)").matches) return;
+    // Touch support: tap any character to flip its case and auto-revert after 500ms
+    function triggerTouchCharFlip(clientX, clientY) {
+      lastTouchFlipAt = performance.now();
       mState.boxRect = mastheadName.getBoundingClientRect();
-      const idx = hitTestMasthead(e.clientX, e.clientY, false);
+      const idx = hitTestMasthead(clientX, clientY, false);
       if (idx < 0) return;
       const c = mState.chars[idx];
-      if (c.target <= 0.5) {
-        const accent = pickFigmaAccent();
-        c.altEl.style.color = "transparent";
-        if (c.altImg) {
-          c.altImg.style.filter = `drop-shadow(0 0 10px ${accent.css}88)`;
-        }
-        spawnCharBurst(c, accent);
+      if (c.revertTimer) {
+        clearTimeout(c.revertTimer);
+        c.revertTimer = 0;
       }
-      c.target = c.target > 0.5 ? 0 : 1;
+      const accent = pickFigmaAccent();
+      c.altEl.style.color = "transparent";
+      c.target = 1;
+      spawnCharBurst(c, accent);
       wakeMastheadLoop();
+      c.revertTimer = setTimeout(() => {
+        c.revertTimer = 0;
+        c.target = 0;
+        wakeMastheadLoop();
+      }, 500);
+    }
+
+    mastheadName.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "touch") return;
+      triggerTouchCharFlip(e.clientX, e.clientY);
+    });
+
+    mastheadName.addEventListener("touchstart", (e) => {
+      if (performance.now() - lastTouchFlipAt < 120) return;
+      const t = e.changedTouches && e.changedTouches[0];
+      if (!t) return;
+      triggerTouchCharFlip(t.clientX, t.clientY);
+    }, { passive: true });
+
+    mastheadName.addEventListener("click", (e) => {
+      if (!window.matchMedia("(hover: none)").matches) return;
+      if (performance.now() - lastTouchFlipAt < 500) return;
+      triggerTouchCharFlip(e.clientX, e.clientY);
     });
 
     window.addEventListener("resize", () => {
