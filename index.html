@@ -472,6 +472,9 @@
     .m-glyph.is-chrome {
       color: transparent !important;
     }
+    .m-glyph-alt {
+      color: var(--ink-pure);
+    }
     .m-chrome-img {
       position: absolute;
       pointer-events: none;
@@ -1954,7 +1957,6 @@
           altEl.className = "m-glyph m-glyph-alt";
           altEl.setAttribute("aria-hidden", "true");
           altEl.textContent = alt;
-          const altImg = attachChromeSprite(altEl, alt);
 
           el.appendChild(defEl);
           el.appendChild(altEl);
@@ -1964,7 +1966,6 @@
             el,
             defEl,
             altEl,
-            altImg,
             wordIdx,
             wDef: 0,
             wAlt: 0,
@@ -2591,7 +2592,6 @@
       if (mState.activeIdx >= 0) {
         const nextChar = mState.chars[mState.activeIdx];
         const accent = pickFigmaAccent();
-        nextChar.altEl.style.color = "transparent";
         nextChar.target = 1;
         spawnCharBurst(nextChar, accent);
       }
@@ -2771,7 +2771,6 @@
           next.revertTimer = 0;
         }
         const accent = pickFigmaAccent();
-        next.altEl.style.color = "transparent";
         next.target = 1;
         spawnCharBurst(next, accent);
       }
@@ -2844,7 +2843,6 @@
       if (idx < 0) return;
       const c = mState.chars[idx];
       const accent = pickFigmaAccent();
-      c.altEl.style.color = "transparent";
       c.target = 1;
       spawnCharBurst(c, accent);
       wakeMastheadLoop();
