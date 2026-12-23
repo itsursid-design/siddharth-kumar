@@ -448,59 +448,60 @@
       transition: height 0.18s ease;
     }
 
-    /* Weekend Build Log & Skills */
-    .timeline-list {
+    /* Scope Cuts & System Ledger */
+    .ledger-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 15px;
       margin-top: 6px;
     }
-    .timeline-item {
+    .ledger-row {
       display: grid;
-      grid-template-columns: 88px minmax(0, 1fr);
+      grid-template-columns: 124px minmax(0, 1fr);
       gap: 14px;
       align-items: baseline;
       padding-top: 14px;
       border-top: 1px solid var(--rule);
     }
-    .timeline-item:first-child { padding-top: 0; border-top: none; }
-    .timeline-day {
-      font-size: 10.5px;
+    .ledger-row:first-child { padding-top: 0; border-top: none; }
+    .ledger-key {
+      font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      letter-spacing: 0.04em;
       color: var(--ink-pure);
     }
-    .timeline-desc {
+    .ledger-val {
       font-size: 14px;
       line-height: 1.56;
       color: var(--muted);
     }
-    .timeline-desc strong { color: var(--ink-pure); font-weight: 600; }
-    @media (max-width: 520px) {
-      .timeline-item { grid-template-columns: 1fr; gap: 4px; }
+    @media (max-width: 560px) {
+      .ledger-row { grid-template-columns: 1fr; gap: 4px; }
     }
 
-    .skill-pills {
+    .cut-list {
+      list-style: none;
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px;
+      flex-direction: column;
+      gap: 15px;
+      margin-top: 6px;
     }
-    .skill-pill {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--ink);
-      background: #ffffff;
-      border: 1px solid var(--rule);
-      border-radius: 999px;
-      padding: 6px 13px;
+    .cut-item {
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
     }
-    .skill-pill.is-key {
-      background: var(--ink-pure);
-      color: #ffffff;
-      border-color: var(--ink-pure);
+    .cut-item:first-child { padding-top: 0; border-top: none; }
+    .cut-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-pure);
+      margin-bottom: 3px;
+    }
+    .cut-note {
+      font-size: 13.5px;
+      line-height: 1.56;
+      color: var(--muted);
     }
 
     /* =========================================================================
@@ -896,15 +897,15 @@
     <div class="wrap">
       <div class="head-row">
         <div class="head-left">
-          <span class="kicker">Product Design &amp; Weekend Vibe-Coding</span>
+          <span class="kicker">Product Design &amp; Full-Stack Build</span>
           <h1>thirtyish</h1>
           <p class="project-lead">
-            A calm shared space for couples and close pairs to plan life goals, turn big dreams into weekly habits, and track the places they travel together. Designed and vibe-coded solo over a single weekend.
+            A quiet shared space for couples and close pairs to plan life goals, break big wishes into small weekly habits, and keep a stamped passport of the trips they take together. Designed and vibe-coded solo over a weekend.
           </p>
           <div class="meta-strip">
             <span class="meta-item">Weekend Vibe-Coded</span>
             <span class="meta-item">Web + macOS</span>
-            <span class="meta-item">Solo 0→1 Build</span>
+            <span class="meta-item">Live Product</span>
           </div>
         </div>
 
@@ -925,30 +926,30 @@
       </div>
     </section>
 
-    <!-- 3. THE PROBLEM & IDEA (SIMPLE, LAYMAN-FRIENDLY) -->
+    <!-- 3. THE PROBLEM & PRODUCT (LAYMAN-FIRST, PLAIN ENGLISH) -->
     <section class="section">
       <div class="wrap">
-        <div class="sec-kicker">01 · The Idea</div>
-        <h2 class="sec-title">A quiet home for the life you talk about over dinner</h2>
+        <div class="sec-kicker">01 · The Problem</div>
+        <h2 class="sec-title">Dinner-table plans rarely survive Monday morning</h2>
         <p class="sec-sub">
-          Couples and close friends talk about trips, marathons, and bucket-list goals all year, then those plans get buried in chat threads or cold spreadsheets. thirtyish replaces work-style task lists with one warm notebook built to help two people actually follow through.
+          Couples and close friends talk about trips, marathons, and personal milestones all year, then those plans disappear into WhatsApp threads, Notes folders, or spreadsheets that feel like work. thirtyish replaces task-manager guilt with one warm notebook built for real life.
         </p>
 
         <div class="ed-grid-3">
           <div class="ed-cell">
-            <span class="ed-kicker">Shared 1-on-1</span>
-            <h3>Private until you invite someone</h3>
-            <p>Start on your own personal board and pair 1-on-1 with your partner, best friend, or parent by @username whenever you want to plan together</p>
+            <span class="ed-kicker">01 · Private First</span>
+            <h3>Start alone, invite when ready</h3>
+            <p>Your board begins completely private with no partner sign-up required, then connects 1-on-1 by @username so you choose which goals or trips to share</p>
           </div>
           <div class="ed-cell">
-            <span class="ed-kicker">Harada 3×3</span>
-            <h3>Big wishes, tiny weekly steps</h3>
-            <p>Open any goal to unfold 8 small daily or weekly actions around it so ambitious plans feel light and doable on an ordinary Tuesday</p>
+            <span class="ed-kicker">02 · Manageable Steps</span>
+            <h3>One big goal, eight small habits</h3>
+            <p>Open any intimidating wish to break it into 8 daily or weekly actions (inspired by the Harada 3×3 method) so big plans fit into ordinary weekdays</p>
           </div>
           <div class="ed-cell">
-            <span class="ed-kicker">World Tour &amp; Passport</span>
-            <h3>Trips that become keepsakes</h3>
-            <p>Pin visited and planned countries on an interactive world and India map, then print or share a stamped travel passport at the end of the year</p>
+            <span class="ed-kicker">03 · Tangible Payoff</span>
+            <h3>A passport of real memories</h3>
+            <p>Pin visited and planned countries on an interactive world and India map, then keep a printable stamped passport and quarterly recap of your year</p>
           </div>
         </div>
       </div>
@@ -957,10 +958,10 @@
     <!-- 4. INTERACTIVE LIVE APP DEMO (EXACT REAL UI) -->
     <section class="section" id="demo">
       <div class="wrap">
-        <div class="sec-kicker">02 · Interactive Demo</div>
-        <h2 class="sec-title">Try the actual app right here</h2>
+        <div class="sec-kicker">02 · Try It Live</div>
+        <h2 class="sec-title">Play with the real app, no account needed</h2>
         <p class="sec-sub">
-          Explore Maya and Arjun&rsquo;s live workspace. Check off goals, test the Harada 3×3 habit grid, click countries on the interactive World Tour map, or flip open their travel passport.
+          Explore Maya and Arjun&rsquo;s workspace below. Check off a goal, test the 3×3 habit grid, click any country on the World Tour map, or open their travel passport.
         </p>
 
         <div class="demo-stage">
@@ -975,70 +976,74 @@
       </div>
     </section>
 
-    <!-- 5. PRODUCT THINKING & WEEKEND VIBE-CODING CRAFT (FOR DESIGN MANAGERS) -->
+    <!-- 5. PRODUCT JUDGMENT, TRADEOFFS & ARCHITECTURE (SENIOR DESIGN MANAGER LENS) -->
     <section class="section" id="methodology">
       <div class="wrap">
-        <div class="sec-kicker">03 · Product Thinking &amp; Methodology</div>
-        <h2 class="sec-title">How a weekend vibe-coding sprint became a shipped product</h2>
+        <div class="sec-kicker">03 · Product Judgment &amp; Build</div>
+        <h2 class="sec-title">Tradeoffs that made a weekend build feel like a real product</h2>
         <p class="sec-sub">
-          Beyond solving a personal problem, thirtyish was an experiment in how far one product designer can push AI-assisted vibe coding in 48 hours without compromising interaction craft, visual hierarchy, or architecture.
+          AI-assisted vibe coding compresses implementation time, not product judgment. Shipping a durable app solo over a weekend came down to strict privacy modeling, restrained mechanics, and knowing what to leave out.
         </p>
 
         <div class="ed-grid-3" style="margin-bottom: 24px;">
           <div class="ed-cell">
-            <span class="ed-kicker">Decision 01 · Activation</span>
-            <h3>Solo-first beats forced couple onboarding</h3>
-            <p>Asking users to invite a partner before seeing value creates immediate drop-off. Everyone lands on a complete solo board first, with pairwise 1-on-1 sharing layered on when they are ready.</p>
+            <span class="ed-kicker">Privacy Model</span>
+            <h3>Pairwise graph over shared workspaces</h3>
+            <p>Most couple apps force both people into one merged room. Modeling connections strictly 1-on-1 lets someone share a Europe trip with their partner and a health checkup with a parent without leaking private goals across relationships.</p>
           </div>
           <div class="ed-cell">
-            <span class="ed-kicker">Decision 02 · Emotional Tone</span>
-            <h3>Stationery warmth over corporate sprint tools</h3>
-            <p>Personal goals fail when they feel like Monday morning Jira backlogs. Archival paper grain, pastel halftone headers, and smooth FLIP check-off motion make revisiting goals feel calm instead of guilty.</p>
+            <span class="ed-kicker">Retention Mechanic</span>
+            <h3>Keepsakes over streak anxiety</h3>
+            <p>Gamified streaks and nagging reminders drive silent churn in personal life tools. Anchoring return visits around quarterly recaps, calendar sync, and a printable passport rewards reflection instead of compliance.</p>
           </div>
           <div class="ed-cell">
-            <span class="ed-kicker">Decision 03 · Retention Loop</span>
-            <h3>Visual payoff turns tracking into memory</h3>
-            <p>Connecting structured Harada 3×3 habits to a live World Tour map, quarterly recaps, and an ICAO-style printable Passport turns completed checkboxes into artifacts couples actually want to keep.</p>
+            <span class="ed-kicker">Interaction Craft</span>
+            <h3>Tactile calm in the smallest loops</h3>
+            <p>Personal tools are opened on quiet Sunday afternoons, not standups. Archival paper grain, FLIP check-off glide physics, and cached vector map projections keep every interaction immediate and unhurried.</p>
           </div>
         </div>
 
         <div class="ed-grid-2">
           <div class="ed-cell">
-            <span class="ed-kicker">48-Hour Vibe-Coding Log</span>
-            <h3>Friday concept to Sunday shipping</h3>
-            <ul class="timeline-list">
-              <li class="timeline-item">
-                <span class="timeline-day">Fri Night</span>
-                <span class="timeline-desc"><strong>Product framing &amp; visual system:</strong> Defined core jobs-to-be-done, drew the custom cursive wordmark, and locked typography and stationery color tokens.</span>
+            <span class="ed-kicker">Scope Discipline</span>
+            <h3>What I deliberately cut</h3>
+            <ul class="cut-list">
+              <li class="cut-item">
+                <div class="cut-title">No in-app chat or comment threads</div>
+                <div class="cut-note">Couples already talk on WhatsApp and iMessage; duplicating messaging adds noise without helping anyone follow through</div>
               </li>
-              <li class="timeline-item">
-                <span class="timeline-day">Saturday</span>
-                <span class="timeline-desc"><strong>Full-stack web build:</strong> Shipped React + TypeScript goal boards with FLIP reorder motion, Harada 3×3 matrices, D3 + TopoJSON World &amp; India maps, and live auth on Cloudflare Workers.</span>
+              <li class="cut-item">
+                <div class="cut-title">No public feeds or social profiles</div>
+                <div class="cut-note">Life goals stay honest only when nobody is performing for an audience</div>
               </li>
-              <li class="timeline-item">
-                <span class="timeline-day">Sunday</span>
-                <span class="timeline-desc"><strong>Delight &amp; ecosystem:</strong> Built the two-flap printable Passport with flight arcs, Google Calendar <code>.ics</code> sync, and a companion SwiftUI macOS app with WidgetKit desktop widgets.</span>
+              <li class="cut-item">
+                <div class="cut-title">No AI goal-writing gimmicks</div>
+                <div class="cut-note">People already know what they want to live; the real friction is turning a wish into small steps and remembering it six months later</div>
               </li>
             </ul>
           </div>
 
           <div class="ed-cell">
-            <span class="ed-kicker">Craft &amp; Engineering Scope</span>
-            <h3>Skills demonstrated end to end</h3>
-            <p>Every layer from problem framing and brand identity to database modeling, responsive maps, and native macOS widgets was designed, directed, and shipped solo.</p>
-            <div class="skill-pills" aria-label="Product and engineering skills">
-              <span class="skill-pill is-key">0→1 Product Strategy</span>
-              <span class="skill-pill is-key">AI Vibe-Coding</span>
-              <span class="skill-pill is-key">Interaction &amp; FLIP Motion</span>
-              <span class="skill-pill">Brand &amp; Custom Wordmark</span>
-              <span class="skill-pill">Design Systems</span>
-              <span class="skill-pill">React + TypeScript</span>
-              <span class="skill-pill">D3 + TopoJSON Maps</span>
-              <span class="skill-pill">Cloudflare Workers</span>
-              <span class="skill-pill">Supabase Auth &amp; Sync</span>
-              <span class="skill-pill">Google Calendar API</span>
-              <span class="skill-pill">SwiftUI + WidgetKit</span>
-            </div>
+            <span class="ed-kicker">System &amp; Technical Scope</span>
+            <h3>Architecture shipped in 48 hours</h3>
+            <ul class="ledger-list">
+              <li class="ledger-row">
+                <span class="ledger-key">Interface &amp; Motion</span>
+                <span class="ledger-val">React + TypeScript, custom FLIP check-off transitions, responsive stationery tokens, and a custom cursive SVG wordmark</span>
+              </li>
+              <li class="ledger-row">
+                <span class="ledger-key">Maps &amp; Print</span>
+                <span class="ledger-val">D3 Natural Earth projections, TopoJSON world atlas, SVG India state boundaries, and a print-ready ICAO passport booklet</span>
+              </li>
+              <li class="ledger-row">
+                <span class="ledger-key">Backend &amp; Auth</span>
+                <span class="ledger-val">Cloudflare Workers edge deployment, Supabase auth with pairwise access control, and Google OAuth sign-in</span>
+              </li>
+              <li class="ledger-row">
+                <span class="ledger-key">Outside the Browser</span>
+                <span class="ledger-val">Google Calendar &amp; <code>.ics</code> schedule export plus a companion SwiftUI macOS app with WidgetKit desktop widgets</span>
+              </li>
+            </ul>
           </div>
         </div>
       </div>
