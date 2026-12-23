@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- SEO-START -->
   <title>thirtyish | Shared Life Goals, Harada 3×3 &amp; Travel Passport by Siddharth Kumar</title>
-  <meta name="description" content="thirtyish is a weekend vibe-coded web and macOS app by Siddharth Kumar for couples and close pairs to plan life goals, build Harada 3x3 weekly habits, and map travels in a printable passport." />
+  <meta name="description" content="thirtyish is a weekend vibe-coded web and macOS app by Siddharth Kumar for couples and close pairs to plan life goals, build Harada 3x3 habits, and collect stamped travel passports." />
   <meta name="keywords" content="thirtyish, Shared Goal Planner, Couples Goal Tracker, Harada 3x3 Matrix, Travel Passport App, Weekend Vibe Coded App, Siddharth Kumar Product Designer" />
   <meta name="author" content="Siddharth Kumar" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -25,18 +25,18 @@
   <meta property="og:locale" content="en_US" />
   <meta property="og:url" content="https://siddharthkumar.design/play/thirtyish/" />
   <meta property="og:title" content="thirtyish | Shared Life Goals &amp; Travel Passport" />
-  <meta property="og:description" content="A calm shared space for couples and close pairs to plan life goals, break dreams into weekly habits, and track trips together. Vibe-coded solo over a weekend." />
-  <meta property="og:image" content="https://siddharthkumar.design/assets/thirtyish/thirtyish-cover.jpg" />
-  <meta property="og:image:width" content="1600" />
-  <meta property="og:image:height" content="1000" />
-  <meta property="og:image:alt" content="thirtyish shared goals board and travel passport UI" />
+  <meta property="og:description" content="A quiet shared notebook for couples and close pairs to plan life goals, break wishes into weekly habits, and collect stamped travel passports." />
+  <meta property="og:image" content="https://siddharthkumar.design/assets/thirtyish/thirtyish-hero-illustration.jpg" />
+  <meta property="og:image:width" content="1408" />
+  <meta property="og:image:height" content="768" />
+  <meta property="og:image:alt" content="thirtyish editorial flat-lay notebook and travel passport illustration" />
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="thirtyish | Shared Life Goals &amp; Travel Passport" />
-  <meta name="twitter:description" content="A calm shared space for couples and close pairs to plan life goals, break dreams into weekly habits, and track trips together. Vibe-coded solo over a weekend." />
-  <meta name="twitter:image" content="https://siddharthkumar.design/assets/thirtyish/thirtyish-cover.jpg" />
-  <meta name="twitter:image:alt" content="thirtyish shared goals board and travel passport UI" />
+  <meta name="twitter:description" content="A quiet shared notebook for couples and close pairs to plan life goals, break wishes into weekly habits, and collect stamped travel passports." />
+  <meta name="twitter:image" content="https://siddharthkumar.design/assets/thirtyish/thirtyish-hero-illustration.jpg" />
+  <meta name="twitter:image:alt" content="thirtyish editorial flat-lay notebook and travel passport illustration" />
 
   <!-- Schema.org JSON-LD Knowledge Graph -->
   <script type="application/ld+json">
@@ -86,8 +86,8 @@
       "operatingSystem": "Web, macOS 14.0+",
       "applicationCategory": "LifestyleApplication",
       "url": "https://thirtyish.helllo-siddharth.workers.dev/",
-      "image": "https://siddharthkumar.design/assets/thirtyish/thirtyish-cover.jpg",
-      "description": "A calm shared space for couples and close pairs to plan life goals, build Harada 3x3 habits, and track trips in a printable passport, vibe-coded solo over a weekend.",
+      "image": "https://siddharthkumar.design/assets/thirtyish/thirtyish-hero-illustration.jpg",
+      "description": "A quiet shared notebook for couples and close pairs to plan life goals, build Harada 3x3 weekly habits, and collect stamped travel passports.",
       "author": { "@id": "https://siddharthkumar.design/#siddharth" },
       "offers": {
         "@type": "Offer",
@@ -102,7 +102,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Patrick+Hand&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
   <style>
     @font-face {
       font-family: "Dirtyline";
@@ -114,7 +114,6 @@
     :root {
       --bg: #f8f8f7;
       --bg-paper: rgba(255, 255, 255, 0.94);
-      --bg-hover: #ffffff;
       --bg-deep: #f2f2f0;
       --ink: #111113;
       --ink-pure: #09090b;
@@ -128,7 +127,7 @@
       --space-band: clamp(44px, 5.2vw, 72px);
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-      /* thirtyish authentic app tokens (scoped to sign-up card & cream showcase) */
+      /* thirtyish stationery palette */
       --t-cream: #FBF4E6;
       --t-surface: #FFFCF5;
       --t-tray: #FCEFD6;
@@ -140,6 +139,7 @@
       --t-mint: #A6E8CE;
       --t-peach: #FFB3A7;
       --t-sky: #B6CCFE;
+      --t-lilac: #DFC2FF;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -159,7 +159,7 @@
     .wrap { max-width: var(--max-w); margin: 0 auto; padding-inline: var(--pad-x); width: 100%; min-width: 0; }
     main, section { min-width: 0; max-width: 100%; }
 
-    /* Universal Pixel-Locked Header + Seamless Scalloped Wave */
+    /* Universal Pixel-Locked Header + Scalloped Wave */
     .top-bar {
       position: sticky !important;
       top: 0 !important;
@@ -236,7 +236,7 @@
       .top-nav a { font-size: 11px !important; letter-spacing: 0.08em !important; }
     }
 
-    /* Portfolio Button Grammar (used sparingly for Primary CTAs & Next Strip) */
+    /* Portfolio Button Grammar */
     .figma-btn {
       position: relative;
       display: inline-flex;
@@ -269,9 +269,9 @@
     .figma-btn .btn-node.bl { bottom: -4.5px; left: -4.5px; }
     .figma-btn .btn-node.br { bottom: -4.5px; right: -4.5px; }
 
-    /* Clean Editorial Project Header (matching Moom & TypoDay) */
+    /* Clean Editorial Project Header */
     .project-head {
-      padding: clamp(48px, 6vw, 76px) 0 clamp(28px, 3.2vw, 44px);
+      padding: clamp(48px, 6vw, 76px) 0 clamp(26px, 3vw, 40px);
     }
     .head-row {
       display: flex;
@@ -280,7 +280,7 @@
       gap: 24px;
       flex-wrap: wrap;
     }
-    .head-left { max-width: 780px; }
+    .head-left { max-width: 760px; }
     .kicker {
       display: block;
       font-size: 11px;
@@ -300,9 +300,9 @@
     }
     .project-lead {
       font-size: clamp(16px, 1.45vw, 19px);
-      line-height: 1.56;
+      line-height: 1.54;
       color: var(--ink);
-      max-width: 60ch;
+      max-width: 58ch;
     }
     .meta-strip {
       display: inline-flex;
@@ -323,16 +323,22 @@
       border-bottom: 1px solid var(--rule);
       white-space: nowrap;
     }
+    .head-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
     .head-link {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--ink-pure);
-      padding: 10px 16px;
+      padding: 10px 15px;
       background: #ffffff;
       border: 1px solid rgba(17, 17, 19, 0.18);
       transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
@@ -343,20 +349,36 @@
       background: var(--ink-pure);
       color: #ffffff;
     }
+    .head-link.is-soft {
+      background: transparent;
+      color: var(--muted);
+    }
+    .head-link.is-soft:hover {
+      background: #ffffff;
+      color: var(--ink-pure);
+    }
     @media (max-width: 640px) {
       .meta-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
-      .meta-item { padding: 8px 8px; text-align: center; white-space: normal; font-size: 10.5px; }
+      .meta-item { padding: 8px 6px; text-align: center; white-space: normal; font-size: 10.5px; }
     }
 
-    /* Section Rhythm (Neutral Hairlines, Zero Purple Borders Inside <main>) */
-    .section { padding: clamp(32px, 4.2vw, 56px) 0; }
+    /* Section Rhythm (Zero Purple Borders Inside Main) */
+    .section { padding: clamp(32px, 4.4vw, 60px) 0; }
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: clamp(20px, 2.5vw, 30px);
+    }
     .sec-kicker {
       font-size: 11px;
       font-weight: 600;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--dim);
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
     .sec-title {
       font-family: "Instrument Serif", Georgia, serif;
@@ -364,22 +386,20 @@
       font-weight: 400;
       line-height: 1.04;
       color: var(--ink-pure);
-      margin-bottom: 12px;
       max-width: 24ch;
     }
-    .sec-sub {
-      font-size: 15px;
-      line-height: 1.62;
+    .sec-why {
+      font-size: 14.5px;
+      line-height: 1.56;
       color: var(--muted);
-      max-width: 62ch;
-      margin-bottom: 28px;
+      max-width: 48ch;
     }
 
-    /* Borderless Full-Width Hero Cover (matching Moom & TypoDay) */
+    /* Borderless Full-Width Editorial Hero Illustration */
     .hero-cover {
       width: 100%;
       overflow: hidden;
-      background: #f2eadc;
+      background: var(--t-cream);
     }
     .hero-cover img {
       width: 100%;
@@ -387,14 +407,278 @@
       display: block;
     }
 
-    /* Clean Neutral Editorial Cards (Zero Purple Borders) */
-    .ed-grid-3 {
+    /* =========================================================================
+       VISUAL DISSECTION STAGE + NUMBERED CALLOUT PINS + COMPACT ANNOTATIONS
+       ========================================================================= */
+    .plate-stage {
+      position: relative;
+      background-color: var(--t-cream);
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.27 0 0 0 0 0.15 0 0 0 0.075 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+      border: 1px solid var(--rule);
+      padding: clamp(20px, 3.2vw, 44px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .plate-inner {
+      position: relative;
+      width: 100%;
+      max-width: 920px;
+    }
+    .plate-inner img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Floating Numbered Callout Pins on Desktop Visual Plates */
+    .pin {
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: #111113;
+      color: #FFE57F;
+      border: 2px solid #ffffff;
+      box-shadow: 0 3px 10px rgba(17, 17, 19, 0.28);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 4;
+    }
+    @media (max-width: 680px) {
+      .pin { width: 22px; height: 22px; font-size: 9.5px; }
+    }
+
+    /* Compact 3-Column Annotation Bar Directly Under Plate */
+    .anno-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-left: 1px solid var(--rule);
+      background: var(--bg-paper);
+    }
+    @media (max-width: 820px) {
+      .anno-grid-3 { grid-template-columns: 1fr; }
+    }
+    .anno-item {
+      padding: clamp(16px, 2vw, 22px) clamp(18px, 2.2vw, 24px);
+      border-right: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .anno-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: #111113;
+      color: #FFE57F;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .anno-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-pure);
+      margin-bottom: 3px;
+      line-height: 1.3;
+    }
+    .anno-copy {
+      font-size: 13px;
+      line-height: 1.48;
+      color: var(--muted);
+    }
+
+    /* Dual Map Side-by-Side Plate Grid (World + Within India) */
+    .dual-plate-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 860px) {
+      .dual-plate-grid { grid-template-columns: 1fr; }
+    }
+    .dual-plate-card {
+      background-color: var(--t-cream);
+      border: 1px solid var(--rule);
+      padding: clamp(16px, 2.2vw, 26px);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .dual-plate-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--t-soft);
+    }
+    .dual-plate-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Split Showcase (Passport Left + 4 Stacked Annotations Right, Settings Left + 4 Right) */
+    .split-dissect {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      border-top: 1px solid var(--rule);
+      border-left: 1px solid var(--rule);
+      background: var(--bg-paper);
+    }
+    @media (max-width: 900px) {
+      .split-dissect { grid-template-columns: 1fr; }
+    }
+    .split-visual {
+      background-color: var(--t-cream);
+      border-right: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      padding: clamp(20px, 3vw, 40px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .split-visual .plate-inner {
+      max-width: 460px;
+    }
+    .split-visual.is-wide .plate-inner {
+      max-width: 560px;
+    }
+    .split-notes {
+      display: flex;
+      flex-direction: column;
+    }
+    .split-note-row {
+      flex: 1;
+      padding: clamp(18px, 2.2vw, 26px) clamp(20px, 2.6vw, 30px);
+      border-right: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    /* Tactile Retro Feel Visual Specimen Strip (3 Visual Cards) */
+    .retro-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       border-top: 1px solid var(--rule);
       border-left: 1px solid var(--rule);
       background: var(--bg-paper);
+      margin-bottom: 20px;
     }
+    @media (max-width: 900px) {
+      .retro-grid { grid-template-columns: 1fr; }
+    }
+    .retro-card {
+      padding: clamp(20px, 2.4vw, 28px);
+      border-right: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .retro-kicker {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+    .swatch-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .swatch-tile {
+      border: 1.5px solid #1B1A18;
+      border-radius: 8px;
+      padding: 10px 8px 8px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .swatch-tile:hover { transform: translateY(-2px); }
+    .swatch-tile.ht {
+      background-image: radial-gradient(rgba(27, 26, 24, 0.15) 1.2px, transparent 1.2px);
+      background-size: 6px 6px;
+    }
+    .swatch-lbl {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #1B1A18;
+      line-height: 1.1;
+    }
+    .swatch-hex {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 9.5px;
+      color: rgba(27, 26, 24, 0.72);
+      margin-top: 3px;
+    }
+
+    .font-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .font-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--rule);
+    }
+    .font-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .font-role {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dim);
+      white-space: nowrap;
+    }
+
+    .logo-specimen {
+      flex: 1;
+      min-height: 132px;
+      background-color: var(--t-cream);
+      background-image:
+        radial-gradient(circle at 24% 22%, rgba(255, 229, 127, 0.35) 0%, transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(166, 232, 206, 0.28) 0%, transparent 55%);
+      border: 1px solid var(--t-rule);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .logo-specimen img {
+      width: min(240px, 84%);
+      height: auto;
+      display: block;
+    }
+
+    /* Compact Senior Judgment & Scope Grid */
     .ed-grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -403,22 +687,15 @@
       background: var(--bg-paper);
     }
     @media (max-width: 860px) {
-      .ed-grid-3, .ed-grid-2 { grid-template-columns: 1fr; }
+      .ed-grid-2 { grid-template-columns: 1fr; }
     }
     .ed-cell {
-      padding: clamp(22px, 2.6vw, 34px);
+      padding: clamp(22px, 2.6vw, 32px);
       border-right: 1px solid var(--rule);
       border-bottom: 1px solid var(--rule);
       display: flex;
       flex-direction: column;
       gap: 10px;
-    }
-    .ed-kicker {
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--dim);
     }
     .ed-cell h3 {
       font-family: "Instrument Serif", Georgia, serif;
@@ -427,13 +704,38 @@
       line-height: 1.1;
       color: var(--ink-pure);
     }
-    .ed-cell p {
-      font-size: 14px;
-      line-height: 1.58;
+    .ledger-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      margin-top: 4px;
+    }
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 132px minmax(0, 1fr);
+      gap: 12px;
+      align-items: baseline;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+    }
+    .ledger-row:first-child { padding-top: 0; border-top: none; }
+    .ledger-key {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--ink-pure);
+    }
+    .ledger-val {
+      font-size: 13.5px;
+      line-height: 1.5;
       color: var(--muted);
     }
+    @media (max-width: 560px) {
+      .ledger-row { grid-template-columns: 1fr; gap: 3px; }
+    }
 
-    /* Real Embedded thirtyish Demo Stage (Clean Flat Framing, Zero Weird Shadows/Curves) */
+    /* Real Embedded thirtyish Demo Stage (At End, With Real Mobile Bottom Dock) */
     .demo-stage {
       background: var(--t-cream);
       border: 1px solid var(--rule);
@@ -441,72 +743,14 @@
     }
     .demo-frame {
       width: 100%;
-      height: 760px;
+      height: 780px;
       border: 0;
       display: block;
       background: var(--t-cream);
       transition: height 0.18s ease;
     }
 
-    /* Scope Cuts & System Ledger */
-    .ledger-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 15px;
-      margin-top: 6px;
-    }
-    .ledger-row {
-      display: grid;
-      grid-template-columns: 124px minmax(0, 1fr);
-      gap: 14px;
-      align-items: baseline;
-      padding-top: 14px;
-      border-top: 1px solid var(--rule);
-    }
-    .ledger-row:first-child { padding-top: 0; border-top: none; }
-    .ledger-key {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      color: var(--ink-pure);
-    }
-    .ledger-val {
-      font-size: 14px;
-      line-height: 1.56;
-      color: var(--muted);
-    }
-    @media (max-width: 560px) {
-      .ledger-row { grid-template-columns: 1fr; gap: 4px; }
-    }
-
-    .cut-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 15px;
-      margin-top: 6px;
-    }
-    .cut-item {
-      padding-top: 14px;
-      border-top: 1px solid var(--rule);
-    }
-    .cut-item:first-child { padding-top: 0; border-top: none; }
-    .cut-title {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--ink-pure);
-      margin-bottom: 3px;
-    }
-    .cut-note {
-      font-size: 13.5px;
-      line-height: 1.56;
-      color: var(--muted);
-    }
-
-    /* =========================================================================
-       EMBEDDED REAL APP SIGN-UP SECTION (Right-Side AuthGate Card, No Illustrations)
-       ========================================================================= */
+    /* Embedded Real App Sign-Up Stage (Right-Side AuthGate Card) */
     .signup-stage {
       background: var(--t-cream);
       background-image:
@@ -525,7 +769,7 @@
       display: flex;
       flex-direction: column;
       gap: 16px;
-      max-width: 480px;
+      max-width: 460px;
     }
     .signup-logo {
       height: 44px;
@@ -542,7 +786,7 @@
     }
     .signup-copy p {
       font-size: 15px;
-      line-height: 1.6;
+      line-height: 1.58;
       color: var(--t-soft);
     }
     .signup-points {
@@ -568,7 +812,7 @@
       flex-shrink: 0;
     }
 
-    /* Exact Right-Side AuthGate Panel from thirtyish/src/components/AuthGate.tsx */
+    /* Exact Right-Side AuthGate Panel from thirtyish */
     .auth-panel {
       width: 100%;
       max-width: 410px;
@@ -597,9 +841,7 @@
       letter-spacing: -0.02em;
       margin: 0;
     }
-    .auth-panel-body {
-      padding: 18px 20px 20px;
-    }
+    .auth-panel-body { padding: 18px 20px 20px; }
     .auth-google-btn {
       width: 100%;
       padding: 10px 14px;
@@ -654,21 +896,9 @@
       cursor: pointer;
       transition: background 0.12s ease, box-shadow 0.12s ease;
     }
-    .auth-mode-btn.is-signin-active {
-      background: var(--t-butter);
-      color: var(--t-ink);
-      box-shadow: 2px 2px 0 var(--t-ink);
-    }
-    .auth-mode-btn.is-signup-active {
-      background: var(--t-mint);
-      color: var(--t-ink);
-      box-shadow: 2px 2px 0 var(--t-ink);
-    }
-    .auth-form {
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-    }
+    .auth-mode-btn.is-signin-active { background: var(--t-butter); color: var(--t-ink); box-shadow: 2px 2px 0 var(--t-ink); }
+    .auth-mode-btn.is-signup-active { background: var(--t-mint); color: var(--t-ink); box-shadow: 2px 2px 0 var(--t-ink); }
+    .auth-form { display: flex; flex-direction: column; gap: 11px; }
     .auth-label {
       display: block;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -689,13 +919,8 @@
       font-size: 13.5px;
       outline: none;
     }
-    .auth-input:focus {
-      box-shadow: 0 0 0 2px var(--t-butter);
-    }
-    .auth-user-row {
-      display: flex;
-      gap: 6px;
-    }
+    .auth-input:focus { box-shadow: 0 0 0 2px var(--t-butter); }
+    .auth-user-row { display: flex; gap: 6px; }
     .auth-check-btn {
       padding: 0 12px;
       border-radius: 6px;
@@ -718,18 +943,8 @@
       border-radius: 5px;
       display: none;
     }
-    .auth-user-msg.is-ok {
-      display: block;
-      border: 1.5px solid #15803D;
-      background: #DCFCE7;
-      color: #166534;
-    }
-    .auth-user-msg.is-err {
-      display: block;
-      border: 1.5px solid #B91C1C;
-      background: #FEE2E2;
-      color: #991B1B;
-    }
+    .auth-user-msg.is-ok { display: block; border: 1.5px solid #15803D; background: #DCFCE7; color: #166534; }
+    .auth-user-msg.is-err { display: block; border: 1.5px solid #B91C1C; background: #FEE2E2; color: #991B1B; }
     .auth-remember {
       display: inline-flex;
       align-items: center;
@@ -740,12 +955,7 @@
       cursor: pointer;
       margin-top: 2px;
     }
-    .auth-remember input {
-      width: 15px;
-      height: 15px;
-      accent-color: var(--t-ink);
-      cursor: pointer;
-    }
+    .auth-remember input { width: 15px; height: 15px; accent-color: var(--t-ink); cursor: pointer; }
     .auth-submit-btn {
       width: 100%;
       margin-top: 4px;
@@ -765,10 +975,7 @@
       cursor: pointer;
       transition: transform 0.1s ease, box-shadow 0.1s ease;
     }
-    .auth-submit-btn:hover {
-      transform: translate(-1px, -1px);
-      box-shadow: 3px 3px 0 var(--t-ink);
-    }
+    .auth-submit-btn:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--t-ink); }
     .auth-handoff-note {
       margin-top: 10px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -778,7 +985,7 @@
     }
     .auth-hidden { display: none !important; }
 
-    /* Unboxed Next Strip (matching Moom & TypoDay: no All Play button, no outer box) */
+    /* Unboxed Next Strip */
     .next-strip {
       display: flex;
       align-items: center;
@@ -900,7 +1107,7 @@
           <span class="kicker">Product Design &amp; Full-Stack Build</span>
           <h1>thirtyish</h1>
           <p class="project-lead">
-            A quiet shared space for couples and close pairs to plan life goals, break big wishes into small weekly habits, and keep a stamped passport of the trips they take together. Designed and vibe-coded solo over a weekend.
+            A quiet shared notebook for couples and close pairs to plan life goals, break big wishes into weekly habits, and collect stamped travel passports. Designed and vibe-coded solo over a weekend.
           </p>
           <div class="meta-strip">
             <span class="meta-item">Weekend Vibe-Coded</span>
@@ -909,60 +1116,447 @@
           </div>
         </div>
 
-        <a class="head-link" href="https://thirtyish.helllo-siddharth.workers.dev/" target="_blank" rel="noopener">
-          Open Live App ↗
-        </a>
+        <div class="head-actions">
+          <a class="head-link is-soft" href="#demo">Try Live Demo ↓</a>
+          <a class="head-link" href="https://thirtyish.helllo-siddharth.workers.dev/" target="_blank" rel="noopener">Open Live App ↗</a>
+        </div>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- 2. BORDERLESS FULL-WIDTH STYLIZED UI COVER -->
+    <!-- 2. SIMPLE EDITORIAL HERO ILLUSTRATION -->
     <section class="section" style="padding-top: 0;">
       <div class="wrap">
         <div class="hero-cover">
-          <img src="/siddharth-kumar/assets/thirtyish/thirtyish-cover.jpg" alt="thirtyish shared goals board and printable travel passport UI" />
+          <img src="/siddharth-kumar/assets/thirtyish/thirtyish-hero-illustration.jpg" alt="Editorial flat-lay illustration of an open shared notebook, passport, postage stamp, compass, paper airplane, and two cups of coffee on warm cream paper" />
         </div>
       </div>
     </section>
 
-    <!-- 3. THE PROBLEM & PRODUCT (LAYMAN-FIRST, PLAIN ENGLISH) -->
-    <section class="section">
+    <!-- 3. OVERVIEW DASHBOARD DISSECTION -->
+    <section class="section" id="overview">
       <div class="wrap">
-        <div class="sec-kicker">01 · The Problem</div>
-        <h2 class="sec-title">Dinner-table plans rarely survive Monday morning</h2>
-        <p class="sec-sub">
-          Couples and close friends talk about trips, marathons, and personal milestones all year, then those plans disappear into WhatsApp threads, Notes folders, or spreadsheets that feel like work. thirtyish replaces task-manager guilt with one warm notebook built for real life.
-        </p>
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">01 · Dashboard Overview</div>
+            <h2 class="sec-title">Quiet momentum without streak guilt</h2>
+          </div>
+          <p class="sec-why">A single glance shows how the year is moving for both of you without turning personal life into a noisy metric dashboard</p>
+        </div>
 
-        <div class="ed-grid-3">
-          <div class="ed-cell">
-            <span class="ed-kicker">01 · Private First</span>
-            <h3>Start alone, invite when ready</h3>
-            <p>Your board begins completely private with no partner sign-up required, then connects 1-on-1 by @username so you choose which goals or trips to share</p>
+        <div class="plate-stage">
+          <div class="plate-inner">
+            <img src="/siddharth-kumar/assets/thirtyish/plates/overview.webp" alt="thirtyish 2026 Overview card showing mint donut ring, Maya and Arjun progress bars, and quarter filter" loading="lazy" />
+            <span class="pin" style="left: 9.5%; top: 53%;" aria-hidden="true">1</span>
+            <span class="pin" style="left: 49%; top: 53%;" aria-hidden="true">2</span>
+            <span class="pin" style="left: 88%; top: 82%;" aria-hidden="true">3</span>
           </div>
-          <div class="ed-cell">
-            <span class="ed-kicker">02 · Manageable Steps</span>
-            <h3>One big goal, eight small habits</h3>
-            <p>Open any intimidating wish to break it into 8 daily or weekly actions (inspired by the Harada 3×3 method) so big plans fit into ordinary weekdays</p>
+        </div>
+        <div class="anno-grid-3">
+          <div class="anno-item">
+            <span class="anno-num">1</span>
+            <div>
+              <div class="anno-title">Donut ring + ASCII bar</div>
+              <div class="anno-copy">Calm completion ratio paired with a tactile retro progress meter in the header</div>
+            </div>
           </div>
-          <div class="ed-cell">
-            <span class="ed-kicker">03 · Tangible Payoff</span>
-            <h3>A passport of real memories</h3>
-            <p>Pin visited and planned countries on an interactive world and India map, then keep a printable stamped passport and quarterly recap of your year</p>
+          <div class="anno-item">
+            <span class="anno-num">2</span>
+            <div>
+              <div class="anno-title">Side-by-side partner bars</div>
+              <div class="anno-copy">Track your own pace next to your partner with no competitive leaderboards</div>
+            </div>
+          </div>
+          <div class="anno-item">
+            <span class="anno-num">3</span>
+            <div>
+              <div class="anno-title">Quarter filter &amp; wraps</div>
+              <div class="anno-copy">Filter down to Q1–Q4 or pull a printable end-of-quarter reflection snapshot</div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. INTERACTIVE LIVE APP DEMO (EXACT REAL UI) -->
+    <!-- 4. SHARED GOAL BOARD DISSECTION -->
+    <section class="section" id="board">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">02 · The Goal Board</div>
+            <h2 class="sec-title">Private by default, shared 1-on-1</h2>
+          </div>
+          <p class="sec-why">Start solo with zero partner sign-up friction, then share individual goals with a partner, friend, or parent while keeping personal ones invisible</p>
+        </div>
+
+        <div class="plate-stage">
+          <div class="plate-inner">
+            <img src="/siddharth-kumar/assets/thirtyish/plates/goals.webp" alt="thirtyish 2026 Goals card showing priority badges, mutual and individual filters, step counters, and completed strikethrough rows" loading="lazy" />
+            <span class="pin" style="left: 13%; top: 27%;" aria-hidden="true">1</span>
+            <span class="pin" style="left: 69%; top: 12%;" aria-hidden="true">2</span>
+            <span class="pin" style="left: 87%; top: 76%;" aria-hidden="true">3</span>
+          </div>
+        </div>
+        <div class="anno-grid-3">
+          <div class="anno-item">
+            <span class="anno-num">1</span>
+            <div>
+              <div class="anno-title">One-tap P0 / P1 / P2 cycling</div>
+              <div class="anno-copy">Click any priority chip inline to shift focus without opening an edit modal</div>
+            </div>
+          </div>
+          <div class="anno-item">
+            <span class="anno-num">2</span>
+            <div>
+              <div class="anno-title">Mutual vs solo separation</div>
+              <div class="anno-copy">Pairwise sharing lets you keep private goals separate from shared couple plans</div>
+            </div>
+          </div>
+          <div class="anno-item">
+            <span class="anno-num">3</span>
+            <div>
+              <div class="anno-title">FLIP glide + step counter</div>
+              <div class="anno-copy">Checked goals glide smoothly to the bottom; 4/8 badges link straight to 3×3 steps</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. WHY HARADA 3x3 DISSECTION -->
+    <section class="section" id="harada">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">03 · Why Harada 3×3</div>
+            <h2 class="sec-title">One big dream, eight small habits</h2>
+          </div>
+          <p class="sec-why">Annual goals stall when they stay vague. Borrowed from Japan&rsquo;s Harada method, a 3×3 grid turns any intimidating ambition into 8 small weekly steps</p>
+        </div>
+
+        <div class="plate-stage">
+          <div class="plate-inner">
+            <img src="/siddharth-kumar/assets/thirtyish/plates/harada.webp" alt="thirtyish Harada 3x3 Habit Grid with yellow core goal center and eight surrounding daily, weekly, and one-off habit cards" loading="lazy" />
+            <span class="pin" style="left: 50%; top: 53%;" aria-hidden="true">1</span>
+            <span class="pin" style="left: 16%; top: 34%;" aria-hidden="true">2</span>
+            <span class="pin" style="left: 72%; top: 10%;" aria-hidden="true">3</span>
+          </div>
+        </div>
+        <div class="anno-grid-3">
+          <div class="anno-item">
+            <span class="anno-num">1</span>
+            <div>
+              <div class="anno-title">Core goal anchored in center</div>
+              <div class="anno-copy">Every surrounding action stays visually tied to the single milestone it serves</div>
+            </div>
+          </div>
+          <div class="anno-item">
+            <span class="anno-num">2</span>
+            <div>
+              <div class="anno-title">Strict 8-square cadence grid</div>
+              <div class="anno-copy">Mix once, daily, and weekly habits with zero infinite sub-task nesting</div>
+            </div>
+          </div>
+          <div class="anno-item">
+            <span class="anno-num">3</span>
+            <div>
+              <div class="anno-title">Templates for common goals</div>
+              <div class="anno-copy">Start from blank squares or pre-filled starters for trips, health, and hobbies</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. WHY WORLD TOUR DISSECTION (WORLD + WITHIN INDIA MAPS) -->
+    <section class="section" id="world-tour">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">04 · Why World Tour</div>
+            <h2 class="sec-title">Travel lives on a map, not a list</h2>
+          </div>
+          <p class="sec-why">Couples plan trips geographically. Seeing countries and Indian states fill in turns someday travel talk into dated shared itineraries</p>
+        </div>
+
+        <div class="dual-plate-grid">
+          <div class="dual-plate-card">
+            <div class="dual-plate-label">
+              <span>Global · D3 Natural Earth + TopoJSON</span>
+              <span>Pan &amp; Zoom</span>
+            </div>
+            <img src="/siddharth-kumar/assets/thirtyish/plates/world-map.webp" alt="thirtyish World Tour interactive D3 world map with visited, planned, and wishlist countries shaded" loading="lazy" />
+          </div>
+          <div class="dual-plate-card">
+            <div class="dual-plate-label">
+              <span>Local · Within India State Atlas</span>
+              <span>36 States &amp; UTs</span>
+            </div>
+            <img src="/siddharth-kumar/assets/thirtyish/plates/india-map.webp" alt="thirtyish Within India interactive SVG map shading Goa, Himachal Pradesh, and Kerala" loading="lazy" />
+          </div>
+        </div>
+        <div class="anno-grid-3" style="border-top: none;">
+          <div class="anno-item">
+            <span class="anno-num">1</span>
+            <div>
+              <div class="anno-title">Real interactive vector maps</div>
+              <div class="anno-copy">Click any country or Indian state to log dates, partner tags, and trip notes</div>
+            </div>
+          </div>
+          <div class="anno-item">
+            <span class="anno-num">2</span>
+            <div>
+              <div class="anno-title">Visited · Planned · Wishlist</div>
+              <div class="anno-copy">Instant mint, peach, and butter fills separate booked trips from dream pins</div>
+            </div>
+          </div>
+          <div class="anno-item">
+            <span class="anno-num">3</span>
+            <div>
+              <div class="anno-title">Multi-country trip grouping</div>
+              <div class="anno-copy">Bundle connected stops like Japan + Vietnam into one dated round-trip folder</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. WHY A PRINTABLE PASSPORT DISSECTION -->
+    <section class="section" id="passport">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">05 · Why a Passport</div>
+            <h2 class="sec-title">Turn checked boxes into a keepsake</h2>
+          </div>
+          <p class="sec-why">Ticking off tasks feels transactional. A two-flap printable passport gives couples an emotional artifact worth saving at year-end</p>
+        </div>
+
+        <div class="split-dissect">
+          <div class="split-visual">
+            <div class="plate-inner">
+              <img src="/siddharth-kumar/assets/thirtyish/plates/passport.webp" alt="thirtyish two-flap printable Passport booklet with halftone dotted world map, curved flight arcs, flag badges, and 44-character ICAO MRZ" loading="lazy" />
+              <span class="pin" style="left: 66%; top: 24%;" aria-hidden="true">1</span>
+              <span class="pin" style="left: 50%; top: 47%;" aria-hidden="true">2</span>
+              <span class="pin" style="left: 80%; top: 61%;" aria-hidden="true">3</span>
+              <span class="pin" style="left: 50%; top: 92%;" aria-hidden="true">4</span>
+            </div>
+          </div>
+
+          <div class="split-notes">
+            <div class="split-note-row">
+              <span class="anno-num">1</span>
+              <div>
+                <div class="anno-title">Halftone map + flight arcs</div>
+                <div class="anno-copy">Curved terracotta and indigo routes radiate from home to every pinned country on a dot-screened world atlas</div>
+              </div>
+            </div>
+            <div class="split-note-row">
+              <span class="anno-num">2</span>
+              <div>
+                <div class="anno-title">Overlapping country flags</div>
+                <div class="anno-copy">Status-ringed flag chips gather automatically as you log visited and planned destinations</div>
+              </div>
+            </div>
+            <div class="split-note-row">
+              <span class="anno-num">3</span>
+              <div>
+                <div class="anno-title">Security watermark &amp; foil mark</div>
+                <div class="anno-copy">Compass guilloché lines, angled security text, and the cursive thirtyish stamp echo real travel documents</div>
+              </div>
+            </div>
+            <div class="split-note-row">
+              <span class="anno-num">4</span>
+              <div>
+                <div class="anno-title">Live 44-char ICAO MRZ + print</div>
+                <div class="anno-copy">Encodes your name, issue date, and country codes dynamically, with one-click All Time or yearly printing</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. RETRO STATIONERY FEEL + PERSONAL SETTINGS DISSECTION -->
+    <section class="section" id="craft-settings">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">06 · Tactile Feel &amp; Settings</div>
+            <h2 class="sec-title">Warm paper, retro accents &amp; personal controls</h2>
+          </div>
+          <p class="sec-why">Life apps are opened on Sunday afternoons, not standups. Paper grain, halftone tints, and 8-bit character avatars keep it playful and personal</p>
+        </div>
+
+        <!-- Visual Retro System Specimens -->
+        <div class="retro-grid">
+          <div class="retro-card">
+            <span class="retro-kicker">Stationery &amp; Halftone Palette · Click to Copy</span>
+            <div class="swatch-row">
+              <button class="swatch-tile" type="button" data-copy-hex="#FBF4E6" style="background:#FBF4E6;">
+                <span class="swatch-lbl">Cream</span>
+                <span class="swatch-hex">#FBF4E6</span>
+              </button>
+              <button class="swatch-tile ht" type="button" data-copy-hex="#FFE57F" style="background-color:#FFE57F;">
+                <span class="swatch-lbl">Butter</span>
+                <span class="swatch-hex">#FFE57F</span>
+              </button>
+              <button class="swatch-tile ht" type="button" data-copy-hex="#A6E8CE" style="background-color:#A6E8CE;">
+                <span class="swatch-lbl">Mint</span>
+                <span class="swatch-hex">#A6E8CE</span>
+              </button>
+              <button class="swatch-tile ht" type="button" data-copy-hex="#FFB3A7" style="background-color:#FFB3A7;">
+                <span class="swatch-lbl">Peach</span>
+                <span class="swatch-hex">#FFB3A7</span>
+              </button>
+              <button class="swatch-tile ht" type="button" data-copy-hex="#B6CCFE" style="background-color:#B6CCFE;">
+                <span class="swatch-lbl">Sky</span>
+                <span class="swatch-hex">#B6CCFE</span>
+              </button>
+              <button class="swatch-tile ht" type="button" data-copy-hex="#DFC2FF" style="background-color:#DFC2FF;">
+                <span class="swatch-lbl">Lilac</span>
+                <span class="swatch-hex">#DFC2FF</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="retro-card">
+            <span class="retro-kicker">4-Font Stationery Stack</span>
+            <div class="font-stack">
+              <div class="font-row">
+                <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:20px;color:#1B1A18;">2026 Overview</span>
+                <span class="font-role">Display</span>
+              </div>
+              <div class="font-row">
+                <span style="font-family:'Patrick Hand',cursive;font-size:21px;color:#1B1A18;">Visit Kyoto in spring</span>
+                <span class="font-role">Handwritten</span>
+              </div>
+              <div class="font-row">
+                <span style="font-family:'Silkscreen',monospace;font-size:12px;color:#1B1A18;">P0 · WEEKLY · Q2</span>
+                <span class="font-role">8-Bit Chips</span>
+              </div>
+              <div class="font-row">
+                <span style="font-family:'DM Sans',sans-serif;font-weight:600;font-size:14.5px;color:#1B1A18;">Clean everyday UI copy</span>
+                <span class="font-role">Interface</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="retro-card">
+            <span class="retro-kicker">Custom Script Wordmark</span>
+            <div class="logo-specimen">
+              <img src="/siddharth-kumar/assets/thirtyish/logo-thirtyish.svg" alt="thirtyish cursive butter yellow script logo with black ink shadow" loading="lazy" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Real Settings Modal Dissection -->
+        <div class="split-dissect">
+          <div class="split-visual is-wide">
+            <div class="plate-inner">
+              <img src="/siddharth-kumar/assets/thirtyish/plates/settings.webp" alt="thirtyish Settings modal featuring 9 8-bit pixel character avatars, partner name fields, 1-on-1 connections, and activity logs" loading="lazy" />
+              <span class="pin" style="left: 44%; top: 36%;" aria-hidden="true">1</span>
+              <span class="pin" style="left: 72%; top: 61%;" aria-hidden="true">2</span>
+              <span class="pin" style="left: 34%; top: 73%;" aria-hidden="true">3</span>
+            </div>
+          </div>
+
+          <div class="split-notes">
+            <div class="split-note-row">
+              <span class="anno-num">1</span>
+              <div>
+                <div class="anno-title">9 8-bit pixel characters</div>
+                <div class="anno-copy">Pick cat, astro, wizard, dino, or initial sprites independently for each partner across every board badge</div>
+              </div>
+            </div>
+            <div class="split-note-row">
+              <span class="anno-num">2</span>
+              <div>
+                <div class="anno-title">Pairwise connections &amp; links</div>
+                <div class="anno-copy">Send a 1-on-1 request by @username or single-use invite link without exposing your private board</div>
+              </div>
+            </div>
+            <div class="split-note-row">
+              <span class="anno-num">3</span>
+              <div>
+                <div class="anno-title">Categorized activity logs</div>
+                <div class="anno-copy">Lightweight audit trail split across Goals and World Tour updates so nothing gets lost silently</div>
+              </div>
+            </div>
+            <div class="split-note-row">
+              <span class="anno-num">4</span>
+              <div>
+                <div class="anno-title">Calendar sync &amp; macOS widgets</div>
+                <div class="anno-copy">Sync trips via Google Calendar / .ics and pin habits outside the browser with a native SwiftUI companion app</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. COMPACT PRODUCT JUDGMENT & 48-HR ARCHITECTURE (FOR DESIGN MANAGERS) -->
+    <section class="section" id="architecture">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">07 · Scope &amp; Architecture</div>
+            <h2 class="sec-title">What was cut and shipped in 48 hours</h2>
+          </div>
+          <p class="sec-why">Vibe coding compresses implementation time, not product judgment. Keeping scope ruthless let every shipped surface feel finished</p>
+        </div>
+
+        <div class="ed-grid-2">
+          <div class="ed-cell">
+            <h3>Deliberately left out</h3>
+            <ul class="ledger-list">
+              <li class="ledger-row">
+                <span class="ledger-key">No in-app chat</span>
+                <span class="ledger-val">Couples already talk on WhatsApp and iMessage; duplicating threads adds clutter</span>
+              </li>
+              <li class="ledger-row">
+                <span class="ledger-key">No public feeds</span>
+                <span class="ledger-val">Personal goals stay honest only when nobody is performing for an audience</span>
+              </li>
+              <li class="ledger-row">
+                <span class="ledger-key">No streak nagging</span>
+                <span class="ledger-val">Quarterly recaps and printable passports reward reflection instead of guilt</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="ed-cell">
+            <h3>Weekend stack shipped</h3>
+            <ul class="ledger-list">
+              <li class="ledger-row">
+                <span class="ledger-key">Interface &amp; Motion</span>
+                <span class="ledger-val">React, TypeScript, FLIP check-off glide physics, custom cursive SVG mark</span>
+              </li>
+              <li class="ledger-row">
+                <span class="ledger-key">Maps &amp; Print</span>
+                <span class="ledger-val">D3 Natural Earth, TopoJSON world atlas, India SVG states, print-ready passport</span>
+              </li>
+              <li class="ledger-row">
+                <span class="ledger-key">Edge &amp; Native</span>
+                <span class="ledger-val">Cloudflare Workers, Supabase pairwise auth, Google OAuth, SwiftUI macOS widgets</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. TRY IT LIVE (AT THE END, REAL APP WITH MOBILE BOTTOM DOCK) -->
     <section class="section" id="demo">
       <div class="wrap">
-        <div class="sec-kicker">02 · Try It Live</div>
-        <h2 class="sec-title">Play with the real app, no account needed</h2>
-        <p class="sec-sub">
-          Explore Maya and Arjun&rsquo;s workspace below. Check off a goal, test the 3×3 habit grid, click any country on the World Tour map, or open their travel passport.
-        </p>
+        <div class="sec-head">
+          <div>
+            <div class="sec-kicker">08 · Try It Live</div>
+            <h2 class="sec-title">Play with Maya and Arjun&rsquo;s real board</h2>
+          </div>
+          <p class="sec-why">Test every feature above with zero login: check goals, tap 3×3 habits, zoom the World &amp; India maps, open Passport, or swap 8-bit avatars in Settings</p>
+        </div>
 
         <div class="demo-stage">
           <iframe
@@ -976,83 +1570,10 @@
       </div>
     </section>
 
-    <!-- 5. PRODUCT JUDGMENT, TRADEOFFS & ARCHITECTURE (SENIOR DESIGN MANAGER LENS) -->
-    <section class="section" id="methodology">
-      <div class="wrap">
-        <div class="sec-kicker">03 · Product Judgment &amp; Build</div>
-        <h2 class="sec-title">Tradeoffs that made a weekend build feel like a real product</h2>
-        <p class="sec-sub">
-          AI-assisted vibe coding compresses implementation time, not product judgment. Shipping a durable app solo over a weekend came down to strict privacy modeling, restrained mechanics, and knowing what to leave out.
-        </p>
-
-        <div class="ed-grid-3" style="margin-bottom: 24px;">
-          <div class="ed-cell">
-            <span class="ed-kicker">Privacy Model</span>
-            <h3>Pairwise graph over shared workspaces</h3>
-            <p>Most couple apps force both people into one merged room. Modeling connections strictly 1-on-1 lets someone share a Europe trip with their partner and a health checkup with a parent without leaking private goals across relationships.</p>
-          </div>
-          <div class="ed-cell">
-            <span class="ed-kicker">Retention Mechanic</span>
-            <h3>Keepsakes over streak anxiety</h3>
-            <p>Gamified streaks and nagging reminders drive silent churn in personal life tools. Anchoring return visits around quarterly recaps, calendar sync, and a printable passport rewards reflection instead of compliance.</p>
-          </div>
-          <div class="ed-cell">
-            <span class="ed-kicker">Interaction Craft</span>
-            <h3>Tactile calm in the smallest loops</h3>
-            <p>Personal tools are opened on quiet Sunday afternoons, not standups. Archival paper grain, FLIP check-off glide physics, and cached vector map projections keep every interaction immediate and unhurried.</p>
-          </div>
-        </div>
-
-        <div class="ed-grid-2">
-          <div class="ed-cell">
-            <span class="ed-kicker">Scope Discipline</span>
-            <h3>What I deliberately cut</h3>
-            <ul class="cut-list">
-              <li class="cut-item">
-                <div class="cut-title">No in-app chat or comment threads</div>
-                <div class="cut-note">Couples already talk on WhatsApp and iMessage; duplicating messaging adds noise without helping anyone follow through</div>
-              </li>
-              <li class="cut-item">
-                <div class="cut-title">No public feeds or social profiles</div>
-                <div class="cut-note">Life goals stay honest only when nobody is performing for an audience</div>
-              </li>
-              <li class="cut-item">
-                <div class="cut-title">No AI goal-writing gimmicks</div>
-                <div class="cut-note">People already know what they want to live; the real friction is turning a wish into small steps and remembering it six months later</div>
-              </li>
-            </ul>
-          </div>
-
-          <div class="ed-cell">
-            <span class="ed-kicker">System &amp; Technical Scope</span>
-            <h3>Architecture shipped in 48 hours</h3>
-            <ul class="ledger-list">
-              <li class="ledger-row">
-                <span class="ledger-key">Interface &amp; Motion</span>
-                <span class="ledger-val">React + TypeScript, custom FLIP check-off transitions, responsive stationery tokens, and a custom cursive SVG wordmark</span>
-              </li>
-              <li class="ledger-row">
-                <span class="ledger-key">Maps &amp; Print</span>
-                <span class="ledger-val">D3 Natural Earth projections, TopoJSON world atlas, SVG India state boundaries, and a print-ready ICAO passport booklet</span>
-              </li>
-              <li class="ledger-row">
-                <span class="ledger-key">Backend &amp; Auth</span>
-                <span class="ledger-val">Cloudflare Workers edge deployment, Supabase auth with pairwise access control, and Google OAuth sign-in</span>
-              </li>
-              <li class="ledger-row">
-                <span class="ledger-key">Outside the Browser</span>
-                <span class="ledger-val">Google Calendar &amp; <code>.ics</code> schedule export plus a companion SwiftUI macOS app with WidgetKit desktop widgets</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. EMBEDDED SIGN-UP CARD (EXACT RIGHT-SIDE AUTH UI FROM APP, ZERO ILLUSTRATIONS) -->
+    <!-- 11. START YOUR OWN BOARD (REAL RIGHT-SIDE AUTH CARD) -->
     <section class="section" id="signup">
       <div class="wrap">
-        <div class="sec-kicker">04 · Start Your Own Board</div>
+        <div class="sec-kicker">09 · Start Your Own Board</div>
 
         <div class="signup-stage">
           <div class="signup-copy">
@@ -1068,7 +1589,6 @@
             </ul>
           </div>
 
-          <!-- Exact Right-Side AuthGate Panel from thirtyish -->
           <div class="auth-panel" aria-label="thirtyish sign up and sign in">
             <div class="auth-panel-head">
               <h3>Unlock your board</h3>
@@ -1148,7 +1668,7 @@
       </div>
     </section>
 
-    <!-- 7. NEXT IN PLAYGROUND -->
+    <!-- 12. NEXT IN PLAYGROUND -->
     <section class="section" style="padding-top: 8px;">
       <div class="wrap">
         <div class="next-strip">
@@ -1246,12 +1766,26 @@
       window.addEventListener("message", (event) => {
         if (!demoFrame || !event.data || event.data.type !== "thirtyish-demo-height") return;
         const h = Number(event.data.height);
-        if (Number.isFinite(h) && h >= 520 && h <= 2200) {
-          demoFrame.style.height = Math.ceil(h + 6) + "px";
+        if (Number.isFinite(h) && h >= 420 && h <= 2400) {
+          demoFrame.style.height = Math.ceil(h + 4) + "px";
         }
       });
 
-      /* 2. Authentic right-side AuthGate sign-up / sign-in handoff to live app */
+      /* 2. Click-to-copy retro stationery palette swatches */
+      document.querySelectorAll("[data-copy-hex]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const hex = btn.dataset.copyHex;
+          const hexEl = btn.querySelector(".swatch-hex");
+          if (navigator.clipboard) navigator.clipboard.writeText(hex).catch(() => {});
+          if (hexEl) {
+            const orig = hexEl.textContent;
+            hexEl.textContent = "Copied";
+            setTimeout(() => { hexEl.textContent = orig; }, 1100);
+          }
+        });
+      });
+
+      /* 3. Authentic right-side AuthGate sign-up / sign-in handoff to live app */
       const LIVE_APP_URL = "https://thirtyish.helllo-siddharth.workers.dev/";
       let mode = "signup";
 
