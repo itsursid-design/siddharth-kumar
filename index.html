@@ -1734,7 +1734,28 @@
       <div class="work-grid figma-frame">
         <span class="figma-node tl"></span><span class="figma-node tr"></span>
         <span class="figma-node bl"></span><span class="figma-node br"></span>
-        <!-- 1. LookAway -->
+        <!-- 1. thirtyish -->
+        <article class="work-cell" data-project="thirtyish">
+          <div>
+            <div class="wc-top">
+              <span>Web &amp; macOS App</span>
+              <span class="wc-tag live">Weekend Vibe-Coded</span>
+            </div>
+            <div class="wc-media ratio-16-10">
+              <img src="/assets/thirtyish/thirtyish-cover.jpg" alt="thirtyish shared goals board and travel passport UI">
+            </div>
+            <h3 class="wc-title">thirtyish: <em>Plan real life together</em></h3>
+            <p class="wc-desc">A calm shared board for couples and close pairs to plan life goals, build weekly habits, and track travels in a printable passport</p>
+          </div>
+          <div class="wc-foot">
+            <div class="wc-metrics">
+              <div><div class="m-val">48 hrs</div><div class="m-lbl">Solo Vibe-Coded</div></div>
+              <div><div class="m-val">Web + Mac</div><div class="m-lbl">Live Product</div></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. LookAway -->
         <article class="work-cell" data-project="lookaway">
           <div>
             <div class="wc-top">
@@ -1753,27 +1774,6 @@
             <div class="wc-metrics">
               <div><div class="m-val">Free</div><div class="m-lbl">Download</div></div>
               <div><div class="m-val">20 blinks</div><div class="m-lbl">Clinically Proven</div></div>
-            </div>
-          </div>
-        </article>
-
-        <!-- 2. Deadly Sins -->
-        <article class="work-cell" data-project="deadly">
-          <div>
-            <div class="wc-top">
-              <span>Display Typeface</span>
-              <span class="wc-tag live">Available for free</span>
-            </div>
-            <div class="wc-media ratio-16-10 ratio-fit">
-              <img src="/assets/deadly-sins.png" alt="Deadly Sins Display Typeface">
-            </div>
-            <h3 class="wc-title">Deadly Sins</h3>
-            <p class="wc-desc">An experimental geometric display typeface built for bold editorial headlines</p>
-          </div>
-          <div class="wc-foot">
-            <div class="wc-metrics">
-              <div><div class="m-val">Free</div><div class="m-lbl">Download</div></div>
-              <div><div class="m-val">Display</div><div class="m-lbl">Custom Letterforms</div></div>
             </div>
           </div>
         </article>
@@ -3067,6 +3067,7 @@
     document.querySelectorAll("[data-project]").forEach(el => {
       el.addEventListener("click", () => {
         const ROUTES = {
+          thirtyish: "/play/thirtyish/",
           lookaway: "/play/lookaway/",
           deadly: "/play/deadly-sins/",
           widgets: "/work/jira-widgets/",
