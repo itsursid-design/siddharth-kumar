@@ -1734,7 +1734,28 @@
       <div class="work-grid figma-frame">
         <span class="figma-node tl"></span><span class="figma-node tr"></span>
         <span class="figma-node bl"></span><span class="figma-node br"></span>
-        <!-- 1. LookAway -->
+        <!-- 1. thirtyish -->
+        <article class="work-cell" data-project="thirtyish">
+          <div>
+            <div class="wc-top">
+              <span>Web &amp; macOS App</span>
+              <span class="wc-tag live">Weekend Vibe-Coded</span>
+            </div>
+            <div class="wc-media ratio-16-10">
+              <img src="/siddharth-kumar/assets/thirtyish/thirtyish-cover.jpg" alt="thirtyish shared goals board and travel passport UI">
+            </div>
+            <h3 class="wc-title">thirtyish: <em>Plan real life together</em></h3>
+            <p class="wc-desc">A calm shared board for couples and close pairs to plan life goals, build weekly habits, and track travels in a printable passport</p>
+          </div>
+          <div class="wc-foot">
+            <div class="wc-metrics">
+              <div><div class="m-val">48 hrs</div><div class="m-lbl">Solo Vibe-Coded</div></div>
+              <div><div class="m-val">Web + Mac</div><div class="m-lbl">Live Product</div></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. LookAway -->
         <article class="work-cell" data-project="lookaway">
           <div>
             <div class="wc-top">
@@ -1753,27 +1774,6 @@
             <div class="wc-metrics">
               <div><div class="m-val">Free</div><div class="m-lbl">Download</div></div>
               <div><div class="m-val">20 blinks</div><div class="m-lbl">Clinically Proven</div></div>
-            </div>
-          </div>
-        </article>
-
-        <!-- 2. Deadly Sins -->
-        <article class="work-cell" data-project="deadly">
-          <div>
-            <div class="wc-top">
-              <span>Display Typeface</span>
-              <span class="wc-tag live">Available for free</span>
-            </div>
-            <div class="wc-media ratio-16-10 ratio-fit">
-              <img src="/siddharth-kumar/assets/deadly-sins.png" alt="Deadly Sins Display Typeface">
-            </div>
-            <h3 class="wc-title">Deadly Sins</h3>
-            <p class="wc-desc">An experimental geometric display typeface built for bold editorial headlines</p>
-          </div>
-          <div class="wc-foot">
-            <div class="wc-metrics">
-              <div><div class="m-val">Free</div><div class="m-lbl">Download</div></div>
-              <div><div class="m-val">Display</div><div class="m-lbl">Custom Letterforms</div></div>
             </div>
           </div>
         </article>
@@ -1924,7 +1924,7 @@
       glyphEl.classList.add("is-chrome");
       const img = document.createElement("img");
       img.className = "m-chrome-img";
-      img.src = "/siddharth-kumar/assets/masthead-chrome/" + spec.file;
+      img.src = "/assets/masthead-chrome/" + spec.file;
       img.alt = "";
       img.draggable = false;
       img.decoding = "sync";
@@ -2888,7 +2888,7 @@
       monitoring: {
         kicker: "ATLASSIAN · 2025 · UNDER NDA",
         title: "Monitoring Command Center",
-        img: "/siddharth-kumar/assets/monitoring-command-center.png",
+        img: "/assets/monitoring-command-center.png",
         desc: "A novel, centralized space unifying alerts and real-time monitoring across IT services, reimagining the maintenance phase of the software development lifecycle.",
         evidence: [
           { k: "Scope", v: "Centralized IT Service Alerting & Monitoring" },
@@ -2904,7 +2904,7 @@
       opsgenie: {
         kicker: "ATLASSIAN · OPSGENIE → JSM · 2024 · UNDER NDA",
         title: "Migrating 1 million customers & 8 million users of Opsgenie",
-        img: "/siddharth-kumar/assets/framerusercontent.com/images/HVKOeeI8sZ0okOWCvz3h7neC80I.png",
+        img: "/assets/framerusercontent.com/images/HVKOeeI8sZ0okOWCvz3h7neC80I.png",
         desc: "Architected self-serve migration flows to move legacy Opsgenie organizations into Jira Service Management without disrupting mission-critical on-call alerting.",
         evidence: [
           { k: "Role & Timeline", v: "Lead Product Designer · 8 Months" },
@@ -2923,7 +2923,7 @@
       widgets: {
         kicker: "ATLASSIAN · JIRA MOBILE IOS · 2023 · PUBLIC CASE STUDY",
         title: "Goodbye screen fatigue, and hi Jira widgets!",
-        img: "/siddharth-kumar/assets/framerusercontent.com/images/DcwOEJuhnScTtHKSVZZuGd0P9k.png",
+        img: "/assets/framerusercontent.com/images/DcwOEJuhnScTtHKSVZZuGd0P9k.png",
         desc: "On-call engineers faced constant anxiety checking web and mobile dashboards. Crafted glanceable Small, Medium, and Large iOS widgets delivering critical alert context at a glance.",
         evidence: [
           { k: "Direct Contribution", v: "End-to-end UX, Research, Micro-interactions, Showreel" },
@@ -2940,7 +2940,7 @@
       lookaway: {
         kicker: "NATIVE MACOS · SWIFT & SWIFTUI · OPEN SOURCE · V2.0",
         title: "LookAway | Rest your eyes, effortlessly",
-        img: "/siddharth-kumar/assets/lookaway/v2-style-compact.png",
+        img: "/assets/lookaway/v2-style-compact.png",
         desc: "A featherlight native Apple Silicon Liquid Glass pill with 3 visual styles (Compact Pill, Large Pill, and Expanded Notch) that unfolds below your MacBook notch every 20 minutes, giving you 5 seconds to breathe and pacing 20 full blinks with a 220 Hz cue.",
         evidence: [
           { k: "Architecture", v: "100% Native Swift & SwiftUI · 3 unified light Liquid Glass styles" },
@@ -2950,13 +2950,13 @@
           { val: "v2.0", lbl: "3 Glass Styles" },
           { val: "0%", lbl: "Idle GPU" }
         ],
-        href: "/siddharth-kumar/play/lookaway/",
+        href: "/play/lookaway/",
         cta: "Explore & Download LookAway ↗"
       },
       onboarding: {
         kicker: "ATLASSIAN · JIRA SERVICE MANAGEMENT · 2023 · UNDER NDA",
         title: "Increasing the discovery & adaptation of IT Operations",
-        img: "/siddharth-kumar/assets/framerusercontent.com/images/BZUjtWOLRkGtUhDb8PpUSf9AbyU.png",
+        img: "/assets/framerusercontent.com/images/BZUjtWOLRkGtUhDb8PpUSf9AbyU.png",
         desc: "New enterprise ITSM features were buried and confusing for admins. Synthesized 20+ participant sessions into targeted growth funnels and guided onboarding flows.",
         evidence: [
           { k: "Role & Timeline", v: "Lead Designer · 6 Months" },
@@ -2972,7 +2972,7 @@
       stakeholder: {
         kicker: "ATLASSIAN · INCIDENT MANAGEMENT · 2024 · UNDER NDA",
         title: "Empowering admins to standardise stakeholder updates",
-        img: "/siddharth-kumar/assets/framerusercontent.com/images/QF2ZpwtllmMRikAefo4PhW3fXo.png",
+        img: "/assets/framerusercontent.com/images/QF2ZpwtllmMRikAefo4PhW3fXo.png",
         desc: "Streamlined proactive incident communication templates and audience controls so enterprise admins broadcast accurate status updates during high-pressure outages.",
         evidence: [
           { k: "Domain", v: "Enterprise Incident Response · B2B SaaS" },
@@ -2987,7 +2987,7 @@
       olx: {
         kicker: "OLX GROUP · SPECULATIVE AI · 2022 · PUBLIC",
         title: "How might car selling look in an AI-driven future?",
-        img: "/siddharth-kumar/assets/framerusercontent.com/images/KobvkIqCQiq8uH51pH11NYGu5RE.png",
+        img: "/assets/framerusercontent.com/images/KobvkIqCQiq8uH51pH11NYGu5RE.png",
         desc: "Explored speculative user journeys for future car buyers and sellers in an AI-driven world over 6 months, pitching vision-led concepts to leadership, with one concept adapted into production.",
         evidence: [
           { k: "Timeline", v: "6-month vision-led speculative project" },
@@ -3002,7 +3002,7 @@
       lightsout: {
         kicker: "INTERACTIVE WEB · CLOUDFLARE PAGES + RELAY",
         title: "Lights Out",
-        img: "/siddharth-kumar/assets/lookaway/widget-render.png",
+        img: "/assets/lookaway/widget-render.png",
         desc: "A playful real-time interactive web puzzle & Cloudflare relay built end-to-end to explore tactile motion, sound, and speed.",
         evidence: [
           { k: "Stack", v: "Cloudflare Pages + Workers Relay" },
@@ -3017,7 +3017,7 @@
       typefaces: {
         kicker: "TYPOGRAPHY · 3 ORIGINAL TYPEFACES",
         title: "Mura, Marth Stencil & Deadly Sins",
-        img: "/siddharth-kumar/assets/framerusercontent.com/images/KobvkIqCQiq8uH51pH11NYGu5RE.png",
+        img: "/assets/framerusercontent.com/images/KobvkIqCQiq8uH51pH11NYGu5RE.png",
         desc: "Three original display and stencil typefaces designed from first principles alongside hand-lettered calligraphy explorations.",
         evidence: [
           { k: "Typefaces", v: "Mura · Marth Stencil Regular · Deadly Sins" },
@@ -3067,12 +3067,13 @@
     document.querySelectorAll("[data-project]").forEach(el => {
       el.addEventListener("click", () => {
         const ROUTES = {
-          lookaway: "/siddharth-kumar/play/lookaway/",
-          deadly: "/siddharth-kumar/play/deadly-sins/",
-          widgets: "/siddharth-kumar/work/jira-widgets/",
-          monitoring: "/siddharth-kumar/work/monitoring-command-center/",
-          opsgenie: "/siddharth-kumar/work/opsgenie-migration/",
-          stakeholder: "/siddharth-kumar/work/stakeholder-updates/"
+          thirtyish: "/siddharth-kumar/play/thirtyish/",
+          lookaway: "/play/lookaway/",
+          deadly: "/play/deadly-sins/",
+          widgets: "/work/jira-widgets/",
+          monitoring: "/work/monitoring-command-center/",
+          opsgenie: "/work/opsgenie-migration/",
+          stakeholder: "/work/stakeholder-updates/"
         };
         if (ROUTES[el.dataset.project]) {
           window.location.href = ROUTES[el.dataset.project];
