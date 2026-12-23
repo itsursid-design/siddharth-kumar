@@ -974,6 +974,30 @@
     }
     .work-cell:hover .wc-media > img { transform: scale(1.035); }
 
+    /* thirtyish Large Official Script Logo Thumbnail */
+    .thirtyish-logo-cover {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10% 12%;
+      background-color: #FBF4E6;
+      background-image:
+        radial-gradient(circle at 22% 20%, rgba(255, 229, 127, 0.34) 0%, transparent 52%),
+        radial-gradient(circle at 82% 84%, rgba(166, 232, 206, 0.28) 0%, transparent 54%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.27 0 0 0 0 0.16 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+      overflow: hidden;
+    }
+    .thirtyish-logo-cover > img {
+      position: relative !important;
+      inset: auto !important;
+      width: 74% !important;
+      height: auto !important;
+      max-height: 62%;
+      object-fit: contain !important;
+      transition: transform 0.55s var(--ease);
+    }
+    .work-cell:hover .thirtyish-logo-cover > img { transform: scale(1.045); }
+
     /* LookAway macOS Liquid Glass App Icon Cover */
     .lookaway-glass-cover {
       display: flex;
@@ -1741,8 +1765,8 @@
               <span>Web &amp; macOS App</span>
               <span class="wc-tag live">Weekend Vibe-Coded</span>
             </div>
-            <div class="wc-media ratio-16-10">
-              <img src="/assets/thirtyish/thirtyish-cover.jpg" alt="thirtyish shared goals board and travel passport UI">
+            <div class="wc-media ratio-16-10 thirtyish-logo-cover">
+              <img src="/assets/thirtyish/logo-thirtyish.svg" alt="thirtyish logo">
             </div>
             <h3 class="wc-title">thirtyish: <em>Plan real life together</em></h3>
             <p class="wc-desc">A calm shared board for couples and close pairs to plan life goals, build weekly habits, and track travels in a printable passport</p>
