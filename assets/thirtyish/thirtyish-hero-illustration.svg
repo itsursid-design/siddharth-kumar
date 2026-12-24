@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="108 42 604 456" fill="none" role="img" aria-label="Editorial vector illustration of an open shared notebook, travel passport, postage stamp, compass, paper airplane, fountain pen, and two cups of coffee">
+  <defs>
+    <!-- Subtle Risograph Halftone Patterns matching thirtyish design system -->
+    <pattern id="ht-sky" width="7" height="7" patternUnits="userSpaceOnUse">
+      <circle cx="3.5" cy="3.5" r="1.15" fill="#1B1A18" fill-opacity="0.10" />
+    </pattern>
+    <pattern id="ht-butter" width="7" height="7" patternUnits="userSpaceOnUse">
+      <circle cx="3.5" cy="3.5" r="1.15" fill="#1B1A18" fill-opacity="0.11" />
+    </pattern>
+    <pattern id="ht-peach" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.05" fill="#1B1A18" fill-opacity="0.10" />
+    </pattern>
+    <pattern id="ht-lilac" width="7" height="7" patternUnits="userSpaceOnUse">
+      <circle cx="3.5" cy="3.5" r="1.1" fill="#1B1A18" fill-opacity="0.10" />
+    </pattern>
+    <filter id="soft-shadow" x="-12%" y="-12%" width="128%" height="128%">
+      <feDropShadow dx="4" dy="6" stdDeviation="3" flood-color="#1B1A18" flood-opacity="0.10" />
+    </filter>
+  </defs>
+
+  <!-- 1. TRAVEL PASSPORT BOOKLET (Top-Left, tilted -19 deg) -->
+  <g transform="translate(226 204) rotate(-19)" filter="url(#soft-shadow)">
+    <!-- Back cover shadow edge -->
+    <rect x="-52" y="-76" width="108" height="154" rx="9" fill="#1B1A18" transform="translate(3 4)" opacity="0.18" />
+    <!-- Cream page thickness -->
+    <rect x="-54" y="-78" width="108" height="154" rx="8" fill="#FFFCF5" stroke="#1B1A18" stroke-width="2.4" />
+    <!-- Sky-blue lower cover -->
+    <path d="M-54 -34 H54 V68 C54 72.4 50.4 76 46 76 H-46 C-50.4 76 -54 72.4 -54 68 Z" fill="#B6CCFE" stroke="#1B1A18" stroke-width="2.4" />
+    <path d="M-54 -34 H54 V68 C54 72.4 50.4 76 46 76 H-46 C-50.4 76 -54 72.4 -54 68 Z" fill="url(#ht-sky)" />
+    <!-- Spine crease -->
+    <line x1="-42" y1="-78" x2="-42" y2="76" stroke="#1B1A18" stroke-width="1.6" opacity="0.55" />
+    <!-- Minimal globe emblem -->
+    <g transform="translate(4 20)" stroke="#1B1A18" stroke-width="2" fill="none">
+      <circle cx="0" cy="0" r="20" />
+      <ellipse cx="0" cy="0" rx="9.5" ry="20" />
+      <line x1="-20" y1="0" x2="20" y2="0" />
+      <path d="M-16.5 -10 Q0 -5 16.5 -10" stroke-width="1.5" />
+      <path d="M-16.5 10 Q0 5 16.5 10" stroke-width="1.5" />
+    </g>
+  </g>
+
+  <!-- 2. SERRATED POSTAGE STAMP (Top Center-Left, tilted -11 deg) -->
+  <g transform="translate(358 124) rotate(-11)" filter="url(#soft-shadow)">
+    <!-- Perforated postage stamp silhouette -->
+    <path d="
+      M-32 -36
+      Q-27 -31 -22 -36 Q-17 -31 -12 -36 Q-7 -31 -2 -36 Q3 -31 8 -36 Q13 -31 18 -36 Q23 -31 28 -36 L32 -36
+      L32 -30 Q27 -25 32 -20 Q27 -15 32 -10 Q27 -5 32 0 Q27 5 32 10 Q27 15 32 20 Q27 25 32 30 L32 36
+      L28 36 Q23 31 18 36 Q13 31 8 36 Q3 31 -2 36 Q-7 31 -12 36 Q-17 31 -22 36 Q-27 31 -32 36
+      L-32 30 Q-27 25 -32 20 Q-27 15 -32 10 Q-27 5 -32 0 Q-27 -5 -32 -10 Q-27 -15 -32 -20 Q-27 -25 -32 -30 Z"
+      fill="#FFFCF5" stroke="#1B1A18" stroke-width="2.2" stroke-linejoin="round" />
+    <!-- Inner peach mountain artwork -->
+    <rect x="-22" y="-26" width="44" height="52" rx="2" fill="#FFE5DE" stroke="#1B1A18" stroke-width="1.8" />
+    <rect x="-22" y="-26" width="44" height="52" rx="2" fill="url(#ht-peach)" />
+    <circle cx="9" cy="-11" r="6" fill="#FFE57F" stroke="#1B1A18" stroke-width="1.7" />
+    <path d="M-22 14 L-6 -4 L8 10 L15 3 L22 12 V26 H-22 Z" fill="#FFB3A7" stroke="#1B1A18" stroke-width="1.8" stroke-linejoin="round" />
+    <line x1="-22" y1="18" x2="22" y2="18" stroke="#1B1A18" stroke-width="1.4" opacity="0.55" />
+  </g>
+
+  <!-- 3. BRASS TRAVEL COMPASS (Top Center-Right, tilted 10 deg) -->
+  <g transform="translate(524 106) rotate(10)" filter="url(#soft-shadow)">
+    <!-- Top ring -->
+    <circle cx="0" cy="-42" r="8" fill="#FFE57F" stroke="#1B1A18" stroke-width="2.2" />
+    <circle cx="0" cy="-42" r="3.4" fill="#FBF4E6" stroke="#1B1A18" stroke-width="1.8" />
+    <rect x="-5.5" y="-36" width="11" height="7" rx="2" fill="#FFE57F" stroke="#1B1A18" stroke-width="2" />
+    <!-- Outer brass bezel -->
+    <circle cx="0" cy="0" r="32" fill="#FFE57F" stroke="#1B1A18" stroke-width="2.4" />
+    <circle cx="0" cy="0" r="32" fill="url(#ht-butter)" />
+    <!-- Cream dial face -->
+    <circle cx="0" cy="0" r="24" fill="#FFFCF5" stroke="#1B1A18" stroke-width="2" />
+    <!-- Cardinal ticks -->
+    <g stroke="#1B1A18" stroke-width="2" stroke-linecap="round">
+      <line x1="0" y1="-21" x2="0" y2="-16" />
+      <line x1="0" y1="16" x2="0" y2="21" />
+      <line x1="-21" y1="0" x2="-16" y2="0" />
+      <line x1="16" y1="0" x2="21" y2="0" />
+    </g>
+    <!-- Compass needle -->
+    <g transform="rotate(34)">
+      <polygon points="0,-16 5,0 0,3 -5,0" fill="#FFB3A7" stroke="#1B1A18" stroke-width="1.8" stroke-linejoin="round" />
+      <polygon points="0,16 5,0 0,-3 -5,0" fill="#B6CCFE" stroke="#1B1A18" stroke-width="1.8" stroke-linejoin="round" />
+      <circle cx="0" cy="0" r="3" fill="#1B1A18" />
+    </g>
+  </g>
+
+  <!-- 4. COFFEE CUP ON LILAC SAUCER (Bottom-Left) -->
+  <g transform="translate(178 392)" filter="url(#soft-shadow)">
+    <!-- Soft lilac saucer -->
+    <circle cx="0" cy="0" r="52" fill="#DFC2FF" stroke="#1B1A18" stroke-width="2.4" />
+    <circle cx="0" cy="0" r="52" fill="url(#ht-lilac)" />
+    <circle cx="0" cy="0" r="35" fill="none" stroke="#1B1A18" stroke-width="1.4" opacity="0.35" />
+    <!-- Cup handle -->
+    <path d="M-24 18 L-39 27 C-43 29 -45 26 -43 22 L-30 10" fill="#FFFCF5" stroke="#1B1A18" stroke-width="2.4" stroke-linejoin="round" />
+    <!-- Ceramic cup rim -->
+    <circle cx="0" cy="0" r="31" fill="#FFFCF5" stroke="#1B1A18" stroke-width="2.4" />
+    <!-- Warm coffee fill -->
+    <circle cx="0" cy="0" r="24" fill="#9D6B48" stroke="#1B1A18" stroke-width="2" />
+    <!-- Crema highlight arc -->
+    <path d="M-13 -9 A16 16 0 0 1 11 -11" stroke="#F6E5D0" stroke-width="2.8" stroke-linecap="round" opacity="0.6" />
+  </g>
+
+  <!-- 5. SECOND CERAMIC COFFEE CUP (Top-Right) -->
+  <g transform="translate(646 184)" filter="url(#soft-shadow)">
+    <!-- Cup handle -->
+    <path d="M27 16 L43 24 C47 26 46 31 41 31 L22 24" fill="#FFFCF5" stroke="#1B1A18" stroke-width="2.4" stroke-linejoin="round" />
+    <!-- Ceramic body -->
+    <circle cx="0" cy="0" r="37" fill="#FFFCF5" stroke="#1B1A18" stroke-width="2.4" />
+    <circle cx="0" cy="0" r="29" fill="#9D6B48" stroke="#1B1A18" stroke-width="2" />
+    <path d="M-16 -10 A19 19 0 0 1 13 -13" stroke="#F6E5D0" stroke-width="3" stroke-linecap="round" opacity="0.58" />
+  </g>
+
+  <!-- 6. OPEN SHARED NOTEBOOK (Centerpiece, tilted -9.5 deg) -->
+  <g transform="translate(412 328) rotate(-9.5)" filter="url(#soft-shadow)">
+    <!-- Hardcover dark charcoal spine & outer cover -->
+    <rect x="-176" y="-128" width="352" height="256" rx="16" fill="#2A2825" stroke="#1B1A18" stroke-width="2.8" />
+    <!-- Spine notch bottom & top -->
+    <rect x="-12" y="-131" width="24" height="262" rx="6" fill="#1B1A18" />
+
+    <!-- Left Page Stack -->
+    <path d="M-166 -118 H-10 C-4 -118 0 -114 0 -108 V114 C0 118 -4 120 -10 120 H-166 C-169 120 -171 118 -171 115 V-113 C-171 -116 -169 -118 -166 -118 Z"
+      fill="#F4EBD7" stroke="#1B1A18" stroke-width="2" />
+    <path d="M-162 -121 H-8 C-2 -121 0 -116 0 -110 V110 C0 115 -3 116 -8 116 H-162 C-165 116 -167 114 -167 111 V-116 C-167 -119 -165 -121 -162 -121 Z"
+      fill="#FFFCF5" stroke="#1B1A18" stroke-width="2.3" />
+
+    <!-- Right Page Stack -->
+    <path d="M166 -118 H10 C4 -118 0 -114 0 -108 V114 C0 118 4 120 10 120 H166 C169 120 171 118 171 115 V-113 C171 -116 169 -118 166 -118 Z"
+      fill="#F4EBD7" stroke="#1B1A18" stroke-width="2" />
+    <path d="M162 -121 H8 C2 -121 0 -116 0 -110 V110 C0 115 3 116 8 116 H162 C165 116 167 114 167 111 V-116 C167 -119 165 -121 162 -121 Z"
+      fill="#FFFCF5" stroke="#1B1A18" stroke-width="2.3" />
+
+    <!-- Subtle Notebook Center Gutter Shade -->
+    <line x1="0" y1="-116" x2="0" y2="116" stroke="#1B1A18" stroke-width="2.2" />
+
+    <!-- Subtle Dot Grid on Left & Right Pages -->
+    <g fill="#1B1A18" opacity="0.14">
+      <circle cx="-134" cy="-84" r="1.4" /><circle cx="-104" cy="-84" r="1.4" /><circle cx="-74" cy="-84" r="1.4" /><circle cx="-44" cy="-84" r="1.4" />
+      <circle cx="-134" cy="-54" r="1.4" /><circle cx="-104" cy="-54" r="1.4" /><circle cx="-74" cy="-54" r="1.4" /><circle cx="-44" cy="-54" r="1.4" />
+      <circle cx="-134" cy="-24" r="1.4" /><circle cx="-104" cy="-24" r="1.4" /><circle cx="-74" cy="-24" r="1.4" /><circle cx="-44" cy="-24" r="1.4" />
+      <circle cx="-134" cy="6" r="1.4" /><circle cx="-104" cy="6" r="1.4" /><circle cx="-74" cy="6" r="1.4" /><circle cx="-44" cy="6" r="1.4" />
+      <circle cx="44" cy="-84" r="1.4" /><circle cx="74" cy="-84" r="1.4" /><circle cx="104" cy="-84" r="1.4" /><circle cx="134" cy="-84" r="1.4" />
+      <circle cx="44" cy="-54" r="1.4" /><circle cx="74" cy="-54" r="1.4" /><circle cx="104" cy="-54" r="1.4" /><circle cx="134" cy="-54" r="1.4" />
+      <circle cx="44" cy="46" r="1.4" /><circle cx="74" cy="46" r="1.4" /><circle cx="104" cy="46" r="1.4" /><circle cx="134" cy="46" r="1.4" />
+      <circle cx="44" cy="76" r="1.4" /><circle cx="74" cy="76" r="1.4" /><circle cx="104" cy="76" r="1.4" /><circle cx="134" cy="76" r="1.4" />
+    </g>
+
+    <!-- Delicate Dashed Flight Trail Across Both Pages -->
+    <path d="M-104 68 C-78 18 -14 26 24 8 C54 -6 72 -24 84 -42"
+      stroke="#1B1A18" stroke-width="2" stroke-dasharray="6 6" stroke-linecap="round" fill="none" opacity="0.72" />
+
+    <!-- Butter Yellow Ribbon Bookmark (Partner A) -->
+    <path d="M-5 -121 C6 -134 15 -118 14 -92 C12 -40 12 18 28 80 L17 75 L10 86 C-4 24 -6 -36 -2 -94 C-1 -108 -3 -116 -5 -121 Z"
+      fill="#FFE57F" stroke="#1B1A18" stroke-width="2.1" stroke-linejoin="round" />
+
+    <!-- Mint Green Ribbon Bookmark (Partner B) -->
+    <path d="M3 -120 C16 -134 26 -116 26 -88 C26 -38 30 16 56 68 L45 64 L40 75 C16 22 12 -36 12 -90 C12 -106 8 -115 3 -120 Z"
+      fill="#A6E8CE" stroke="#1B1A18" stroke-width="2.1" stroke-linejoin="round" />
+
+    <!-- Crisp Origami Paper Airplane -->
+    <g transform="translate(106 -54) rotate(8)">
+      <polygon points="34,-18 -30,-4 -4,9" fill="#FFFCF5" stroke="#1B1A18" stroke-width="2.2" stroke-linejoin="round" />
+      <polygon points="34,-18 -4,9 14,24" fill="#F4EBD7" stroke="#1B1A18" stroke-width="2.2" stroke-linejoin="round" />
+      <polygon points="-4,9 -2,21 6,15" fill="#B6CCFE" stroke="#1B1A18" stroke-width="2" stroke-linejoin="round" />
+    </g>
+  </g>
+
+  <!-- 7. FOUNTAIN PEN (Right Side, tilted -9 deg) -->
+  <g transform="translate(632 356) rotate(-9)" filter="url(#soft-shadow)">
+    <!-- Nib -->
+    <path d="M0 -84 L9 -56 L-9 -56 Z" fill="#F4EBD7" stroke="#1B1A18" stroke-width="2.1" stroke-linejoin="round" />
+    <line x1="0" y1="-84" x2="0" y2="-66" stroke="#1B1A18" stroke-width="1.6" />
+    <circle cx="0" cy="-65" r="2.2" fill="#1B1A18" />
+    <!-- Grip collar -->
+    <path d="M-9 -56 H9 L11 -36 H-11 Z" fill="#3B3834" stroke="#1B1A18" stroke-width="2.1" stroke-linejoin="round" />
+    <!-- Gold/butter band -->
+    <rect x="-11" y="-36" width="22" height="7" fill="#FFE57F" stroke="#1B1A18" stroke-width="2" />
+    <!-- Barrel -->
+    <path d="M-11 -29 H11 L10 74 C10 80 6 84 0 84 C-6 84 -10 80 -10 74 Z" fill="#2A2825" stroke="#1B1A18" stroke-width="2.3" />
+    <!-- Pocket clip -->
+    <path d="M11 -16 H17 V42 C17 45 14 47 11 45" fill="#FFFCF5" stroke="#1B1A18" stroke-width="2" stroke-linejoin="round" />
+    <!-- Subtle specular line on barrel -->
+    <line x1="-4.5" y1="-22" x2="-4.5" y2="70" stroke="#FFFCF5" stroke-width="2" stroke-linecap="round" opacity="0.25" />
+  </g>
+</svg>
