@@ -332,22 +332,348 @@
     .figma-node.bl { bottom: -4.5px; left: -4.5px; }
     .figma-node.br { bottom: -4.5px; right: -4.5px; }
 
-    /* Hero Section: Balanced Split (Story + Compact Uniform Portrait) */
+    /* Hero Section: Frameless Left Portrait + Editorial Intro (Centered Stack on Mobile) */
     .about-hero {
-      padding: var(--space-band) 0 clamp(36px, 4vw, 52px);
+      padding: var(--space-band) 0 clamp(32px, 3.8vw, 48px);
     }
     .hero-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: clamp(28px, 4.5vw, 72px);
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: clamp(32px, 4.8vw, 68px);
       align-items: center;
     }
-    .hero-copy { max-width: 720px; padding-top: 0; }
-    .hero-portrait-wrap { width: clamp(182px, 16vw, 222px); flex-shrink: 0; }
+    .hero-portrait-wrap {
+      width: clamp(220px, 19vw, 268px);
+      flex-shrink: 0;
+    }
+    .hero-portrait-img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-copy {
+      max-width: 720px;
+      padding-top: 0;
+    }
     @media (max-width: 820px) {
-      .hero-grid { grid-template-columns: 1fr; align-items: start; gap: 24px; }
-      .hero-copy { max-width: 100%; }
-      .hero-portrait-wrap { width: min(240px, 68vw); }
+      .hero-grid {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+        gap: 24px;
+      }
+      .hero-portrait-wrap {
+        width: min(226px, 58vw);
+        margin: 0 auto;
+      }
+      .hero-copy {
+        max-width: 31ch;
+        margin: 0 auto;
+        padding: 0 6px;
+        text-align: center;
+      }
+    }
+
+    /* Interactive Play Entry Point Section */
+    .play-portal {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      border-top: 2px solid var(--grid-line);
+      border-left: 2px solid var(--grid-line);
+      background: var(--bg-paper);
+    }
+    @media (max-width: 960px) {
+      .play-portal {
+        grid-template-columns: 1fr;
+      }
+    }
+    .play-portal-copy {
+      padding: clamp(26px, 3.2vw, 42px);
+      border-right: 2px solid var(--grid-line);
+      border-bottom: 2px solid var(--grid-line);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .play-kicker {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .play-portal-h {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(34px, 3.6vw, 48px);
+      font-weight: 400;
+      line-height: 1.04;
+      color: var(--ink-pure);
+    }
+    .play-portal-h em {
+      font-style: italic;
+    }
+    .play-portal-desc {
+      font-size: 15px;
+      line-height: 1.62;
+      color: var(--muted);
+      max-width: 44ch;
+    }
+    .play-filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .play-filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--rule);
+      background: #ffffff;
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+    }
+    .play-filter-pill:hover,
+    .play-filter-pill.is-active {
+      border-color: var(--figma-blue);
+      background: rgba(47, 107, 255, 0.08);
+      color: var(--figma-blue);
+    }
+    .play-filter-count {
+      font-size: 10.5px;
+      color: var(--dim);
+      font-weight: 600;
+    }
+    .play-filter-pill:hover .play-filter-count,
+    .play-filter-pill.is-active .play-filter-count {
+      color: var(--figma-blue);
+    }
+    .play-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .play-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: var(--figma-blue);
+      border: 2px solid var(--figma-blue);
+      padding: 11px 20px;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+    .play-btn:hover {
+      background: #1d58eb;
+      border-color: #1d58eb;
+    }
+    .play-btn .btn-node {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      background: #ffffff;
+      border: 2px solid var(--figma-blue);
+      pointer-events: none;
+    }
+    .play-btn .btn-node.tl { top: -4.5px; left: -4.5px; }
+    .play-btn .btn-node.tr { top: -4.5px; right: -4.5px; }
+    .play-btn .btn-node.bl { bottom: -4.5px; left: -4.5px; }
+    .play-btn .btn-node.br { bottom: -4.5px; right: -4.5px; }
+
+    /* Right Stage: Interactive Fanned Play Deck */
+    .play-portal-stage {
+      position: relative;
+      padding: clamp(28px, 3vw, 40px) clamp(18px, 2.6vw, 34px) 52px;
+      border-right: 2px solid var(--grid-line);
+      border-bottom: 2px solid var(--grid-line);
+      background-color: #f4f3ef;
+      background-image: radial-gradient(rgba(17, 17, 19, 0.10) 1px, transparent 1px);
+      background-size: 12px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 332px;
+      overflow: hidden;
+    }
+    .play-fan {
+      position: relative;
+      width: 100%;
+      max-width: 600px;
+      height: 238px;
+    }
+    .play-card-item {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 176px;
+      background: #ffffff;
+      border: 1.5px solid rgba(17, 17, 19, 0.22);
+      box-shadow: 0 12px 26px rgba(17, 17, 19, 0.11), 0 2px 6px rgba(17, 17, 19, 0.06);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translate(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, 0px))) rotate(var(--rot, 0deg)) scale(1);
+      z-index: var(--z, 1);
+      transition: transform 320ms var(--ease), box-shadow 260ms var(--ease), border-color 200ms ease, opacity 220ms ease;
+    }
+    .play-fan:hover .play-card-item {
+      transform: translate(calc(-50% + var(--tx-spread, var(--tx, 0px))), calc(-50% + var(--ty, 0px))) rotate(var(--rot-spread, var(--rot, 0deg))) scale(1);
+    }
+    .play-card-item:hover,
+    .play-card-item:focus-visible {
+      transform: translate(calc(-50% + var(--tx-spread, var(--tx, 0px))), calc(-50% - 22px)) rotate(0deg) scale(1.09) !important;
+      z-index: 20 !important;
+      border-color: var(--figma-blue);
+      box-shadow: 0 22px 42px rgba(17, 17, 19, 0.20), 0 0 0 3px rgba(47, 107, 255, 0.18);
+      outline: none;
+    }
+    .play-fan.has-filter .play-card-item:not(.is-match) {
+      opacity: 0.32;
+      filter: grayscale(0.45);
+    }
+    .play-fan.has-filter .play-card-item.is-match {
+      transform: translate(calc(-50% + var(--tx-spread, var(--tx, 0px))), calc(-50% - 14px)) rotate(0deg) scale(1.05);
+      z-index: 15;
+      border-color: var(--figma-blue);
+      box-shadow: 0 18px 34px rgba(17, 17, 19, 0.16), 0 0 0 2px rgba(47, 107, 255, 0.22);
+    }
+    .play-card-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #f1f1ee;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid rgba(17, 17, 19, 0.10);
+    }
+    .play-card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .play-card-thumb.is-thirtyish {
+      background: #FBF4E6;
+      padding: 18px;
+    }
+    .play-card-thumb.is-thirtyish img {
+      object-fit: contain;
+      width: 82%;
+      height: auto;
+    }
+    .play-card-thumb.is-lookaway {
+      background: linear-gradient(135deg, #e7eefb 0%, #f6e7f7 52%, #e9f7ef 100%);
+      padding: 16px;
+    }
+    .play-card-thumb.is-lookaway img {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      border-radius: 16px;
+      box-shadow: 0 8px 18px rgba(17, 17, 19, 0.18);
+    }
+    .play-card-meta {
+      padding: 9px 11px 10px;
+      background: #ffffff;
+    }
+    .play-card-name {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 18px;
+      line-height: 1.05;
+      color: var(--ink-pure);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .play-card-tag {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-top: 3px;
+    }
+    .play-shuffle-btn {
+      position: absolute;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(17, 17, 19, 0.18);
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+      z-index: 25;
+    }
+    .play-shuffle-btn:hover {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+    @media (max-width: 760px) {
+      .play-portal-copy {
+        align-items: center;
+        text-align: center;
+        padding: 26px 20px;
+      }
+      .play-filter-pills,
+      .play-cta-row {
+        justify-content: center;
+      }
+      .play-portal-stage {
+        min-height: auto;
+        padding: 20px 16px 52px;
+      }
+      .play-fan {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        height: auto;
+        max-width: 100%;
+      }
+      .play-card-item {
+        position: static;
+        width: 100%;
+        transform: none !important;
+        box-shadow: 0 6px 14px rgba(17, 17, 19, 0.08);
+      }
+      .play-card-item:nth-child(n+5) {
+        display: none;
+      }
+      .play-fan:hover .play-card-item,
+      .play-card-item:hover,
+      .play-fan.has-filter .play-card-item.is-match {
+        transform: translateY(-2px) !important;
+      }
     }
 
     .hero-eyebrow {
@@ -378,50 +704,6 @@
     .hero-body {
       font-size: 15.5px;
       line-height: 1.68;
-      color: var(--muted);
-    }
-
-    .portrait-card {
-      background: #ffffff;
-      padding: 10px;
-      border: 1px solid var(--rule);
-    }
-    .portrait-card img {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-      display: block;
-    }
-    .ascii-portrait {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      display: block;
-      background: #ffffff;
-      user-select: text;
-    }
-    .ascii-portrait .ascii-grid {
-      fill: var(--ink);
-      white-space: pre;
-    }
-    .ascii-portrait .a-skin,
-    .ascii-portrait .a-hood {
-      fill: var(--ink);
-      transition: fill 0.38s var(--ease);
-    }
-    .portrait-card:hover .ascii-portrait .a-skin {
-      fill: #8c5334;
-    }
-    .portrait-card:hover .ascii-portrait .a-hood {
-      fill: #6c6c75;
-    }
-    .portrait-caption {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 10px;
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
       color: var(--muted);
     }
 
@@ -1015,60 +1297,81 @@
     </div>
   </div>
 
-  <!-- 1. EDITORIAL HERO + PORTRAIT -->
+  <!-- 1. EDITORIAL HERO + FRAMELESS PORTRAIT -->
   <header class="about-hero">
     <div class="wrap">
       <div class="hero-grid">
+        <div class="hero-portrait-wrap">
+          <img
+            class="hero-portrait-img"
+            src="/assets/about/siddharth-portrait.png"
+            alt="Siddharth Kumar portrait"
+            width="512"
+            height="512"
+          >
+        </div>
+
         <div class="hero-copy">
-          <h1 class="hero-lead" style="font-size: clamp(22px, 2.2vw, 29px); font-weight: 400; line-height: 1.44; margin-bottom: 0;">
+          <h1 class="hero-lead" style="font-size: clamp(20px, 2.15vw, 28px); font-weight: 400; line-height: 1.46; margin-bottom: 0;">
             Siddharth is a Product Designer with 6+ years of experience building scalable, delightful,
             and user-focused solutions across consumer and enterprise products.
             <strong style="font-weight: 600;">Currently reimagining Gaming on TV at Google.</strong>
           </h1>
         </div>
-
-        <div class="hero-portrait-wrap">
-          <div class="portrait-card figma-frame">
-            <span class="figma-node tl"></span><span class="figma-node tr"></span>
-            <span class="figma-node bl"></span><span class="figma-node br"></span>
-            <svg class="ascii-portrait" viewBox="0 0 333.0 333.0" role="img" aria-label="ASCII art portrait of Siddharth Kumar" xmlns="http://www.w3.org/2000/svg">
-              <title>Siddharth Kumar ASCII Portrait</title>
-              <g class="ascii-grid" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600">
-                <text y="18.9"><tspan x="196.6">%#######</tspan></text>
-                <text y="30.1"><tspan x="178.6">#%#%###%%%#%#</tspan><tspan class="a-skin">%</tspan></text>
-                <text y="41.3"><tspan x="172.5">%%#%%%%%%%%%%%%%</tspan></text>
-                <text y="52.5"><tspan x="166.5">%%%%%%%#%%@%%@%%%%</tspan></text>
-                <text y="63.7"><tspan x="166.5">%%@@%</tspan><tspan class="a-skin">####</tspan><tspan>%%</tspan><tspan class="a-skin">%</tspan><tspan>%%%%@%%</tspan></text>
-                <text y="74.8"><tspan x="166.5">%@@%</tspan><tspan class="a-skin">***#</tspan><tspan>%</tspan><tspan class="a-skin">#*#%%</tspan><tspan>%@@@%</tspan></text>
-                <text y="86.0"><tspan x="166.5" class="a-skin">##*+-*</tspan><tspan>###</tspan><tspan class="a-skin">**</tspan><tspan>%</tspan><tspan class="a-skin">%##</tspan><tspan>%@@%</tspan></text>
-                <text y="97.2"><tspan x="166.5" class="a-skin">#=+++</tspan><tspan>%%%%@@@%</tspan><tspan class="a-skin">*+</tspan><tspan>%@%</tspan></text>
-                <text y="108.4"><tspan x="118.4" class="a-skin">*</tspan><tspan x="172.5" class="a-skin">#**#</tspan><tspan>%@@@@@@%</tspan><tspan class="a-skin">+*#%</tspan></text>
-                <text y="119.6"><tspan x="94.3" class="a-skin">##**%</tspan><tspan x="178.6">#</tspan><tspan class="a-skin">#%</tspan><tspan>@@</tspan><tspan class="a-skin">%##</tspan><tspan>#%@</tspan><tspan class="a-skin">##%</tspan></text>
-                <text y="130.7"><tspan x="70.2" class="a-skin">#++-==#</tspan><tspan x="148.5" class="a-hood">=+=+</tspan><tspan class="a-skin">+#</tspan><tspan>%%@%</tspan><tspan class="a-skin">#%#*+*</tspan><tspan>%</tspan><tspan class="a-skin">%</tspan></text>
-                <text y="141.9"><tspan x="28.1">%%@</tspan><tspan class="a-skin">#===-----=+*##*#==---=+*</tspan><tspan>%##%%@@</tspan><tspan class="a-skin">#+*</tspan></text>
-                <text y="153.1"><tspan x="10.0" class="a-hood">=--</tspan><tspan>#%%</tspan><tspan class="a-skin">*===-----=+++**=-</tspan><tspan class="a-hood">-::-</tspan><tspan class="a-skin">*+++===+=++==+</tspan><tspan>#</tspan></text>
-                <text y="164.3"><tspan x="10.0" class="a-hood">=-=</tspan><tspan class="a-skin">+#</tspan><tspan>%%</tspan><tspan class="a-skin">**+=====++***+=---</tspan><tspan class="a-hood">--</tspan><tspan class="a-skin">=*=+***+=====++</tspan><tspan class="a-hood">=</tspan></text>
-                <text y="175.5"><tspan x="16.0" class="a-hood">==*</tspan><tspan class="a-skin">#</tspan><tspan>%#</tspan><tspan class="a-hood">===</tspan><tspan class="a-skin">=++***##</tspan><tspan>**</tspan><tspan class="a-skin">*##**==</tspan><tspan class="a-hood">=</tspan><tspan class="a-skin">==*</tspan><tspan>@@@</tspan><tspan class="a-skin">%+=++**+</tspan></text>
-                <text y="186.6"><tspan x="16.0" class="a-hood">*</tspan><tspan>#*#**+</tspan><tspan class="a-hood">+=+*+*</tspan><tspan class="a-skin">%</tspan><tspan>%@%%##*</tspan><tspan class="a-hood">=+</tspan><tspan>+***</tspan><tspan class="a-hood">==</tspan><tspan class="a-skin">+*</tspan><tspan>#</tspan><tspan class="a-skin">**++++*+*</tspan></text>
-                <text y="197.8"><tspan x="16.0">%##*##*#+***%@@@@@@+</tspan><tspan class="a-hood">---=</tspan><tspan>=</tspan><tspan class="a-hood">---</tspan><tspan>=</tspan><tspan class="a-hood">==-</tspan><tspan class="a-skin">+*+***++++</tspan></text>
-                <text y="209.0"><tspan x="16.0">%#*********%@@@@@@*</tspan><tspan class="a-hood">=:::---::---=</tspan><tspan>+*#</tspan><tspan class="a-skin">++**++*+</tspan><tspan>*</tspan></text>
-                <text y="220.2"><tspan x="22.0">#*++++++*#@@@@@%</tspan><tspan class="a-hood">==-::---:..:-</tspan><tspan>++=</tspan><tspan class="a-hood">==-+</tspan><tspan class="a-skin">#***+*</tspan><tspan class="a-hood">---</tspan><tspan>#</tspan></text>
-                <text y="231.4"><tspan x="22.0">#*++++++#@@@@@*</tspan><tspan class="a-hood">--::::::-:.:-=----:-=</tspan><tspan>%</tspan><tspan class="a-skin">#**+*</tspan><tspan class="a-hood">-.--</tspan><tspan>+</tspan></text>
-                <text y="242.5"><tspan x="28.1">**++++*#@@@@</tspan><tspan class="a-hood">+-:.::::::::::-:::...-=</tspan><tspan>*</tspan><tspan class="a-skin">*++=</tspan><tspan class="a-hood">=::.:-</tspan><tspan>*</tspan></text>
-                <text y="253.7"><tspan x="28.1">*++++**#@@@</tspan><tspan class="a-hood">=-:....::::...::::....-=</tspan><tspan>#</tspan><tspan class="a-hood">===--:..::-</tspan></text>
-                <text y="264.9"><tspan x="34.1" class="a-hood">+</tspan><tspan>++++#@@%</tspan><tspan class="a-hood">=-:....::::::::::::....-=</tspan><tspan>@</tspan><tspan class="a-hood">=---::...:-</tspan><tspan>*</tspan></text>
-                <text y="276.1"><tspan x="40.1" class="a-hood">**</tspan><tspan>+</tspan><tspan class="a-hood">*</tspan><tspan>%@@</tspan><tspan class="a-hood">+-:.....::::::.::::::...--</tspan><tspan>=</tspan><tspan class="a-hood">-:---:::::-</tspan></text>
-                <text y="287.3"><tspan x="52.1" class="a-hood">*</tspan><tspan>%@@%</tspan><tspan class="a-hood">-:::...::::::::::::::...:---:::::::-:-</tspan></text>
-                <text y="298.4"><tspan x="64.2">@%</tspan><tspan class="a-hood">+---:::....:..:::::::...:----:-------:-+</tspan></text>
-                <text y="309.6"><tspan x="88.3" class="a-hood">*+=--------:-:--::::..:-</tspan><tspan>+</tspan><tspan class="a-hood">-::-====-=---</tspan><tspan>*</tspan></text>
-                <text y="320.8"><tspan x="142.4">+</tspan><tspan class="a-hood">+=====-------=</tspan><tspan>+</tspan><tspan class="a-hood">--==+</tspan><tspan>++</tspan><tspan class="a-hood">+</tspan><tspan>*+*</tspan></text>
-              </g>
-            </svg>
-          </div>
-        </div>
       </div>
     </div>
   </header>
+
+  <!-- 1B. PLAY ENTRY POINT (INTERACTIVE AFTER-HOURS SHOWCASE) -->
+  <section class="section" id="play-intro">
+    <div class="wrap">
+      <h2 class="sec-title">Play</h2>
+
+      <div class="play-portal figma-frame">
+        <span class="figma-node tl"></span><span class="figma-node tr"></span>
+        <span class="figma-node bl"></span><span class="figma-node br"></span>
+
+        <div class="play-portal-copy">
+          <span class="play-kicker">After Hours · Side Quests</span>
+          <h3 class="play-portal-h">I build a lot of <em>other stuff</em> too</h3>
+          <p class="play-portal-desc">
+            Outside my day job, I tinker across weekend web apps, native macOS tools, variable display typefaces, and brand identities
+          </p>
+
+          <div class="play-filter-pills" role="group" aria-label="Highlight Play categories">
+            <button type="button" class="play-filter-pill" data-play-filter="app">
+              <span>Apps</span>
+              <span class="play-filter-count">02</span>
+            </button>
+            <button type="button" class="play-filter-pill" data-play-filter="type">
+              <span>Typefaces</span>
+              <span class="play-filter-count">04</span>
+            </button>
+            <button type="button" class="play-filter-pill" data-play-filter="brand">
+              <span>Branding</span>
+              <span class="play-filter-count">02</span>
+            </button>
+          </div>
+
+          <div class="play-cta-row">
+            <a class="play-btn" href="/play/">
+              <span class="btn-node tl"></span><span class="btn-node tr"></span>
+              <span class="btn-node bl"></span><span class="btn-node br"></span>
+              Explore Play →
+            </a>
+          </div>
+        </div>
+
+        <div class="play-portal-stage">
+          <div class="play-fan" id="aboutPlayFan" aria-label="Interactive showcase of Play projects"></div>
+          <button type="button" class="play-shuffle-btn" id="aboutPlayShuffle" aria-label="Shuffle Play deck">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+            <span>Shuffle</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- 2. FULL EXPERIENCE TIMELINE -->
   <section class="section">
@@ -1392,6 +1695,113 @@
   </footer>
 
   <script>
+    /* Interactive Play Deck on About Page */
+    (function () {
+      const fanEl = document.getElementById("aboutPlayFan");
+      const shuffleBtn = document.getElementById("aboutPlayShuffle");
+      const filterBtns = Array.from(document.querySelectorAll("[data-play-filter]"));
+      if (!fanEl) return;
+
+      const BASE = window.location.pathname.startsWith("/siddharth-kumar/") ? "/siddharth-kumar" : "";
+      const PLAY_DECK = [
+        { title: "thirtyish", tag: "Weekend App", cat: "app", href: BASE + "/play/thirtyish/", img: BASE + "/assets/thirtyish/logo-thirtyish.svg", thumbClass: "is-thirtyish" },
+        { title: "LookAway", tag: "macOS App", cat: "app", href: BASE + "/play/lookaway/", img: BASE + "/assets/lookaway/AppIcon.png", thumbClass: "is-lookaway" },
+        { title: "TypoDay 2021", tag: "Logo Winner", cat: "brand", href: BASE + "/play/typoday/", img: BASE + "/assets/typoday/typoday-cover.jpg", thumbClass: "" },
+        { title: "Deadly Sins", tag: "Variable Font", cat: "type", href: BASE + "/play/deadly-sins/", img: BASE + "/assets/deadly-sins.png", thumbClass: "" },
+        { title: "Moom", tag: "Brand Identity", cat: "brand", href: BASE + "/play/moom/", img: BASE + "/assets/moom/moom-cover.jpg", thumbClass: "" },
+        { title: "Mura", tag: "Display Type", cat: "type", href: BASE + "/play/mura/", img: BASE + "/assets/mura/mura-cover.jpg", thumbClass: "" },
+        { title: "Paprika", tag: "Variable Serif", cat: "type", href: BASE + "/play/paprika/", img: BASE + "/assets/paprika/paprika-cover.jpg", thumbClass: "" },
+        { title: "Marth Stencil", tag: "Stencil Font", cat: "type", href: BASE + "/play/marth-stencil/", img: BASE + "/assets/marth-stencil/marth-cover-16x10.jpg", thumbClass: "" }
+      ];
+
+      const SLOTS = [
+        { tx: -168, txSpread: -196, ty: 10, rot: -9, rotSpread: -11, z: 1 },
+        { tx: -84,  txSpread: -98,  ty: -6, rot: -4, rotSpread: -5,  z: 2 },
+        { tx: 0,    txSpread: 0,    ty: -12, rot: 1, rotSpread: 0,   z: 4 },
+        { tx: 84,   txSpread: 98,   ty: -4, rot: 5,  rotSpread: 5,   z: 3 },
+        { tx: 168,  txSpread: 196,  ty: 12, rot: 9.5, rotSpread: 11, z: 2 }
+      ];
+
+      let offset = 0;
+      let activeFilter = "";
+
+      function getVisibleItems() {
+        if (activeFilter) {
+          const matches = PLAY_DECK.filter((p) => p.cat === activeFilter);
+          const others = PLAY_DECK.filter((p) => p.cat !== activeFilter);
+          const ordered = [];
+          if (matches.length <= 2) {
+            ordered.push(others[0], matches[0], others[1], matches[1] || others[2], others[3]);
+          } else {
+            ordered.push(matches[0], matches[1], matches[2], matches[3] || others[0], others[0]);
+          }
+          return ordered.slice(0, 5);
+        }
+        const out = [];
+        for (let i = 0; i < 5; i++) {
+          out.push(PLAY_DECK[(offset + i) % PLAY_DECK.length]);
+        }
+        return out;
+      }
+
+      function renderDeck() {
+        const items = getVisibleItems();
+        fanEl.classList.toggle("has-filter", Boolean(activeFilter));
+        fanEl.innerHTML = items.map((item, i) => {
+          const s = SLOTS[i];
+          const isMatch = !activeFilter || item.cat === activeFilter;
+          return `
+            <a class="play-card-item ${isMatch ? "is-match" : ""}" href="${item.href}" style="--tx:${s.tx}px;--tx-spread:${s.txSpread}px;--ty:${s.ty}px;--rot:${s.rot}deg;--rot-spread:${s.rotSpread}deg;--z:${s.z};">
+              <div class="play-card-thumb ${item.thumbClass}">
+                <img src="${item.img}" alt="${item.title}" loading="lazy" decoding="async">
+              </div>
+              <div class="play-card-meta">
+                <div class="play-card-name">${item.title}</div>
+                <div class="play-card-tag">${item.tag}</div>
+              </div>
+            </a>
+          `;
+        }).join("");
+      }
+
+      filterBtns.forEach((btn) => {
+        const cat = btn.dataset.playFilter;
+        btn.addEventListener("pointerenter", (e) => {
+          if (e.pointerType === "touch") return;
+          activeFilter = cat;
+          filterBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+          renderDeck();
+        });
+        btn.addEventListener("pointerleave", (e) => {
+          if (e.pointerType === "touch") return;
+          if (btn.dataset.pinned === "1") return;
+          activeFilter = "";
+          filterBtns.forEach((b) => b.classList.remove("is-active"));
+          renderDeck();
+        });
+        btn.addEventListener("click", () => {
+          const next = btn.dataset.pinned === "1" ? "" : cat;
+          filterBtns.forEach((b) => {
+            b.dataset.pinned = (next && b === btn) ? "1" : "";
+            b.classList.toggle("is-active", Boolean(next) && b === btn);
+          });
+          activeFilter = next;
+          renderDeck();
+        });
+      });
+
+      if (shuffleBtn) {
+        shuffleBtn.addEventListener("click", () => {
+          activeFilter = "";
+          filterBtns.forEach((b) => { b.dataset.pinned = ""; b.classList.remove("is-active"); });
+          offset = (offset + 2) % PLAY_DECK.length;
+          renderDeck();
+        });
+      }
+
+      renderDeck();
+    })();
+
     const lifeRows = [
       {
         id: "lifeTrack1",
