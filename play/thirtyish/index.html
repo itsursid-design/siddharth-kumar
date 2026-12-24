@@ -395,11 +395,12 @@
       max-width: 48ch;
     }
 
-    /* Borderless Full-Width Vector SVG Editorial Hero (retains tall height on mobile) */
+    /* Interactive Draggable Vector SVG Desk Hero (retains tall height on mobile) */
     .hero-cover {
+      position: relative;
       width: 100%;
       height: clamp(410px, 44vw, 560px);
-      padding: clamp(22px, 3vw, 42px) clamp(16px, 4vw, 64px);
+      padding: 0;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -409,28 +410,66 @@
         radial-gradient(circle at 22% 20%, rgba(255, 229, 127, 0.22) 0%, transparent 50%),
         radial-gradient(circle at 80% 82%, rgba(166, 232, 206, 0.20) 0%, transparent 52%),
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.27 0 0 0 0 0.15 0 0 0 0.075 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+      user-select: none;
+      -webkit-user-select: none;
     }
-    .hero-cover picture {
+    .hero-desk-svg {
       width: 100%;
       height: 100%;
-      max-width: 740px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .hero-cover img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
       display: block;
+      overflow: visible;
+    }
+    .desk-item {
+      cursor: grab;
+      touch-action: none;
+    }
+    .desk-item:hover {
+      filter: url(#hover-shadow);
+    }
+    .desk-item.is-dragging {
+      cursor: grabbing;
+      filter: url(#lift-shadow);
+    }
+    .desk-reset-btn {
+      position: absolute;
+      left: 50%;
+      bottom: 14px;
+      transform: translate(-50%, 6px);
+      opacity: 0;
+      pointer-events: none;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(27, 26, 24, 0.18);
+      background: rgba(255, 252, 245, 0.92);
+      color: #1B1A18;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      line-height: 1.3;
+      box-shadow: 0 2px 8px rgba(27, 26, 24, 0.09);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      cursor: pointer;
+      z-index: 6;
+      transition: opacity 180ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1), background 140ms ease, border-color 140ms ease;
+    }
+    .desk-reset-btn.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, 0);
+    }
+    .desk-reset-btn:hover {
+      background: #1B1A18;
+      color: #FFFCF5;
+      border-color: #1B1A18;
     }
     @media (max-width: 768px) {
       .hero-cover {
-        height: clamp(400px, 56svh, 480px);
-        padding: 14px 10px;
+        height: clamp(410px, 56svh, 490px);
       }
-      .hero-cover picture {
-        max-width: 420px;
+      .desk-reset-btn {
+        bottom: 12px;
       }
     }
 
@@ -468,34 +507,13 @@
       display: block;
     }
 
-    /* Floating Numbered Callout Pins on Desktop Visual Plates */
-    .pin {
-      position: absolute;
-      width: 26px;
-      height: 26px;
-      border-radius: 999px;
-      background: #111113;
-      color: #FFE57F;
-      border: 2px solid #ffffff;
-      box-shadow: 0 3px 10px rgba(17, 17, 19, 0.28);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 11px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-      z-index: 4;
-    }
     @media (max-width: 768px) {
-      .pin { display: none; }
       .plate-stage { padding: 14px 12px; }
       .split-visual { padding: 14px 12px; }
       .dual-plate-card { padding: 14px 12px; }
     }
 
-    /* Compact 3-Column Annotation Bar Directly Under Plate */
+    /* Compact 3-Column Interactive Annotation Bar Directly Under Plate */
     .anno-grid-3 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -512,6 +530,17 @@
       display: flex;
       align-items: flex-start;
       gap: 12px;
+      cursor: pointer;
+      transition: background 180ms ease;
+    }
+    .anno-item:hover,
+    .anno-item:focus-visible,
+    .anno-item.is-active,
+    .split-note-row:hover,
+    .split-note-row:focus-visible,
+    .split-note-row.is-active {
+      background: #FBF4E6;
+      outline: none;
     }
     .anno-num {
       width: 24px;
@@ -527,6 +556,17 @@
       justify-content: center;
       flex-shrink: 0;
       margin-top: 1px;
+      transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+    }
+    .anno-item:hover .anno-num,
+    .anno-item:focus-visible .anno-num,
+    .anno-item.is-active .anno-num,
+    .split-note-row:hover .anno-num,
+    .split-note-row:focus-visible .anno-num,
+    .split-note-row.is-active .anno-num {
+      background: var(--figma-blue);
+      color: #ffffff;
+      transform: scale(1.06);
     }
     .anno-title {
       font-size: 13.5px;
@@ -612,6 +652,8 @@
       display: flex;
       align-items: flex-start;
       gap: 14px;
+      cursor: pointer;
+      transition: background 180ms ease;
     }
 
     /* Tactile Retro Feel Visual Specimen Strip (3 Visual Cards) */
@@ -1163,14 +1205,151 @@
   </header>
 
   <main>
-    <!-- 2. CRISP VECTOR SVG EDITORIAL HERO ILLUSTRATION -->
+    <!-- 2. INTERACTIVE DRAGGABLE VECTOR SVG DESK HERO -->
     <section class="section" style="padding-top: 0;">
       <div class="wrap">
-        <div class="hero-cover">
-          <picture>
-            <source media="(max-width: 768px)" srcset="/assets/thirtyish/thirtyish-hero-illustration-mobile.svg" />
-            <img src="/assets/thirtyish/thirtyish-hero-illustration.svg" alt="Vector editorial flat-lay illustration of an open shared notebook, passport, postage stamp, compass, paper airplane, fountain pen, and two cups of coffee" />
-          </picture>
+        <div class="hero-cover" id="heroDeskStage">
+          <svg
+            id="heroDeskSvg"
+            class="hero-desk-svg"
+            viewBox="0 0 1200 500"
+            preserveAspectRatio="xMidYMid meet"
+            fill="none"
+            role="img"
+            aria-label="Interactive editorial illustration of a shared notebook, passport, postage stamp, compass, fountain pen, and two cups of coffee that you can drag around the desk"
+          >
+            <defs>
+              <pattern id="ht-sky" width="7" height="7" patternUnits="userSpaceOnUse">
+                <circle cx="3.5" cy="3.5" r="1.15" fill="#1B1A18" fill-opacity="0.10" />
+              </pattern>
+              <pattern id="ht-butter" width="7" height="7" patternUnits="userSpaceOnUse">
+                <circle cx="3.5" cy="3.5" r="1.15" fill="#1B1A18" fill-opacity="0.11" />
+              </pattern>
+              <pattern id="ht-peach" width="6" height="6" patternUnits="userSpaceOnUse">
+                <circle cx="3" cy="3" r="1.05" fill="#1B1A18" fill-opacity="0.10" />
+              </pattern>
+              <pattern id="ht-lilac" width="7" height="7" patternUnits="userSpaceOnUse">
+                <circle cx="3.5" cy="3.5" r="1.1" fill="#1B1A18" fill-opacity="0.10" />
+              </pattern>
+              <filter id="soft-shadow" x="-16%" y="-16%" width="136%" height="136%">
+                <feDropShadow dx="4" dy="6" stdDeviation="3" flood-color="#1B1A18" flood-opacity="0.10" />
+              </filter>
+              <filter id="hover-shadow" x="-18%" y="-18%" width="140%" height="140%">
+                <feDropShadow dx="5" dy="8" stdDeviation="4" flood-color="#1B1A18" flood-opacity="0.15" />
+              </filter>
+              <filter id="lift-shadow" x="-24%" y="-24%" width="152%" height="152%">
+                <feDropShadow dx="8" dy="14" stdDeviation="7" flood-color="#1B1A18" flood-opacity="0.20" />
+              </filter>
+            </defs>
+
+            <!-- 1. TRAVEL PASSPORT BOOKLET -->
+            <g class="desk-item" data-item="passport" transform="translate(416 186) rotate(-19)" filter="url(#soft-shadow)">
+              <rect x="-52" y="-76" width="108" height="154" rx="9" fill="#1B1A18" transform="translate(3 4)" opacity="0.18" />
+              <rect x="-54" y="-78" width="108" height="154" rx="8" fill="#FFFCF5" stroke="#1B1A18" stroke-width="2.4" />
+              <path d="M-54 -34 H54 V68 C54 72.4 50.4 76 46 76 H-46 C-50.4 76 -54 72.4 -54 68 Z" fill="#B6CCFE" stroke="#1B1A18" stroke-width="2.4" />
+              <path d="M-54 -34 H54 V68 C54 72.4 50.4 76 46 76 H-46 C-50.4 76 -54 72.4 -54 68 Z" fill="url(#ht-sky)" />
+              <line x1="-42" y1="-78" x2="-42" y2="76" stroke="#1B1A18" stroke-width="1.6" opacity="0.55" />
+              <g transform="translate(4 20)" stroke="#1B1A18" stroke-width="2" fill="none">
+                <circle cx="0" cy="0" r="20" />
+                <ellipse cx="0" cy="0" rx="9.5" ry="20" />
+                <line x1="-20" y1="0" x2="20" y2="0" />
+                <path d="M-16.5 -10 Q0 -5 16.5 -10" stroke-width="1.5" />
+                <path d="M-16.5 10 Q0 5 16.5 10" stroke-width="1.5" />
+              </g>
+            </g>
+
+            <!-- 2. SERRATED POSTAGE STAMP -->
+            <g class="desk-item" data-item="stamp" transform="translate(548 106) rotate(-11)" filter="url(#soft-shadow)">
+              <path d="M-32 -36 Q-27 -31 -22 -36 Q-17 -31 -12 -36 Q-7 -31 -2 -36 Q3 -31 8 -36 Q13 -31 18 -36 Q23 -31 28 -36 L32 -36 L32 -30 Q27 -25 32 -20 Q27 -15 32 -10 Q27 -5 32 0 Q27 5 32 10 Q27 15 32 20 Q27 25 32 30 L32 36 L28 36 Q23 31 18 36 Q13 31 8 36 Q3 31 -2 36 Q-7 31 -12 36 Q-17 31 -22 36 Q-27 31 -32 36 L-32 30 Q-27 25 -32 20 Q-27 15 -32 10 Q-27 5 -32 0 Q-27 -5 -32 -10 Q-27 -15 -32 -20 Q-27 -25 -32 -30 Z" fill="#FFFCF5" stroke="#1B1A18" stroke-width="2.2" stroke-linejoin="round" />
+              <rect x="-22" y="-26" width="44" height="52" rx="2" fill="#FFE5DE" stroke="#1B1A18" stroke-width="1.8" />
+              <rect x="-22" y="-26" width="44" height="52" rx="2" fill="url(#ht-peach)" />
+              <circle cx="9" cy="-11" r="6" fill="#FFE57F" stroke="#1B1A18" stroke-width="1.7" />
+              <path d="M-22 14 L-6 -4 L8 10 L15 3 L22 12 V26 H-22 Z" fill="#FFB3A7" stroke="#1B1A18" stroke-width="1.8" stroke-linejoin="round" />
+              <line x1="-22" y1="18" x2="22" y2="18" stroke="#1B1A18" stroke-width="1.4" opacity="0.55" />
+            </g>
+
+            <!-- 3. BRASS TRAVEL COMPASS -->
+            <g class="desk-item" data-item="compass" transform="translate(714 88) rotate(10)" filter="url(#soft-shadow)">
+              <circle cx="0" cy="-42" r="8" fill="#FFE57F" stroke="#1B1A18" stroke-width="2.2" />
+              <circle cx="0" cy="-42" r="3.4" fill="#FBF4E6" stroke="#1B1A18" stroke-width="1.8" />
+              <rect x="-5.5" y="-36" width="11" height="7" rx="2" fill="#FFE57F" stroke="#1B1A18" stroke-width="2" />
+              <circle cx="0" cy="0" r="32" fill="#FFE57F" stroke="#1B1A18" stroke-width="2.4" />
+              <circle cx="0" cy="0" r="32" fill="url(#ht-butter)" />
+              <circle cx="0" cy="0" r="24" fill="#FFFCF5" stroke="#1B1A18" stroke-width="2" />
+              <g stroke="#1B1A18" stroke-width="2" stroke-linecap="round">
+                <line x1="0" y1="-21" x2="0" y2="-16" />
+                <line x1="0" y1="16" x2="0" y2="21" />
+                <line x1="-21" y1="0" x2="-16" y2="0" />
+                <line x1="16" y1="0" x2="21" y2="0" />
+              </g>
+              <g transform="rotate(34)">
+                <polygon points="0,-16 5,0 0,3 -5,0" fill="#FFB3A7" stroke="#1B1A18" stroke-width="1.8" stroke-linejoin="round" />
+                <polygon points="0,16 5,0 0,-3 -5,0" fill="#B6CCFE" stroke="#1B1A18" stroke-width="1.8" stroke-linejoin="round" />
+                <circle cx="0" cy="0" r="3" fill="#1B1A18" />
+              </g>
+            </g>
+
+            <!-- 4. COFFEE CUP ON LILAC SAUCER -->
+            <g class="desk-item" data-item="coffee-lilac" transform="translate(368 374)" filter="url(#soft-shadow)">
+              <circle cx="0" cy="0" r="52" fill="#DFC2FF" stroke="#1B1A18" stroke-width="2.4" />
+              <circle cx="0" cy="0" r="52" fill="url(#ht-lilac)" />
+              <circle cx="0" cy="0" r="35" fill="none" stroke="#1B1A18" stroke-width="1.4" opacity="0.35" />
+              <path d="M-24 18 L-39 27 C-43 29 -45 26 -43 22 L-30 10" fill="#FFFCF5" stroke="#1B1A18" stroke-width="2.4" stroke-linejoin="round" />
+              <circle cx="0" cy="0" r="31" fill="#FFFCF5" stroke="#1B1A18" stroke-width="2.4" />
+              <circle cx="0" cy="0" r="24" fill="#9D6B48" stroke="#1B1A18" stroke-width="2" />
+              <path d="M-13 -9 A16 16 0 0 1 11 -11" stroke="#F6E5D0" stroke-width="2.8" stroke-linecap="round" opacity="0.6" />
+            </g>
+
+            <!-- 5. SECOND CERAMIC COFFEE CUP -->
+            <g class="desk-item" data-item="coffee-cream" transform="translate(836 166)" filter="url(#soft-shadow)">
+              <path d="M27 16 L43 24 C47 26 46 31 41 31 L22 24" fill="#FFFCF5" stroke="#1B1A18" stroke-width="2.4" stroke-linejoin="round" />
+              <circle cx="0" cy="0" r="37" fill="#FFFCF5" stroke="#1B1A18" stroke-width="2.4" />
+              <circle cx="0" cy="0" r="29" fill="#9D6B48" stroke="#1B1A18" stroke-width="2" />
+              <path d="M-16 -10 A19 19 0 0 1 13 -13" stroke="#F6E5D0" stroke-width="3" stroke-linecap="round" opacity="0.58" />
+            </g>
+
+            <!-- 6. OPEN SHARED NOTEBOOK -->
+            <g class="desk-item" data-item="notebook" transform="translate(602 310) rotate(-9.5)" filter="url(#soft-shadow)">
+              <rect x="-176" y="-128" width="352" height="256" rx="16" fill="#2A2825" stroke="#1B1A18" stroke-width="2.8" />
+              <rect x="-12" y="-131" width="24" height="262" rx="6" fill="#1B1A18" />
+              <path d="M-166 -118 H-10 C-4 -118 0 -114 0 -108 V114 C0 118 -4 120 -10 120 H-166 C-169 120 -171 118 -171 115 V-113 C-171 -116 -169 -118 -166 -118 Z" fill="#F4EBD7" stroke="#1B1A18" stroke-width="2" />
+              <path d="M-162 -121 H-8 C-2 -121 0 -116 0 -110 V110 C0 115 -3 116 -8 116 H-162 C-165 116 -167 114 -167 111 V-116 C-167 -119 -165 -121 -162 -121 Z" fill="#FFFCF5" stroke="#1B1A18" stroke-width="2.3" />
+              <path d="M166 -118 H10 C4 -118 0 -114 0 -108 V114 C0 118 4 120 10 120 H166 C169 120 171 118 171 115 V-113 C171 -116 169 -118 166 -118 Z" fill="#F4EBD7" stroke="#1B1A18" stroke-width="2" />
+              <path d="M162 -121 H8 C2 -121 0 -116 0 -110 V110 C0 115 3 116 8 116 H162 C165 116 167 114 167 111 V-116 C167 -119 165 -121 162 -121 Z" fill="#FFFCF5" stroke="#1B1A18" stroke-width="2.3" />
+              <line x1="0" y1="-116" x2="0" y2="116" stroke="#1B1A18" stroke-width="2.2" />
+              <g fill="#1B1A18" opacity="0.14">
+                <circle cx="-134" cy="-84" r="1.4" /><circle cx="-104" cy="-84" r="1.4" /><circle cx="-74" cy="-84" r="1.4" /><circle cx="-44" cy="-84" r="1.4" />
+                <circle cx="-134" cy="-54" r="1.4" /><circle cx="-104" cy="-54" r="1.4" /><circle cx="-74" cy="-54" r="1.4" /><circle cx="-44" cy="-54" r="1.4" />
+                <circle cx="-134" cy="-24" r="1.4" /><circle cx="-104" cy="-24" r="1.4" /><circle cx="-74" cy="-24" r="1.4" /><circle cx="-44" cy="-24" r="1.4" />
+                <circle cx="-134" cy="6" r="1.4" /><circle cx="-104" cy="6" r="1.4" /><circle cx="-74" cy="6" r="1.4" /><circle cx="-44" cy="6" r="1.4" />
+                <circle cx="44" cy="-84" r="1.4" /><circle cx="74" cy="-84" r="1.4" /><circle cx="104" cy="-84" r="1.4" /><circle cx="134" cy="-84" r="1.4" />
+                <circle cx="44" cy="-54" r="1.4" /><circle cx="74" cy="-54" r="1.4" /><circle cx="104" cy="-54" r="1.4" /><circle cx="134" cy="-54" r="1.4" />
+                <circle cx="44" cy="46" r="1.4" /><circle cx="74" cy="46" r="1.4" /><circle cx="104" cy="46" r="1.4" /><circle cx="134" cy="46" r="1.4" />
+                <circle cx="44" cy="76" r="1.4" /><circle cx="74" cy="76" r="1.4" /><circle cx="104" cy="76" r="1.4" /><circle cx="134" cy="76" r="1.4" />
+              </g>
+              <path d="M-104 68 C-78 18 -14 26 24 8 C54 -6 72 -24 84 -42" stroke="#1B1A18" stroke-width="2" stroke-dasharray="6 6" stroke-linecap="round" fill="none" opacity="0.72" />
+              <path d="M-5 -121 C6 -134 15 -118 14 -92 C12 -40 12 18 28 80 L17 75 L10 86 C-4 24 -6 -36 -2 -94 C-1 -108 -3 -116 -5 -121 Z" fill="#FFE57F" stroke="#1B1A18" stroke-width="2.1" stroke-linejoin="round" />
+              <path d="M3 -120 C16 -134 26 -116 26 -88 C26 -38 30 16 56 68 L45 64 L40 75 C16 22 12 -36 12 -90 C12 -106 8 -115 3 -120 Z" fill="#A6E8CE" stroke="#1B1A18" stroke-width="2.1" stroke-linejoin="round" />
+              <g transform="translate(106 -54) rotate(8)">
+                <polygon points="34,-18 -30,-4 -4,9" fill="#FFFCF5" stroke="#1B1A18" stroke-width="2.2" stroke-linejoin="round" />
+                <polygon points="34,-18 -4,9 14,24" fill="#F4EBD7" stroke="#1B1A18" stroke-width="2.2" stroke-linejoin="round" />
+                <polygon points="-4,9 -2,21 6,15" fill="#B6CCFE" stroke="#1B1A18" stroke-width="2" stroke-linejoin="round" />
+              </g>
+            </g>
+
+            <!-- 7. FOUNTAIN PEN -->
+            <g class="desk-item" data-item="pen" transform="translate(822 338) rotate(-9)" filter="url(#soft-shadow)">
+              <path d="M0 -84 L9 -56 L-9 -56 Z" fill="#F4EBD7" stroke="#1B1A18" stroke-width="2.1" stroke-linejoin="round" />
+              <line x1="0" y1="-84" x2="0" y2="-66" stroke="#1B1A18" stroke-width="1.6" />
+              <circle cx="0" cy="-65" r="2.2" fill="#1B1A18" />
+              <path d="M-9 -56 H9 L11 -36 H-11 Z" fill="#3B3834" stroke="#1B1A18" stroke-width="2.1" stroke-linejoin="round" />
+              <rect x="-11" y="-36" width="22" height="7" fill="#FFE57F" stroke="#1B1A18" stroke-width="2" />
+              <path d="M-11 -29 H11 L10 74 C10 80 6 84 0 84 C-6 84 -10 80 -10 74 Z" fill="#2A2825" stroke="#1B1A18" stroke-width="2.3" />
+              <path d="M11 -16 H17 V42 C17 45 14 47 11 45" fill="#FFFCF5" stroke="#1B1A18" stroke-width="2" stroke-linejoin="round" />
+              <line x1="-4.5" y1="-22" x2="-4.5" y2="70" stroke="#FFFCF5" stroke-width="2" stroke-linecap="round" opacity="0.25" />
+            </g>
+          </svg>
+          <button id="heroDeskReset" class="desk-reset-btn" type="button" aria-label="Reset illustration layout">Reset</button>
         </div>
       </div>
     </section>
@@ -1189,27 +1368,24 @@
         <div class="plate-stage">
           <div class="plate-inner">
             <div class="live-mount" data-thirtyish-plate="overview" aria-label="thirtyish 2026 Overview dashboard component"></div>
-            <span class="pin" style="left: 9.5%; top: 53%;" aria-hidden="true">1</span>
-            <span class="pin" style="left: 49%; top: 53%;" aria-hidden="true">2</span>
-            <span class="pin" style="left: 88%; top: 82%;" aria-hidden="true">3</span>
           </div>
         </div>
         <div class="anno-grid-3">
-          <div class="anno-item">
+          <div class="anno-item" data-hl-plate="overview" data-hl-spot="1" tabindex="0">
             <span class="anno-num">1</span>
             <div>
               <div class="anno-title">Donut ring + ASCII bar</div>
               <div class="anno-copy">Calm completion ratio paired with a tactile retro progress meter in the header</div>
             </div>
           </div>
-          <div class="anno-item">
+          <div class="anno-item" data-hl-plate="overview" data-hl-spot="2" tabindex="0">
             <span class="anno-num">2</span>
             <div>
               <div class="anno-title">Side-by-side partner bars</div>
               <div class="anno-copy">Track your own pace next to your partner with no competitive leaderboards</div>
             </div>
           </div>
-          <div class="anno-item">
+          <div class="anno-item" data-hl-plate="overview" data-hl-spot="3" tabindex="0">
             <span class="anno-num">3</span>
             <div>
               <div class="anno-title">Quarter filter &amp; wraps</div>
@@ -1234,27 +1410,24 @@
         <div class="plate-stage">
           <div class="plate-inner">
             <div class="live-mount" data-thirtyish-plate="goals" aria-label="thirtyish 2026 Goals whiteboard component"></div>
-            <span class="pin" style="left: 13%; top: 27%;" aria-hidden="true">1</span>
-            <span class="pin" style="left: 69%; top: 10%;" aria-hidden="true">2</span>
-            <span class="pin" style="left: 87%; top: 76%;" aria-hidden="true">3</span>
           </div>
         </div>
         <div class="anno-grid-3">
-          <div class="anno-item">
+          <div class="anno-item" data-hl-plate="goals" data-hl-spot="1" tabindex="0">
             <span class="anno-num">1</span>
             <div>
               <div class="anno-title">One-tap P0 / P1 / P2 cycling</div>
               <div class="anno-copy">Click any priority chip inline to shift focus without opening an edit modal</div>
             </div>
           </div>
-          <div class="anno-item">
+          <div class="anno-item" data-hl-plate="goals" data-hl-spot="2" tabindex="0">
             <span class="anno-num">2</span>
             <div>
               <div class="anno-title">Mutual vs solo separation</div>
               <div class="anno-copy">Pairwise sharing lets you keep private goals separate from shared couple plans</div>
             </div>
           </div>
-          <div class="anno-item">
+          <div class="anno-item" data-hl-plate="goals" data-hl-spot="3" tabindex="0">
             <span class="anno-num">3</span>
             <div>
               <div class="anno-title">FLIP glide + step counter</div>
@@ -1279,27 +1452,24 @@
         <div class="plate-stage">
           <div class="plate-inner">
             <div class="live-mount" data-thirtyish-plate="harada" aria-label="thirtyish Harada 3x3 Habit Grid component"></div>
-            <span class="pin" style="left: 50%; top: 53%;" aria-hidden="true">1</span>
-            <span class="pin" style="left: 16%; top: 34%;" aria-hidden="true">2</span>
-            <span class="pin" style="left: 72%; top: 9%;" aria-hidden="true">3</span>
           </div>
         </div>
         <div class="anno-grid-3">
-          <div class="anno-item">
+          <div class="anno-item" data-hl-plate="harada" data-hl-spot="1" tabindex="0">
             <span class="anno-num">1</span>
             <div>
               <div class="anno-title">Core goal anchored in center</div>
               <div class="anno-copy">Every surrounding action stays visually tied to the single milestone it serves</div>
             </div>
           </div>
-          <div class="anno-item">
+          <div class="anno-item" data-hl-plate="harada" data-hl-spot="2" tabindex="0">
             <span class="anno-num">2</span>
             <div>
               <div class="anno-title">Strict 8-square cadence grid</div>
               <div class="anno-copy">Mix once, daily, and weekly habits with zero infinite sub-task nesting</div>
             </div>
           </div>
-          <div class="anno-item">
+          <div class="anno-item" data-hl-plate="harada" data-hl-spot="3" tabindex="0">
             <span class="anno-num">3</span>
             <div>
               <div class="anno-title">Templates for common goals</div>
@@ -1338,21 +1508,21 @@
           </div>
         </div>
         <div class="anno-grid-3" style="border-top: none;">
-          <div class="anno-item">
+          <div class="anno-item" data-hl-plate="world-map,india-map" data-hl-spot="1" tabindex="0">
             <span class="anno-num">1</span>
             <div>
               <div class="anno-title">Real interactive vector maps</div>
               <div class="anno-copy">Click any country or Indian state to log dates, partner tags, and trip notes</div>
             </div>
           </div>
-          <div class="anno-item">
+          <div class="anno-item" data-hl-plate="world-map,india-map" data-hl-spot="2" tabindex="0">
             <span class="anno-num">2</span>
             <div>
               <div class="anno-title">Visited · Planned · Wishlist</div>
               <div class="anno-copy">Instant mint, peach, and butter fills separate booked trips from dream pins</div>
             </div>
           </div>
-          <div class="anno-item">
+          <div class="anno-item" data-hl-plate="world-map,india-map" data-hl-spot="3" tabindex="0">
             <span class="anno-num">3</span>
             <div>
               <div class="anno-title">Multi-country trip grouping</div>
@@ -1378,36 +1548,32 @@
           <div class="split-visual">
             <div class="plate-inner">
               <div class="live-mount" data-thirtyish-plate="passport" aria-label="thirtyish two-flap printable Passport booklet component"></div>
-              <span class="pin" style="left: 66%; top: 24%;" aria-hidden="true">1</span>
-              <span class="pin" style="left: 50%; top: 47%;" aria-hidden="true">2</span>
-              <span class="pin" style="left: 80%; top: 61%;" aria-hidden="true">3</span>
-              <span class="pin" style="left: 50%; top: 92%;" aria-hidden="true">4</span>
             </div>
           </div>
 
           <div class="split-notes">
-            <div class="split-note-row">
+            <div class="split-note-row" data-hl-plate="passport" data-hl-spot="1" tabindex="0">
               <span class="anno-num">1</span>
               <div>
                 <div class="anno-title">Halftone map + flight arcs</div>
                 <div class="anno-copy">Curved terracotta and indigo routes radiate from home to every pinned country on a dot-screened world atlas</div>
               </div>
             </div>
-            <div class="split-note-row">
+            <div class="split-note-row" data-hl-plate="passport" data-hl-spot="2" tabindex="0">
               <span class="anno-num">2</span>
               <div>
                 <div class="anno-title">Overlapping country flags</div>
                 <div class="anno-copy">Status-ringed flag chips gather automatically as you log visited and planned destinations</div>
               </div>
             </div>
-            <div class="split-note-row">
+            <div class="split-note-row" data-hl-plate="passport" data-hl-spot="3" tabindex="0">
               <span class="anno-num">3</span>
               <div>
                 <div class="anno-title">Security watermark &amp; foil mark</div>
                 <div class="anno-copy">Compass guilloché lines, angled security text, and the cursive thirtyish stamp echo real travel documents</div>
               </div>
             </div>
-            <div class="split-note-row">
+            <div class="split-note-row" data-hl-plate="passport" data-hl-spot="4" tabindex="0">
               <span class="anno-num">4</span>
               <div>
                 <div class="anno-title">Live 44-char ICAO MRZ + print</div>
@@ -1497,39 +1663,36 @@
           <div class="split-visual is-wide">
             <div class="plate-inner" style="max-width: 460px;">
               <div class="live-mount" data-thirtyish-plate="settings" aria-label="thirtyish Settings component with 9 8-bit pixel character avatars"></div>
-              <span class="pin" style="left: 44%; top: 30%;" aria-hidden="true">1</span>
-              <span class="pin" style="left: 78%; top: 61%;" aria-hidden="true">2</span>
-              <span class="pin" style="left: 34%; top: 75%;" aria-hidden="true">3</span>
             </div>
           </div>
 
           <div class="split-notes">
-            <div class="split-note-row">
+            <div class="split-note-row" data-hl-plate="settings" data-hl-spot="1" tabindex="0">
               <span class="anno-num">1</span>
               <div>
                 <div class="anno-title">9 8-bit pixel characters</div>
                 <div class="anno-copy">Pick cat, astro, wizard, dino, or initial sprites independently for each partner across every board badge</div>
               </div>
             </div>
-            <div class="split-note-row">
+            <div class="split-note-row" data-hl-plate="settings" data-hl-spot="2" tabindex="0">
               <span class="anno-num">2</span>
               <div>
                 <div class="anno-title">Pairwise connections &amp; links</div>
                 <div class="anno-copy">Send a 1-on-1 request by @username or single-use invite link without exposing your private board</div>
               </div>
             </div>
-            <div class="split-note-row">
+            <div class="split-note-row" data-hl-plate="settings" data-hl-spot="3" tabindex="0">
               <span class="anno-num">3</span>
               <div>
                 <div class="anno-title">Categorized activity logs</div>
                 <div class="anno-copy">Lightweight audit trail split across Goals and World Tour updates so nothing gets lost silently</div>
               </div>
             </div>
-            <div class="split-note-row">
+            <div class="split-note-row" data-hl-plate="settings" data-hl-spot="4" tabindex="0">
               <span class="anno-num">4</span>
               <div>
-                <div class="anno-title">Calendar sync &amp; macOS widgets</div>
-                <div class="anno-copy">Sync trips via Google Calendar / .ics and pin habits outside the browser with a native SwiftUI companion app</div>
+                <div class="anno-title">Auto-saved account &amp; sync</div>
+                <div class="anno-copy">Changes sync automatically to your account, paired with Google Calendar / .ics export and SwiftUI macOS widgets</div>
               </div>
             </div>
           </div>
@@ -1893,6 +2056,242 @@
         e.preventDefault();
         window.open(LIVE_APP_URL, "_blank", "noopener");
       });
+
+      /* 4. Hover / focus / tap-to-highlight regions inside live Shadow-DOM plates */
+      const hlTriggers = Array.from(document.querySelectorAll("[data-hl-plate][data-hl-spot]"));
+      const pinnedByGroup = new Map();
+
+      function setPlatesSpot(plateCsv, spot) {
+        plateCsv.split(",").forEach((name) => {
+          const host = document.querySelector('[data-thirtyish-plate="' + name.trim() + '"]');
+          if (!host) return;
+          if (spot) {
+            host.setAttribute("data-spot", spot);
+          } else {
+            host.removeAttribute("data-spot");
+          }
+        });
+      }
+
+      function syncGroupVisuals(plateCsv, activeSpot) {
+        hlTriggers.forEach((el) => {
+          if (el.dataset.hlPlate === plateCsv) {
+            el.classList.toggle("is-active", Boolean(activeSpot) && el.dataset.hlSpot === activeSpot);
+          }
+        });
+      }
+
+      hlTriggers.forEach((trigger) => {
+        const plateCsv = trigger.dataset.hlPlate;
+        const spot = trigger.dataset.hlSpot;
+
+        trigger.addEventListener("pointerenter", (e) => {
+          if (e.pointerType === "touch") return;
+          setPlatesSpot(plateCsv, spot);
+          syncGroupVisuals(plateCsv, spot);
+        });
+
+        trigger.addEventListener("pointerleave", (e) => {
+          if (e.pointerType === "touch") return;
+          const pinned = pinnedByGroup.get(plateCsv) || "";
+          setPlatesSpot(plateCsv, pinned);
+          syncGroupVisuals(plateCsv, pinned);
+        });
+
+        trigger.addEventListener("focus", () => {
+          setPlatesSpot(plateCsv, spot);
+          syncGroupVisuals(plateCsv, spot);
+        });
+
+        trigger.addEventListener("blur", () => {
+          const pinned = pinnedByGroup.get(plateCsv) || "";
+          setPlatesSpot(plateCsv, pinned);
+          syncGroupVisuals(plateCsv, pinned);
+        });
+
+        trigger.addEventListener("click", () => {
+          const current = pinnedByGroup.get(plateCsv) || "";
+          const next = current === spot ? "" : spot;
+          if (next) pinnedByGroup.set(plateCsv, next);
+          else pinnedByGroup.delete(plateCsv);
+          setPlatesSpot(plateCsv, next);
+          syncGroupVisuals(plateCsv, next);
+        });
+      });
+
+      /* 5. Draggable Editorial Desk SVG Hero + Center-Bottom Reset Button */
+      const deskSvg = document.getElementById("heroDeskSvg");
+      const resetBtn = document.getElementById("heroDeskReset");
+      if (deskSvg && resetBtn) {
+        const DESKTOP_LAYOUT = {
+          viewBox: [0, 0, 1200, 500],
+          items: {
+            passport: { x: 416, y: 186, rot: -19, scale: 1 },
+            stamp: { x: 548, y: 106, rot: -11, scale: 1 },
+            compass: { x: 714, y: 88, rot: 10, scale: 1 },
+            "coffee-lilac": { x: 368, y: 374, rot: 0, scale: 1 },
+            "coffee-cream": { x: 836, y: 166, rot: 0, scale: 1 },
+            notebook: { x: 602, y: 310, rot: -9.5, scale: 1 },
+            pen: { x: 822, y: 338, rot: -9, scale: 1 },
+          },
+        };
+        const MOBILE_LAYOUT = {
+          viewBox: [0, 0, 420, 500],
+          items: {
+            passport: { x: 106, y: 104, rot: -16, scale: 0.92 },
+            stamp: { x: 226, y: 78, rot: 6, scale: 1.04 },
+            compass: { x: 332, y: 98, rot: 12, scale: 1.06 },
+            notebook: { x: 210, y: 264, rot: -6, scale: 0.95 },
+            "coffee-lilac": { x: 88, y: 430, rot: 0, scale: 0.92 },
+            pen: { x: 226, y: 442, rot: 82, scale: 0.94 },
+            "coffee-cream": { x: 342, y: 426, rot: 0, scale: 0.94 },
+          },
+        };
+
+        const itemNodes = Array.from(deskSvg.querySelectorAll(".desk-item"));
+        const originalOrder = itemNodes.map((n) => n.dataset.item);
+        const state = {};
+        let activeMode = null;
+        let hasMoved = false;
+        let resetAnimId = 0;
+
+        function currentPreset() {
+          return window.matchMedia("(max-width: 768px)").matches ? MOBILE_LAYOUT : DESKTOP_LAYOUT;
+        }
+
+        function applyTransform(el, st, liftScale) {
+          const s = (st.scale || 1) * (liftScale || 1);
+          el.setAttribute(
+            "transform",
+            "translate(" + st.x.toFixed(2) + " " + st.y.toFixed(2) + ") rotate(" + st.rot + ") scale(" + s.toFixed(4) + ")"
+          );
+        }
+
+        function setMoved(moved) {
+          hasMoved = moved;
+          resetBtn.classList.toggle("is-visible", moved);
+        }
+
+        function applyPreset(forceReset) {
+          const isMobile = window.matchMedia("(max-width: 768px)").matches;
+          const nextMode = isMobile ? "mobile" : "desktop";
+          if (!forceReset && activeMode === nextMode) return;
+          activeMode = nextMode;
+          const preset = currentPreset();
+          deskSvg.setAttribute("viewBox", preset.viewBox.join(" "));
+          originalOrder.forEach((id) => {
+            const el = deskSvg.querySelector('[data-item="' + id + '"]');
+            const base = preset.items[id];
+            if (!el || !base) return;
+            state[id] = { x: base.x, y: base.y, rot: base.rot, scale: base.scale };
+            deskSvg.appendChild(el);
+            applyTransform(el, state[id], 1);
+          });
+          setMoved(false);
+        }
+
+        function toSvgPoint(clientX, clientY) {
+          const pt = deskSvg.createSVGPoint();
+          pt.x = clientX;
+          pt.y = clientY;
+          const ctm = deskSvg.getScreenCTM();
+          return ctm ? pt.matrixTransform(ctm.inverse()) : { x: 0, y: 0 };
+        }
+
+        itemNodes.forEach((el) => {
+          const id = el.dataset.item;
+          let drag = null;
+
+          el.addEventListener("pointerdown", (e) => {
+            if (e.button !== 0 && e.pointerType === "mouse") return;
+            if (resetAnimId) {
+              cancelAnimationFrame(resetAnimId);
+              resetAnimId = 0;
+            }
+            e.preventDefault();
+            el.setPointerCapture(e.pointerId);
+            deskSvg.appendChild(el);
+            el.classList.add("is-dragging");
+            const startPt = toSvgPoint(e.clientX, e.clientY);
+            const cur = state[id];
+            drag = {
+              pointerId: e.pointerId,
+              startX: startPt.x,
+              startY: startPt.y,
+              originX: cur.x,
+              originY: cur.y,
+            };
+            applyTransform(el, cur, 1.035);
+          });
+
+          el.addEventListener("pointermove", (e) => {
+            if (!drag || e.pointerId !== drag.pointerId) return;
+            const pt = toSvgPoint(e.clientX, e.clientY);
+            const dx = pt.x - drag.startX;
+            const dy = pt.y - drag.startY;
+            const vb = currentPreset().viewBox;
+            const pad = 28;
+            const nextX = Math.max(vb[0] + pad, Math.min(vb[0] + vb[2] - pad, drag.originX + dx));
+            const nextY = Math.max(vb[1] + pad, Math.min(vb[1] + vb[3] - pad, drag.originY + dy));
+            state[id].x = nextX;
+            state[id].y = nextY;
+            applyTransform(el, state[id], 1.035);
+            if (!hasMoved && Math.hypot(dx, dy) > 3) {
+              setMoved(true);
+            }
+          });
+
+          function endDrag(e) {
+            if (!drag || e.pointerId !== drag.pointerId) return;
+            el.classList.remove("is-dragging");
+            applyTransform(el, state[id], 1);
+            drag = null;
+          }
+
+          el.addEventListener("pointerup", endDrag);
+          el.addEventListener("pointercancel", endDrag);
+        });
+
+        resetBtn.addEventListener("click", () => {
+          const preset = currentPreset();
+          const snapshots = {};
+          originalOrder.forEach((id) => {
+            snapshots[id] = { x: state[id].x, y: state[id].y };
+          });
+          const duration = 360;
+          const t0 = performance.now();
+          setMoved(false);
+
+          function tick(now) {
+            const raw = Math.min(1, (now - t0) / duration);
+            const ease = 1 - Math.pow(1 - raw, 3);
+            originalOrder.forEach((id) => {
+              const el = deskSvg.querySelector('[data-item="' + id + '"]');
+              const target = preset.items[id];
+              const start = snapshots[id];
+              if (!el || !target || !start) return;
+              state[id].x = start.x + (target.x - start.x) * ease;
+              state[id].y = start.y + (target.y - start.y) * ease;
+              state[id].rot = target.rot;
+              state[id].scale = target.scale;
+              applyTransform(el, state[id], 1);
+            });
+            if (raw < 1) {
+              resetAnimId = requestAnimationFrame(tick);
+            } else {
+              resetAnimId = 0;
+              originalOrder.forEach((id) => {
+                const el = deskSvg.querySelector('[data-item="' + id + '"]');
+                if (el) deskSvg.appendChild(el);
+              });
+            }
+          }
+          resetAnimId = requestAnimationFrame(tick);
+        });
+
+        applyPreset(true);
+        window.addEventListener("resize", () => applyPreset(false));
+      }
     })();
   </script>
   <script type="module" src="/assets/thirtyish/showcase/showcase.js"></script>
