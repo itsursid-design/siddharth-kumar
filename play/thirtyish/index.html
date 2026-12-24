@@ -358,8 +358,8 @@
       color: var(--ink-pure);
     }
     @media (max-width: 640px) {
-      .meta-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
-      .meta-item { padding: 8px 6px; text-align: center; white-space: normal; font-size: 10.5px; }
+      .meta-strip { display: grid; grid-template-columns: 1.38fr 1fr 0.95fr; width: 100%; }
+      .meta-item { padding: 8px 6px; text-align: center; font-size: 10.5px; }
     }
 
     /* Section Rhythm (Zero Purple Borders Inside Main) */
@@ -395,16 +395,51 @@
       max-width: 48ch;
     }
 
-    /* Borderless Full-Width Editorial Hero Illustration */
+    /* Borderless Full-Width Vector SVG Editorial Hero (retains tall height on mobile) */
     .hero-cover {
       width: 100%;
+      height: clamp(410px, 44vw, 560px);
+      padding: clamp(22px, 3vw, 42px) clamp(16px, 4vw, 64px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       overflow: hidden;
-      background: var(--t-cream);
+      background-color: var(--t-cream);
+      background-image:
+        radial-gradient(circle at 22% 20%, rgba(255, 229, 127, 0.22) 0%, transparent 50%),
+        radial-gradient(circle at 80% 82%, rgba(166, 232, 206, 0.20) 0%, transparent 52%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.27 0 0 0 0 0.15 0 0 0 0.075 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+    }
+    .hero-cover picture {
+      width: 100%;
+      height: 100%;
+      max-width: 740px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .hero-cover img {
       width: 100%;
-      height: auto;
+      height: 100%;
+      object-fit: contain;
       display: block;
+    }
+    @media (max-width: 768px) {
+      .hero-cover {
+        height: clamp(400px, 56svh, 480px);
+        padding: 14px 10px;
+      }
+      .hero-cover picture {
+        max-width: 420px;
+      }
+    }
+
+    /* Live Non-Interactive Component Showcase Mounts */
+    .live-mount {
+      display: block;
+      width: 100%;
+      pointer-events: none;
+      user-select: none;
     }
 
     /* =========================================================================
@@ -453,8 +488,11 @@
       pointer-events: none;
       z-index: 4;
     }
-    @media (max-width: 680px) {
-      .pin { width: 22px; height: 22px; font-size: 9.5px; }
+    @media (max-width: 768px) {
+      .pin { display: none; }
+      .plate-stage { padding: 14px 12px; }
+      .split-visual { padding: 14px 12px; }
+      .dual-plate-card { padding: 14px 12px; }
     }
 
     /* Compact 3-Column Annotation Bar Directly Under Plate */
@@ -1125,16 +1163,19 @@
   </header>
 
   <main>
-    <!-- 2. SIMPLE EDITORIAL HERO ILLUSTRATION -->
+    <!-- 2. CRISP VECTOR SVG EDITORIAL HERO ILLUSTRATION -->
     <section class="section" style="padding-top: 0;">
       <div class="wrap">
         <div class="hero-cover">
-          <img src="/assets/thirtyish/thirtyish-hero-illustration.jpg" alt="Editorial flat-lay illustration of an open shared notebook, passport, postage stamp, compass, paper airplane, and two cups of coffee on warm cream paper" />
+          <picture>
+            <source media="(max-width: 768px)" srcset="/assets/thirtyish/thirtyish-hero-illustration-mobile.svg" />
+            <img src="/assets/thirtyish/thirtyish-hero-illustration.svg" alt="Vector editorial flat-lay illustration of an open shared notebook, passport, postage stamp, compass, paper airplane, fountain pen, and two cups of coffee" />
+          </picture>
         </div>
       </div>
     </section>
 
-    <!-- 3. OVERVIEW DASHBOARD DISSECTION -->
+    <!-- 3. OVERVIEW DASHBOARD DISSECTION (LIVE NON-INTERACTIVE COMPONENT) -->
     <section class="section" id="overview">
       <div class="wrap">
         <div class="sec-head">
@@ -1147,7 +1188,7 @@
 
         <div class="plate-stage">
           <div class="plate-inner">
-            <img src="/assets/thirtyish/plates/overview.webp" alt="thirtyish 2026 Overview card showing mint donut ring, Maya and Arjun progress bars, and quarter filter" loading="lazy" />
+            <div class="live-mount" data-thirtyish-plate="overview" aria-label="thirtyish 2026 Overview dashboard component"></div>
             <span class="pin" style="left: 9.5%; top: 53%;" aria-hidden="true">1</span>
             <span class="pin" style="left: 49%; top: 53%;" aria-hidden="true">2</span>
             <span class="pin" style="left: 88%; top: 82%;" aria-hidden="true">3</span>
@@ -1179,7 +1220,7 @@
       </div>
     </section>
 
-    <!-- 4. SHARED GOAL BOARD DISSECTION -->
+    <!-- 4. SHARED GOAL BOARD DISSECTION (LIVE NON-INTERACTIVE COMPONENT) -->
     <section class="section" id="board">
       <div class="wrap">
         <div class="sec-head">
@@ -1192,9 +1233,9 @@
 
         <div class="plate-stage">
           <div class="plate-inner">
-            <img src="/assets/thirtyish/plates/goals.webp" alt="thirtyish 2026 Goals card showing priority badges, mutual and individual filters, step counters, and completed strikethrough rows" loading="lazy" />
+            <div class="live-mount" data-thirtyish-plate="goals" aria-label="thirtyish 2026 Goals whiteboard component"></div>
             <span class="pin" style="left: 13%; top: 27%;" aria-hidden="true">1</span>
-            <span class="pin" style="left: 69%; top: 12%;" aria-hidden="true">2</span>
+            <span class="pin" style="left: 69%; top: 10%;" aria-hidden="true">2</span>
             <span class="pin" style="left: 87%; top: 76%;" aria-hidden="true">3</span>
           </div>
         </div>
@@ -1224,7 +1265,7 @@
       </div>
     </section>
 
-    <!-- 5. WHY HARADA 3x3 DISSECTION -->
+    <!-- 5. WHY HARADA 3x3 DISSECTION (LIVE NON-INTERACTIVE COMPONENT) -->
     <section class="section" id="harada">
       <div class="wrap">
         <div class="sec-head">
@@ -1237,10 +1278,10 @@
 
         <div class="plate-stage">
           <div class="plate-inner">
-            <img src="/assets/thirtyish/plates/harada.webp" alt="thirtyish Harada 3x3 Habit Grid with yellow core goal center and eight surrounding daily, weekly, and one-off habit cards" loading="lazy" />
+            <div class="live-mount" data-thirtyish-plate="harada" aria-label="thirtyish Harada 3x3 Habit Grid component"></div>
             <span class="pin" style="left: 50%; top: 53%;" aria-hidden="true">1</span>
             <span class="pin" style="left: 16%; top: 34%;" aria-hidden="true">2</span>
-            <span class="pin" style="left: 72%; top: 10%;" aria-hidden="true">3</span>
+            <span class="pin" style="left: 72%; top: 9%;" aria-hidden="true">3</span>
           </div>
         </div>
         <div class="anno-grid-3">
@@ -1269,7 +1310,7 @@
       </div>
     </section>
 
-    <!-- 6. WHY WORLD TOUR DISSECTION (WORLD + WITHIN INDIA MAPS) -->
+    <!-- 6. WHY WORLD TOUR DISSECTION (LIVE D3 + INDIA SVG COMPONENTS) -->
     <section class="section" id="world-tour">
       <div class="wrap">
         <div class="sec-head">
@@ -1284,16 +1325,16 @@
           <div class="dual-plate-card">
             <div class="dual-plate-label">
               <span>Global · D3 Natural Earth + TopoJSON</span>
-              <span>Pan &amp; Zoom</span>
+              <span>Vector Atlas</span>
             </div>
-            <img src="/assets/thirtyish/plates/world-map.webp" alt="thirtyish World Tour interactive D3 world map with visited, planned, and wishlist countries shaded" loading="lazy" />
+            <div class="live-mount" data-thirtyish-plate="world-map" aria-label="thirtyish interactive D3 world map component"></div>
           </div>
           <div class="dual-plate-card">
             <div class="dual-plate-label">
               <span>Local · Within India State Atlas</span>
               <span>36 States &amp; UTs</span>
             </div>
-            <img src="/assets/thirtyish/plates/india-map.webp" alt="thirtyish Within India interactive SVG map shading Goa, Himachal Pradesh, and Kerala" loading="lazy" />
+            <div class="live-mount" data-thirtyish-plate="india-map" aria-label="thirtyish Within India SVG map component"></div>
           </div>
         </div>
         <div class="anno-grid-3" style="border-top: none;">
@@ -1322,7 +1363,7 @@
       </div>
     </section>
 
-    <!-- 7. WHY A PRINTABLE PASSPORT DISSECTION -->
+    <!-- 7. WHY A PRINTABLE PASSPORT DISSECTION (LIVE NON-INTERACTIVE COMPONENT) -->
     <section class="section" id="passport">
       <div class="wrap">
         <div class="sec-head">
@@ -1336,7 +1377,7 @@
         <div class="split-dissect">
           <div class="split-visual">
             <div class="plate-inner">
-              <img src="/assets/thirtyish/plates/passport.webp" alt="thirtyish two-flap printable Passport booklet with halftone dotted world map, curved flight arcs, flag badges, and 44-character ICAO MRZ" loading="lazy" />
+              <div class="live-mount" data-thirtyish-plate="passport" aria-label="thirtyish two-flap printable Passport booklet component"></div>
               <span class="pin" style="left: 66%; top: 24%;" aria-hidden="true">1</span>
               <span class="pin" style="left: 50%; top: 47%;" aria-hidden="true">2</span>
               <span class="pin" style="left: 80%; top: 61%;" aria-hidden="true">3</span>
@@ -1378,7 +1419,7 @@
       </div>
     </section>
 
-    <!-- 8. RETRO STATIONERY FEEL + PERSONAL SETTINGS DISSECTION -->
+    <!-- 8. RETRO STATIONERY FEEL + PERSONAL SETTINGS DISSECTION (LIVE COMPONENT) -->
     <section class="section" id="craft-settings">
       <div class="wrap">
         <div class="sec-head">
@@ -1451,14 +1492,14 @@
           </div>
         </div>
 
-        <!-- Real Settings Modal Dissection -->
+        <!-- Real Settings Component Dissection -->
         <div class="split-dissect">
           <div class="split-visual is-wide">
-            <div class="plate-inner">
-              <img src="/assets/thirtyish/plates/settings.webp" alt="thirtyish Settings modal featuring 9 8-bit pixel character avatars, partner name fields, 1-on-1 connections, and activity logs" loading="lazy" />
-              <span class="pin" style="left: 44%; top: 36%;" aria-hidden="true">1</span>
-              <span class="pin" style="left: 72%; top: 61%;" aria-hidden="true">2</span>
-              <span class="pin" style="left: 34%; top: 73%;" aria-hidden="true">3</span>
+            <div class="plate-inner" style="max-width: 460px;">
+              <div class="live-mount" data-thirtyish-plate="settings" aria-label="thirtyish Settings component with 9 8-bit pixel character avatars"></div>
+              <span class="pin" style="left: 44%; top: 30%;" aria-hidden="true">1</span>
+              <span class="pin" style="left: 78%; top: 61%;" aria-hidden="true">2</span>
+              <span class="pin" style="left: 34%; top: 75%;" aria-hidden="true">3</span>
             </div>
           </div>
 
@@ -1854,6 +1895,7 @@
       });
     })();
   </script>
+  <script type="module" src="/assets/thirtyish/showcase/showcase.js"></script>
   <script src="/assets/figma-fx.js" defer></script>
 </body>
 </html>
