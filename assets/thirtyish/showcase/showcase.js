@@ -16120,12 +16120,47 @@ const Of = ({
      INTERACTIVE ANNOTATION HOVER-TO-HIGHLIGHT SPOTLIGHT SYSTEM
      Driven by data-spot="1|2|3|4" attribute toggled on the Shadow DOM host
      ========================================================================= */
+  @keyframes spot-breathe {
+    0%, 100% {
+      transform: scale(1);
+      outline-color: #2864FF;
+      box-shadow: 0 0 0 4px rgba(40, 100, 255, 0.24), 0 0 14px rgba(40, 100, 255, 0.14);
+    }
+    50% {
+      transform: scale(1.016);
+      outline-color: #5C8BFF;
+      box-shadow: 0 0 0 11px rgba(40, 100, 255, 0.08), 0 0 26px rgba(40, 100, 255, 0.28);
+    }
+  }
+  @keyframes spot-breathe-chip {
+    0%, 100% {
+      transform: scale(1);
+      outline-color: #2864FF;
+      box-shadow: 0 0 0 3px rgba(40, 100, 255, 0.28), 0 0 12px rgba(40, 100, 255, 0.16);
+    }
+    50% {
+      transform: scale(1.075);
+      outline-color: #5C8BFF;
+      box-shadow: 0 0 0 9px rgba(40, 100, 255, 0.09), 0 0 22px rgba(40, 100, 255, 0.30);
+    }
+  }
+  @keyframes spot-breathe-watermark {
+    0%, 100% {
+      filter: contrast(2.2) saturate(1.6);
+      transform: scale(1);
+    }
+    50% {
+      filter: contrast(3.2) saturate(2.1);
+      transform: scale(1.02);
+    }
+  }
+
   .plate-root *,
   .plate-root svg {
     transition: opacity 220ms ease, box-shadow 220ms ease, outline-color 220ms ease, filter 220ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  /* Shared luminous highlight ring */
+  /* Shared luminous breathing highlight ring */
   :host([data-spot="1"]) .plate-overview section.retro-board:nth-of-type(1) > .halftone-butter > .mono,
   :host([data-spot="1"]) .plate-overview .overview-body > div:first-child,
   :host([data-spot="2"]) .plate-overview .overview-cards-grid,
@@ -16156,7 +16191,29 @@ const Of = ({
     outline: 2.5px solid #2864FF !important;
     outline-offset: 3px;
     border-radius: 8px;
-    box-shadow: 0 0 0 6px rgba(40, 100, 255, 0.16) !important;
+    transform-origin: center center;
+    will-change: transform, box-shadow;
+    animation: spot-breathe 1.55s ease-in-out infinite;
+  }
+
+  /* Livelier breathing scale on compact chips, badges & donut */
+  :host([data-spot="1"]) .plate-overview section.retro-board:nth-of-type(1) > .halftone-butter > .mono,
+  :host([data-spot="1"]) .plate-overview .overview-body > div:first-child,
+  :host([data-spot="1"]) .plate-goals .prio-pill,
+  :host([data-spot="2"]) .plate-goals .halftone-lilac .chip,
+  :host([data-spot="2"]) .plate-goals .board-row > div:last-child,
+  :host([data-spot="3"]) .plate-goals .board-row > span.mono {
+    animation: spot-breathe-chip 1.55s ease-in-out infinite;
+  }
+
+  /* Inset breathing outline on edge-to-edge elements so pulse never clips */
+  :host([data-spot="3"]) .plate-overview section.retro-board:nth-of-type(1) > div:last-child,
+  :host([data-spot="1"]) .plate-map [data-region="1"],
+  :host([data-spot="2"]) .plate-map [data-region="2"],
+  :host([data-spot="3"]) .plate-map [data-region="3"],
+  :host([data-spot="4"]) .plate-passport .passport-mrz,
+  :host([data-spot="4"]) .plate-passport .passport-top-flap > div:first-child {
+    outline-offset: -2px !important;
   }
 
   /* Overview dimming of non-target regions */
@@ -16196,7 +16253,7 @@ const Of = ({
   :host([data-spot="3"]) .plate-map [data-region="1"],
   :host([data-spot="3"]) .plate-map [data-region="2"] { opacity: 0.38; }
 
-  /* Passport dimming & watermark boost */
+  /* Passport dimming & watermark breathing boost */
   :host([data-spot="1"]) .plate-passport .passport-bottom-flap,
   :host([data-spot="1"]) .plate-passport .passport-top-flap > div:first-child,
   :host([data-spot="1"]) .plate-passport .passport-top-flap > div:last-child { opacity: 0.34; }
@@ -16209,12 +16266,20 @@ const Of = ({
   :host([data-spot="3"]) .plate-passport .passport-mrz,
   :host([data-spot="3"]) .plate-passport .passport-bottom-flap > div:nth-of-type(3) { opacity: 0.32; }
   :host([data-spot="3"]) .plate-passport .passport-bottom-flap > svg {
-    filter: contrast(2.4) saturate(1.8);
     opacity: 1 !important;
+    transform-origin: center center;
+    animation: spot-breathe-watermark 1.55s ease-in-out infinite;
   }
   :host([data-spot="4"]) .plate-passport .passport-top-flap > svg,
   :host([data-spot="4"]) .plate-passport .passport-top-flap > div:last-child,
   :host([data-spot="4"]) .plate-passport .passport-bottom-flap > div:not(.passport-mrz) { opacity: 0.34; }
+
+  @media (prefers-reduced-motion: reduce) {
+    :host([data-spot]) .plate-root *,
+    :host([data-spot]) .plate-root svg {
+      animation: none !important;
+    }
+  }
 
   /* Settings dimming */
   :host([data-spot="1"]) .plate-settings .modal-sheet > div:nth-of-type(2) > :not(:nth-child(1)) { opacity: 0.34; }
